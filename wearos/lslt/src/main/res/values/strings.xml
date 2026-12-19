@@ -2,8 +2,11 @@
 <resources>
   <string name="watch_face_name">LSLT</string>
   <string name="palette">Colors</string>
-  <string name="invert">Invert</string>
-  <string name="custom">Custom colors</string>
+  <string name="style">Style</string>
+  <string name="style_palette">Palette</string>
+  <string name="style_palette_inverted">Inverted palette</string>
+  <string name="style_custom">Custom</string>
+  <string name="style_custom_inverted">Inverted custom</string>
   <string name="background">Background</string>
   <string name="foreground">Digits</string>
 </resources>

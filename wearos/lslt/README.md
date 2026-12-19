@@ -20,9 +20,9 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 - The weight is the same as on Pebble: the minutes over the hour for the hour digits, the seconds over the minute for the minute digits.
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
-- Colors are chosen in the watch face editor: one of 17 palettes, black and white by default, then a dark and a light color from known palettes (Pantone colors of the year, Klein blue, Coolors), and an invert switch that swaps them. Each palette reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks; 10 of them reach 7:1.
-- A custom colors switch picks the background and digits among 100 colors instead: 10 families of 10, light to dark, named after their family and rank. They hold the colors of the palettes, with colors too close to tell apart on a watch merged (CIEDE2000), completed with the colors farthest from all others. No contrast is checked there.
-- The watch face holds four drawings: palette or custom, normal or inverted. Each color option holds two colors: with a single one, the watch face does not follow the editor.
+- Colors are chosen in the watch face editor: one of 17 palettes, black and white by default, then a dark and a light color from known palettes (Pantone colors of the year, Klein blue, Coolors). A style setting picks the palette or the custom colors, each on its side or inverted. Each palette reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks; 10 of them reach 7:1.
+- The custom style picks the background and digits among 100 colors instead: 10 families of 10, light to dark, named after their family and rank. They hold the colors of the palettes, with colors too close to tell apart on a watch merged (CIEDE2000), completed with the colors farthest from all others. No contrast is checked there.
+- The watch face holds four drawings, one per style. One list rather than two nested switches: nested, the switches do not follow the editor. Each color option holds two colors: with a single one, the watch face does not follow the editor.
 - In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the light color of the palette or in the custom digits color, inverted or not.
 
 ## Develop

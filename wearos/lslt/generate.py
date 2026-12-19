@@ -100,6 +100,16 @@ CUSTOM_COLORS = [
     ('Blue', 'Bleu', ['66AAFF', '6677FF', '0077BB', '5544FF', '0F4C81', '002FA7', '2B2D6E', '1D3557', '0000AA', '023047']),
     ('Purple', 'Violet', ['C8B6FF', 'BB88FF', 'AA55EE', '7755AA', '8800CC', '663399', '3300EE', '553366', '3D1A78', '110044']),
 ]
+# Styles: the palette or the custom colors, on their side or inverted, with the
+# background, digits and ambient digits colors each draws.
+PALETTE_DARK, PALETTE_LIGHT = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
+CUSTOM_BACKGROUND, CUSTOM_DIGITS = '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'
+STYLES = [
+    ('palette', PALETTE_DARK, PALETTE_LIGHT, PALETTE_LIGHT),
+    ('palette_inverted', PALETTE_LIGHT, PALETTE_DARK, PALETTE_LIGHT),
+    ('custom', CUSTOM_BACKGROUND, CUSTOM_DIGITS, CUSTOM_DIGITS),
+    ('custom_inverted', CUSTOM_DIGITS, CUSTOM_BACKGROUND, CUSTOM_DIGITS),
+]
 DEFAULT_CUSTOM_BACKGROUND = '000000'
 DEFAULT_CUSTOM_FOREGROUND = 'FFFFFF'
 
@@ -286,22 +296,6 @@ def indent(lines, spaces):
     return [' ' * spaces + line for line in lines]
 
 
-def sides_xml(glyphs, size, corners, dark, light, name):
-    """The drawing, or inverted, after the invert switch. In ambient mode both
-    keep the light color, on black."""
-    out = ['<BooleanConfiguration id="invert">']
-    for option, background, foreground in (('FALSE', dark, light), ('TRUE', light, dark)):
-        side = f'{name}_inverted' if option == 'TRUE' else f'{name}_normal'
-        out += [
-            f'  <BooleanOption id="{option}">',
-            f'    <Group name="{side}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        ]
-        out += indent(drawing_xml(glyphs, size, corners, background, foreground, light, side), 2)
-        out += ['    </Group>', '  </BooleanOption>']
-    out.append('</BooleanConfiguration>')
-    return out
-
-
 def watchface_xml(glyphs):
     for english, _, dark, light in PALETTES:
         assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
@@ -327,8 +321,14 @@ def watchface_xml(glyphs):
             for index, (_, _, dark, light) in enumerate(PALETTES)]
     out += [
         '    </ColorConfiguration>',
-        '    <BooleanConfiguration id="invert" displayName="@string/invert" defaultValue="FALSE" />',
-        '    <BooleanConfiguration id="custom" displayName="@string/custom" defaultValue="FALSE" />',
+        # One setting picks the colors and their side: two switches, nested,
+        # do not follow the editor.
+        '    <ListConfiguration id="style" displayName="@string/style" defaultValue="palette">',
+    ]
+    out += [f'      <ListOption id="{style}" displayName="@string/style_{style}" />'
+            for style, _, _, _ in STYLES]
+    out += [
+        '    </ListConfiguration>',
     ]
     for config, default_color in (('background', DEFAULT_CUSTOM_BACKGROUND),
                                   ('foreground', DEFAULT_CUSTOM_FOREGROUND)):
@@ -342,20 +342,18 @@ def watchface_xml(glyphs):
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # A palette, or the custom background and foreground: four drawings
-        # with the invert switch.
-        '    <BooleanConfiguration id="custom">',
+        # One drawing per style. In ambient mode each keeps its light color,
+        # or the custom digits color, on black.
+        '    <ListConfiguration id="style">',
     ]
-    for option, dark, light, name in (
-            ('FALSE', '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]', 'palette'),
-            ('TRUE', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]', 'custom')):
+    for style, background, foreground, ambient in STYLES:
         out += [
-            f'      <BooleanOption id="{option}">',
-            f'        <Group name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+            f'      <ListOption id="{style}">',
+            f'        <Group name="{style}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
         ]
-        out += indent(sides_xml(glyphs, size, corners, dark, light, name), 10)
-        out += ['        </Group>', '      </BooleanOption>']
-    out += ['    </BooleanConfiguration>', '  </Scene>', '</WatchFace>', '']
+        out += indent(drawing_xml(glyphs, size, corners, background, foreground, ambient, style), 6)
+        out += ['        </Group>', '      </ListOption>']
+    out += ['    </ListConfiguration>', '  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 
