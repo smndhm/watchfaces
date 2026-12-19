@@ -111,4 +111,4 @@ Digits are pre-converted SVG→PDC files embedded as raw resources. The wscript 
 
 ### wearos/lslt — Wear OS port
 
-A Watch Face Format watch face (XML, no code) generated from lslt's glyphs: `wearos/lslt/generate.py` reads `watchfaces/lslt/src/c/digits.c` and writes `src/main/res/raw/watchface.xml`, the color and preset names and the previews. Do not edit the generated files: change `digits.c` or `generate.py`, then run it. The `Wear OS` workflow checks they are up to date, validates the XML, builds the APK and takes emulator screenshots. See `wearos/lslt/README.md`.
+A Watch Face Format watch face (XML, no code) generated from lslt's glyphs: `wearos/lslt/generate.py` reads `watchfaces/lslt/src/c/digits.c` and writes `src/main/res/raw/watchface.xml` (format 1, Wear OS 4), `src/main/res/raw-v34/watchface.xml` (format 2 with the presets as Flavors, Wear OS 5), the color and preset names and the previews. Do not edit the generated files: change `digits.c` or `generate.py`, then run it. The `Wear OS` workflow checks they are up to date, validates the XML, builds the APK and takes emulator screenshots. See `wearos/lslt/README.md`.

@@ -7,7 +7,8 @@ Usage: wearos/lslt/generate.py [--check]
 Reads the regular and bold rectangles of each digit from
 watchfaces/lslt/src/c/digits.c, so both watch faces share one drawing, and writes:
 
-  src/main/res/raw/watchface.xml             the watch face
+  src/main/res/raw/watchface.xml             the watch face, Watch Face Format 1 (Wear OS 4)
+  src/main/res/raw-v34/watchface.xml         the same with the presets as Flavors, format 2 (Wear OS 5)
   src/main/res/values/palettes_strings.xml    the names of the palettes
   src/main/res/values-fr/palettes_strings.xml the names of the palettes in French
   src/main/res/drawable-nodpi/preview.png the picture shown in the watch face picker
@@ -31,6 +32,8 @@ ROOT = Path(__file__).resolve().parent
 DIGITS_C = ROOT.parent.parent / 'watchfaces' / 'lslt' / 'src' / 'c' / 'digits.c'
 RES = ROOT / 'src' / 'main' / 'res'
 WATCHFACE_XML = RES / 'raw' / 'watchface.xml'
+# Android picks raw-v34 from API 34, Wear OS 5, which reads format 2 (Flavors).
+WATCHFACE_V2_XML = RES / 'raw-v34' / 'watchface.xml'
 STRINGS_XML = RES / 'values' / 'palettes_strings.xml'
 STRINGS_FR_XML = RES / 'values-fr' / 'palettes_strings.xml'
 PREVIEW_PNG = RES / 'drawable-nodpi' / 'preview.png'
@@ -59,9 +62,10 @@ POSITIONS = [
     ('([MINUTE] % 10)', '([SECOND] / 59)', False),
 ]
 
-# Palettes: names in English and French, the dark and the light color. Both
-# are picked with one setting, and another swaps them. Each must reach the
-# WCAG contrast of 4.5:1 for text, checked below.
+# Presets: names in English and French, the dark background and the light
+# digits. On Wear OS 5 they are Flavors (format 2), which set the digits and
+# background settings, still editable; companion apps such as the Pixel Watch
+# one list them. Each must reach the WCAG contrast of 4.5:1 for text.
 PALETTES = [
     ('Black and white', 'Noir et blanc', '000000', 'FFFFFF'),
     ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
@@ -84,7 +88,7 @@ PALETTES = [
 DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
 
-# Custom colors, for any other pair: 10 families of 10 colors, light to dark,
+# Colors of the digits and background settings: 10 families of 10, light to dark,
 # named after their family and rank ("Blue 6"). They hold the colors of the
 # palettes, colors too close to tell apart on a watch merged, and are
 # completed with the colors farthest from all others (CIEDE2000).
@@ -100,18 +104,8 @@ CUSTOM_COLORS = [
     ('Blue', 'Bleu', ['66AAFF', '6677FF', '0077BB', '5544FF', '0F4C81', '002FA7', '2B2D6E', '1D3557', '0000AA', '023047']),
     ('Purple', 'Violet', ['C8B6FF', 'BB88FF', 'AA55EE', '7755AA', '8800CC', '663399', '3300EE', '553366', '3D1A78', '110044']),
 ]
-# Styles: the palette or the custom colors, on their side or inverted, with the
-# background, digits and ambient digits colors each draws.
-PALETTE_DARK, PALETTE_LIGHT = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
-CUSTOM_BACKGROUND, CUSTOM_DIGITS = '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'
-STYLES = [
-    ('palette', PALETTE_DARK, PALETTE_LIGHT, PALETTE_LIGHT),
-    ('palette_inverted', PALETTE_LIGHT, PALETTE_DARK, PALETTE_LIGHT),
-    ('custom', CUSTOM_BACKGROUND, CUSTOM_DIGITS, CUSTOM_DIGITS),
-    ('custom_inverted', CUSTOM_DIGITS, CUSTOM_BACKGROUND, CUSTOM_DIGITS),
-]
-DEFAULT_CUSTOM_BACKGROUND = '000000'
-DEFAULT_CUSTOM_FOREGROUND = 'FFFFFF'
+DEFAULT_BACKGROUND = '000000'
+DEFAULT_DIGITS = 'FFFFFF'
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
 # minute and should keep most of the screen off: the background goes black and
@@ -296,14 +290,12 @@ def indent(lines, spaces):
     return [' ' * spaces + line for line in lines]
 
 
-def watchface_xml(glyphs):
+def watchface_xml(glyphs, version):
     for english, _, dark, light in PALETTES:
         assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
-    customs = custom_colors()
-    colors = [color for _, _, color in customs]
-    assert len(colors) == len(set(colors)) <= 100, 'custom colors: 100 at most, all different'
+    colors = [color for _, _, color in custom_colors()]
+    assert len(colors) == len(set(colors)) <= 100, '100 colors at most, all different'
     assert all(color in colors for _, _, dark, light in PALETTES for color in (dark, light))
-    default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
     out = [
         '<?xml version="1.0" encoding="utf-8"?>',
@@ -312,48 +304,48 @@ def watchface_xml(glyphs):
         '  <Metadata key="CLOCK_TYPE" value="DIGITAL" />',
         '  <Metadata key="PREVIEW_TIME" value="12:34:56" />',
         '  <UserConfigurations>',
-        f'    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="{default}">',
     ]
-    # Two colors per option: the dark one, then the light one. (With a single
-    # color, the watch face would not follow the editor either.)
-    out += [f'      <ColorOption id="{index}" displayName="@string/palette{index}" '
-            f'colors="#FF{dark} #FF{light}" />'
-            for index, (_, _, dark, light) in enumerate(PALETTES)]
-    out += [
-        '    </ColorConfiguration>',
-        # One setting picks the colors and their side: two switches, nested,
-        # do not follow the editor.
-        '    <ListConfiguration id="style" displayName="@string/style" defaultValue="palette">',
-    ]
-    out += [f'      <ListOption id="{style}" displayName="@string/style_{style}" />'
-            for style, _, _, _ in STYLES]
-    out += [
-        '    </ListConfiguration>',
-    ]
-    for config, default_color in (('background', DEFAULT_CUSTOM_BACKGROUND),
-                                  ('foreground', DEFAULT_CUSTOM_FOREGROUND)):
+    for config, default_color in (('foreground', DEFAULT_DIGITS),
+                                  ('background', DEFAULT_BACKGROUND)):
         out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
                    f'defaultValue="{colors.index(default_color)}">')
-        # The color twice, as above.
+        # The color twice: the watch face does not follow the editor when an
+        # option holds a single color.
         out += [f'      <ColorOption id="{index}" displayName="@string/custom{index}" '
                 f'colors="#FF{color} #FF{color}" />'
                 for index, color in enumerate(colors)]
         out.append('    </ColorConfiguration>')
+    # One switch, at the top of the scene: switches nested in one another do
+    # not follow the editor.
+    out.append('    <BooleanConfiguration id="invert" displayName="@string/invert" defaultValue="FALSE" />')
+    if version >= 2:
+        out.append('    <Flavors defaultValue="preset0">')
+        for index, (_, _, dark, light) in enumerate(PALETTES):
+            out += [
+                f'      <Flavor id="preset{index}" displayName="@string/palette{index}">',
+                f'        <Configuration id="foreground" optionId="{colors.index(light)}" />',
+                f'        <Configuration id="background" optionId="{colors.index(dark)}" />',
+                '        <Configuration id="invert" optionId="FALSE" />',
+                '      </Flavor>',
+            ]
+        out.append('    </Flavors>')
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # One drawing per style. In ambient mode each keeps its light color,
-        # or the custom digits color, on black.
-        '    <ListConfiguration id="style">',
+        # The digits on the background, or inverted. In ambient mode both
+        # keep the digits color, on black.
+        '    <BooleanConfiguration id="invert">',
     ]
-    for style, background, foreground, ambient in STYLES:
+    digits, background = '[CONFIGURATION.foreground.0]', '[CONFIGURATION.background.0]'
+    for option, name, back, front in (('FALSE', 'normal', background, digits),
+                                      ('TRUE', 'inverted', digits, background)):
         out += [
-            f'      <ListOption id="{style}">',
-            f'        <Group name="{style}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+            f'      <BooleanOption id="{option}">',
+            f'        <Group name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
         ]
-        out += indent(drawing_xml(glyphs, size, corners, background, foreground, ambient, style), 6)
-        out += ['        </Group>', '      </ListOption>']
-    out += ['    </ListConfiguration>', '  </Scene>', '</WatchFace>', '']
+        out += indent(drawing_xml(glyphs, size, corners, back, front, digits, name), 6)
+        out += ['        </Group>', '      </BooleanOption>']
+    out += ['    </BooleanConfiguration>', '  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 
@@ -406,7 +398,8 @@ def main():
 
     glyphs = read_glyphs(DIGITS_C)
     files = {
-        WATCHFACE_XML: watchface_xml(glyphs),
+        WATCHFACE_XML: watchface_xml(glyphs, version=1),
+        WATCHFACE_V2_XML: watchface_xml(glyphs, version=2),
         STRINGS_XML: strings_xml(),
         STRINGS_FR_XML: strings_xml(french=True),
     }

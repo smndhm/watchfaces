@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="palette">Couleurs</string>
-  <string name="style">Style</string>
-  <string name="style_palette">Palette</string>
-  <string name="style_palette_inverted">Palette inversée</string>
-  <string name="style_custom">Personnalisé</string>
-  <string name="style_custom_inverted">Personnalisé inversé</string>
-  <string name="background">Fond</string>
   <string name="foreground">Chiffres</string>
+  <string name="background">Fond</string>
+  <string name="invert">Inverser</string>
 </resources>
