@@ -11,9 +11,8 @@
     <meta-data
         android:name="com.google.android.wearable.standalone"
         android:value="true" />
-    <!-- 1 on Wear OS 4, 2 from Wear OS 5 (values-v34): it picks res/raw-v34. -->
     <property
         android:name="com.google.wear.watchface.format.version"
-        android:value="@integer/wff_version" />
+        android:value="1" />
   </application>
 </manifest>

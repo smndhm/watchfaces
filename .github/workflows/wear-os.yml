@@ -41,8 +41,6 @@ jobs:
           ./gradlew -q :specification:validator:executable-jar
           java -jar specification/validator/build/libs/wff-validator.jar 1 \
             "$GITHUB_WORKSPACE/wearos/lslt/src/main/res/raw/watchface.xml"
-          java -jar specification/validator/build/libs/wff-validator.jar 2 \
-            "$GITHUB_WORKSPACE/wearos/lslt/src/main/res/raw-v34/watchface.xml"
 
       - name: Build the APK
         run: ./gradlew assembleDebug
@@ -52,16 +50,15 @@ jobs:
           name: lslt-wear-os-apk
           path: wearos/lslt/build/outputs/apk/debug/*.apk
 
-      - name: Build an APK with inverted colors by default
+      - name: Build an APK with the Pebble preset by default
         run: |
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-default.apk
-          sed -i '/BooleanConfiguration id="invert" /s/defaultValue="FALSE"/defaultValue="TRUE"/' \
-            src/main/res/raw/watchface.xml src/main/res/raw-v34/watchface.xml
-          grep -q 'BooleanConfiguration id="invert" .*defaultValue="TRUE"' src/main/res/raw/watchface.xml
-          grep -q 'BooleanConfiguration id="invert" .*defaultValue="TRUE"' src/main/res/raw-v34/watchface.xml
+          sed -i '/ColorConfiguration id="palette" /s/defaultValue="0"/defaultValue="16"/' \
+            src/main/res/raw/watchface.xml
+          grep -q 'ColorConfiguration id="palette" .*defaultValue="16"' src/main/res/raw/watchface.xml
           ./gradlew assembleDebug
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-colors.apk
-          git checkout -- src/main/res/raw/watchface.xml src/main/res/raw-v34/watchface.xml
+          git checkout -- src/main/res/raw/watchface.xml
 
       - name: Enable KVM for the emulator
         run: |

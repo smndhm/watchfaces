@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <!-- Wear OS 5 and later read format 2, with the presets, from res/raw-v34/watchface.xml. -->
-  <integer name="wff_version">2</integer>
-</resources>

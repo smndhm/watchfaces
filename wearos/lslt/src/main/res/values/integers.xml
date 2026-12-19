@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <!-- Watch Face Format version of res/raw/watchface.xml, for Wear OS 4. -->
-  <integer name="wff_version">1</integer>
-</resources>
