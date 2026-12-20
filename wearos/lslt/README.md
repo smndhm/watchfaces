@@ -20,8 +20,10 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 - The weight is the same as on Pebble: the minutes over the hour for the hour digits, the seconds over the minute for the minute digits.
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
-- Colors are chosen in the watch face editor among 18 presets: black and white first, then Christmas (gold on fir green), then a dark background and light digits from known palettes (Pantone colors of the year, Klein blue, Coolors). Each reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks, and colors too close to tell apart on a watch (CIEDE2000) are merged. Each option holds both colors, the background and the digits: with a single color per option, the watch face would not follow the editor.
-- In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the digits color of the preset.
+- Colors are chosen in the watch face editor among 18 presets: black and white first, then Christmas (gold on fir green), then a dark background and light digits from known palettes (Pantone colors of the year, Klein blue, Coolors). Each reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks, and colors too close to tell apart on a watch (CIEDE2000) are merged.
+- The last choice, Custom, shows the digits and background settings instead, among 100 colors: 10 families of 10, light to dark, named after their family and rank, holding the colors of the presets and completed with the colors farthest from all others.
+- The watch face draws the custom background and digits, then the preset over them: a preset hides them, and Custom, transparent, shows them. No switch is needed, which matters: switches nested in one another do not follow the editor. Each color option holds two colors: with a single one, the watch face does not follow the editor either.
+- In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the digits color of the preset, or the custom one.
 
 ## Develop
 
