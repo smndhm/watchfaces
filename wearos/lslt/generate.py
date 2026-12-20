@@ -83,12 +83,12 @@ PALETTES = [
 DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
 
-# Custom colors, for the digits and background settings: 10 families of 10, light to dark,
+# Custom colors, for the digits and background settings: 10 families, light to dark,
 # named after their family and rank ("Blue 6"). They hold the colors of the
 # palettes, colors too close to tell apart on a watch merged, and are
 # completed with the colors farthest from all others (CIEDE2000).
 CUSTOM_COLORS = [
-    ('Gray', 'Gris', ['FFFFFF', 'DFDFDF', 'C0C0C0', 'A2A2A2', '858585', '696969', '4E4E4E', '353535', '1E1E1E', '000000']),
+    ('Gray', 'Gris', ['FFFFFF', 'C0C0C0', 'A2A2A2', '858585', '696969', '4E4E4E', '353535', '1E1E1E', '000000']),
     ('Red', 'Rouge', ['FF8877', 'FF6688', 'BB7766', 'FF1111', 'BB6677', 'BB4422', 'BB2649', '9B2226', '6D071A', '442222']),
     ('Pink', 'Rose', ['FFE4E8', 'F8C8DC', 'FF88CC', 'FF55FF', 'BB66AA', 'EE0088', 'BB00AA', '884466', '771177', '4A1942']),
     ('Orange', 'Orange', ['FFCC88', 'FFC09F', 'FFB703', 'FF9900', 'FF8C42', 'CC9955', 'FF6633', 'CC6611', '997722', '995500']),
@@ -99,8 +99,6 @@ CUSTOM_COLORS = [
     ('Blue', 'Bleu', ['66AAFF', '6677FF', '0077BB', '5544FF', '0F4C81', '002FA7', '2B2D6E', '1D3557', '0000AA', '023047']),
     ('Purple', 'Violet', ['C8B6FF', 'BB88FF', 'AA55EE', '7755AA', '8800CC', '663399', '3300EE', '553366', '3D1A78', '110044']),
 ]
-DEFAULT_BACKGROUND = '000000'
-DEFAULT_DIGITS = 'FFFFFF'
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
 # minute and should keep most of the screen off: the background goes black and
@@ -259,19 +257,22 @@ def time_xml(glyphs, size, corners, ambient, color, name):
     return out
 
 
-def drawing_xml(glyphs, size, corners, background, foreground, ambient, name):
-    """Background and digits, in the colors these configuration values give."""
-    out = [
-        f'    <PartDraw name="{name}_background" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+def background_xml(color, name):
+    """The whole screen in a color, off in ambient mode."""
+    return [
+        f'    <PartDraw name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         f'      <Rectangle x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        f'        <Fill color="{background}" />',
+        f'        <Fill color="{color}" />',
         '      </Rectangle>',
         '    </PartDraw>',
     ]
-    out += time_xml(glyphs, size, corners, False, foreground, name)
-    out += time_xml(glyphs, size, corners, True, ambient, name)
-    return out
+
+
+def digits_xml(glyphs, size, corners, color, name):
+    """The digits growing bolder, and thin in ambient mode, in a color."""
+    return (time_xml(glyphs, size, corners, False, color, name)
+            + time_xml(glyphs, size, corners, True, color, name))
 
 
 def custom_colors():
@@ -281,15 +282,11 @@ def custom_colors():
             for rank, color in enumerate(colors, start=1)]
 
 
-def indent(lines, spaces):
-    return [' ' * spaces + line for line in lines]
-
-
 def watchface_xml(glyphs):
     for english, _, dark, light in PALETTES:
         assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
     colors = [color for _, _, color in custom_colors()]
-    assert len(colors) == len(set(colors)) <= 100, '100 colors at most, all different'
+    assert len(colors) == len(set(colors)) <= 99, '99 colors at most, with the preset one'
     assert all(color in colors for _, _, dark, light in PALETTES for color in (dark, light))
     default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
@@ -307,38 +304,33 @@ def watchface_xml(glyphs):
     out += [f'      <ColorOption id="{index}" displayName="@string/palette{index}" '
             f'colors="#FF{dark} #FF{light}" />'
             for index, (_, _, dark, light) in enumerate(PALETTES)]
-    out += [
-        '    </ColorConfiguration>',
-        # One switch, at the top of the scene: switches nested in one another
-        # do not follow the editor.
-        '    <BooleanConfiguration id="custom" displayName="@string/custom" defaultValue="FALSE" />',
-    ]
-    for config, default_color in (('foreground', DEFAULT_DIGITS),
-                                  ('background', DEFAULT_BACKGROUND)):
-        out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
-                   f'defaultValue="{colors.index(default_color)}">')
+    out.append('    </ColorConfiguration>')
+    for config in ('foreground', 'background'):
+        out += [
+            f'    <ColorConfiguration id="{config}" displayName="@string/{config}" defaultValue="preset">',
+            # Transparent: the preset shows through.
+            '      <ColorOption id="preset" displayName="@string/use_preset" colors="#00000000 #00000000" />',
+        ]
         # The color twice, as above.
         out += [f'      <ColorOption id="{index}" displayName="@string/custom{index}" '
                 f'colors="#FF{color} #FF{color}" />'
                 for index, color in enumerate(colors)]
         out.append('    </ColorConfiguration>')
+    preset_back, preset_digits = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
+    custom_back, custom_digits = '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # The preset, or the custom digits and background. In ambient mode
-        # both keep the digits color, on black.
-        '    <BooleanConfiguration id="custom">',
+        # The preset, under the custom background and digits: each custom
+        # setting covers the preset once it is a color, not the transparent
+        # preset option. No switch: switches nested in one another do not
+        # follow the editor, and editing a color is enough to customize.
     ]
-    for option, name, back, front in (
-            ('FALSE', 'preset', '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'),
-            ('TRUE', 'custom', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]')):
-        out += [
-            f'      <BooleanOption id="{option}">',
-            f'        <Group name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        ]
-        out += indent(drawing_xml(glyphs, size, corners, back, front, front, name), 6)
-        out += ['        </Group>', '      </BooleanOption>']
-    out += ['    </BooleanConfiguration>', '  </Scene>', '</WatchFace>', '']
+    out += background_xml(preset_back, 'preset_background')
+    out += background_xml(custom_back, 'custom_background')
+    out += digits_xml(glyphs, size, corners, preset_digits, 'preset')
+    out += digits_xml(glyphs, size, corners, custom_digits, 'custom')
+    out += ['  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 

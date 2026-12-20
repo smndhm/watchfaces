@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="palette">Couleurs</string>
-  <string name="custom">Personnalisé</string>
+  <string name="use_preset">Préréglage</string>
   <string name="foreground">Chiffres</string>
   <string name="background">Fond</string>
 </resources>

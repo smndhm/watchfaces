@@ -2,7 +2,7 @@
 <resources>
   <string name="watch_face_name">LSLT</string>
   <string name="palette">Colors</string>
-  <string name="custom">Custom</string>
+  <string name="use_preset">Preset</string>
   <string name="foreground">Digits</string>
   <string name="background">Background</string>
 </resources>
