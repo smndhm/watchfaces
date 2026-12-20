@@ -35,6 +35,7 @@ STRINGS_XML = RES / 'values' / 'palettes_strings.xml'
 STRINGS_FR_XML = RES / 'values-fr' / 'palettes_strings.xml'
 PREVIEW_PNG = RES / 'drawable-nodpi' / 'preview.png'
 PREVIEWS_DIR = ROOT / 'previews'
+STORE_DIR = ROOT / 'store'
 
 NAMES = ['zero', 'one', 'two', 'three', 'four',
          'five', 'six', 'seven', 'eight', 'nine']
@@ -95,6 +96,17 @@ CONTRAST_EXCEPTIONS = {'Christmas'}
 # Previews: the times and colors of watchfaces/lslt/screenshots/config.json.
 PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 56))]
 PREVIEW_COLORS = ('0000AA', 'FF55FF')
+
+# Google Play: in ambient mode, a watch face lights 15% of its pixels at most,
+# on average, white counting 100% (WO-P7).
+MAX_AMBIENT_LIGHT = 0.15
+# Store screenshots: 1:1, the watch face only, showing its presets (WO-G6), at
+# a time where the hour digits are half bold.
+STORE_TIME = (10, 30, 30)
+STORE_PRESETS = ['Black and white', 'Christmas', 'Klein and yellow',
+                 'Plum and peach', 'Navy and orange', 'Pebble']
+STORE_SIZE = 1024
+ICON_SIZE = 512
 
 
 def contrast(color1, color2):
@@ -332,6 +344,24 @@ def render(glyphs, time, background, foreground, ambient=False, pixels=CANVAS):
     return round_image.resize((pixels, pixels), Image.LANCZOS)
 
 
+def ambient_light(glyphs):
+    """The largest share of the screen the thin white digits light, over a day."""
+    from PIL import ImageStat
+
+    pixels = 150
+    def light(time):
+        image = render(glyphs, time, '000000', 'FFFFFF', ambient=True, pixels=pixels)
+        lit = ImageStat.Stat(image.convert('L')).sum[0] / 255
+        return lit / (3.14159 * (pixels / 2) ** 2)
+    # Each digit lights its own area: the largest of each position adds up.
+    hours = range(24)
+    tens = max(light((hour // 10 * 10, 0, 0)) - light((0, 0, 0)) for hour in hours)
+    units = max(light((hour % 10, 0, 0)) - light((0, 0, 0)) for hour in hours)
+    minute_tens = max(light((0, minute * 10, 0)) - light((0, 0, 0)) for minute in range(6))
+    minute_units = max(light((0, minute, 0)) - light((0, 0, 0)) for minute in range(10))
+    return light((0, 0, 0)) + tens + units + minute_tens + minute_units
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--check', action='store_true',
@@ -359,6 +389,19 @@ def main():
 
     PREVIEW_PNG.parent.mkdir(parents=True, exist_ok=True)
     render(glyphs, (12, 34, 56), '000000', 'FFFFFF', pixels=300).save(PREVIEW_PNG)
+    share = ambient_light(glyphs)
+    assert share <= MAX_AMBIENT_LIGHT, f'ambient mode lights {share:.0%} of the screen'
+    print(f'Ambient mode lights {share:.1%} of the screen at most (limit {MAX_AMBIENT_LIGHT:.0%}).')
+
+    STORE_DIR.mkdir(exist_ok=True)
+    presets = {english: (dark, light) for english, _, dark, light in PALETTES}
+    for index, name in enumerate(STORE_PRESETS, start=1):
+        render(glyphs, STORE_TIME, *presets[name], pixels=STORE_SIZE).save(
+            STORE_DIR / f'screenshot-{index}.png')
+    # The icon: the watch face, centered, touching the edges (WO-G4).
+    render(glyphs, STORE_TIME, *presets[DEFAULT_PALETTE], pixels=ICON_SIZE).save(
+        STORE_DIR / 'icon.png')
+
     PREVIEWS_DIR.mkdir(exist_ok=True)
     for slug, time in PREVIEW_SHOTS:
         render(glyphs, time, *PREVIEW_COLORS).save(PREVIEWS_DIR / f'{slug}.png')

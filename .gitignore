@@ -8,3 +8,6 @@ docs/
 watchfaces/**/package-lock.json
 watchfaces/**/pnpm-lock.yaml
 watchfaces/**/yarn.lock
+
+# The design system, copied by the Pages workflow
+site/ds/

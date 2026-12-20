@@ -51,3 +51,12 @@ adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es ope
 ```
 
 Touch the screen if it still shows the previous watch face. On a watch, turn on wireless debugging in its developer options and `adb connect` to it first.
+
+## Release on Google Play
+
+- `generate.py` also writes the listing's icon and screenshots in `store/`, and checks that ambient mode lights at most 15% of the screen, as Google Play requires.
+- `store/feature-graphic.mjs` renders the feature graphics (1024 × 500) from their pages, which use the design system (`@dume/ds`): `pnpm install`, then `node wearos/lslt/store/feature-graphic.mjs` from the repository root, with Playwright installed.
+- `store/listing.md` holds the listing's texts, in English and French, to paste in the Play Console.
+- The privacy policy is a page of the repository's site, in `site/`, published by the [Pages workflow](../../.github/workflows/pages.yml) with the design system: https://smndhm.github.io/watchfaces/lslt/privacy/.
+- The Wear OS workflow builds the bundle for Google Play (`bundleRelease`), signed with the upload key when the repository's secrets hold it (`LSLT_KEYSTORE_BASE64`, `LSLT_KEYSTORE_PASSWORD`, `LSLT_KEY_ALIAS`, `LSLT_KEY_PASSWORD`), and checks its memory footprint with Google Play's evaluator.
+
