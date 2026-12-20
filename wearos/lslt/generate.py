@@ -8,8 +8,8 @@ Reads the regular and bold rectangles of each digit from
 watchfaces/lslt/src/c/digits.c, so both watch faces share one drawing, and writes:
 
   src/main/res/raw/watchface.xml             the watch face
-  src/main/res/values/palettes_strings.xml    the names of the palettes
-  src/main/res/values-fr/palettes_strings.xml the names of the palettes in French
+  src/main/res/values/palettes_strings.xml    the names of the presets
+  src/main/res/values-fr/palettes_strings.xml the names of the presets in French
   src/main/res/drawable-nodpi/preview.png the picture shown in the watch face picker
   previews/*.png                         thin, mid and bold, as in the Pebble screenshots
 
@@ -63,6 +63,7 @@ POSITIONS = [
 # digits. Each must reach the WCAG contrast of 4.5:1 for text, checked below.
 PALETTES = [
     ('Black and white', 'Noir et blanc', '000000', 'FFFFFF'),
+    ('Christmas', 'Noël', '0F4D2B', 'F8B229'),
     ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
     ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD500'),
     ('Plum and peach', 'Prune et pêche', '4A1942', 'FFC09F'),
@@ -83,27 +84,10 @@ PALETTES = [
 DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
 
-# Custom colors, for the digits and background settings: 10 families, light to dark,
-# named after their family and rank ("Blue 6"). They hold the colors of the
-# palettes, colors too close to tell apart on a watch merged, and are
-# completed with the colors farthest from all others (CIEDE2000).
-CUSTOM_COLORS = [
-    ('Gray', 'Gris', ['FFFFFF', 'C0C0C0', 'A2A2A2', '858585', '696969', '4E4E4E', '353535', '1E1E1E', '000000']),
-    ('Red', 'Rouge', ['FF8877', 'FF6688', 'BB7766', 'FF1111', 'BB6677', 'BB4422', 'BB2649', '9B2226', '6D071A', '442222']),
-    ('Pink', 'Rose', ['FFE4E8', 'F8C8DC', 'FF88CC', 'FF55FF', 'BB66AA', 'EE0088', 'BB00AA', '884466', '771177', '4A1942']),
-    ('Orange', 'Orange', ['FFCC88', 'FFC09F', 'FFB703', 'FF9900', 'FF8C42', 'CC9955', 'FF6633', 'CC6611', '997722', '995500']),
-    ('Brown', 'Brun', ['888855', '666633', '775544', '775500', '883300', '554433', '444422', '663322', '553300', '332211']),
-    ('Yellow', 'Jaune', ['FAF3DD', 'E4F04E', 'FFD500', 'DDCC77', 'BBCC55', 'BBAA66', 'AAAA00', 'BB9922', '778800', '554400']),
-    ('Green', 'Vert', ['33FFCC', '00FF66', 'B7E4C7', '33BB00', '00AA77', '559944', '448877', '007700', '004400', '0B3D2E']),
-    ('Teal', 'Turquoise', ['00FFFF', 'A8DADC', '55DDEE', '22CCFF', '33CCAA', '00BBBB', '2299BB', '009999', '006677', '00674F']),
-    ('Blue', 'Bleu', ['66AAFF', '6677FF', '0077BB', '5544FF', '0F4C81', '002FA7', '2B2D6E', '1D3557', '0000AA', '023047']),
-    ('Purple', 'Violet', ['C8B6FF', 'BB88FF', 'AA55EE', '7755AA', '8800CC', '663399', '3300EE', '553366', '3D1A78', '110044']),
-]
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
 # minute and should keep most of the screen off: the background goes black and
-# the four digits stay thin, in the light color of the palette, or in the
-# custom foreground color.
+# the four digits stay thin, in the digits color of the preset.
 
 # Previews: the times and colors of watchfaces/lslt/screenshots/config.json.
 PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 56))]
@@ -275,19 +259,9 @@ def digits_xml(glyphs, size, corners, color, name):
             + time_xml(glyphs, size, corners, True, color, name))
 
 
-def custom_colors():
-    """(english name, french name, RRGGBB) of the 100 custom colors, in order."""
-    return [(f'{english} {rank}', f'{french} {rank}', color)
-            for english, french, colors in CUSTOM_COLORS
-            for rank, color in enumerate(colors, start=1)]
-
-
 def watchface_xml(glyphs):
     for english, _, dark, light in PALETTES:
         assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
-    colors = [color for _, _, color in custom_colors()]
-    assert len(colors) == len(set(colors)) <= 99, '99 colors at most, with the preset one'
-    assert all(color in colors for _, _, dark, light in PALETTES for color in (dark, light))
     default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
     out = [
@@ -304,32 +278,13 @@ def watchface_xml(glyphs):
     out += [f'      <ColorOption id="{index}" displayName="@string/palette{index}" '
             f'colors="#FF{dark} #FF{light}" />'
             for index, (_, _, dark, light) in enumerate(PALETTES)]
-    out.append('    </ColorConfiguration>')
-    for config in ('foreground', 'background'):
-        out += [
-            f'    <ColorConfiguration id="{config}" displayName="@string/{config}" defaultValue="preset">',
-            # Transparent: the preset shows through.
-            '      <ColorOption id="preset" displayName="@string/use_preset" colors="#00000000 #00000000" />',
-        ]
-        # The color twice, as above.
-        out += [f'      <ColorOption id="{index}" displayName="@string/custom{index}" '
-                f'colors="#FF{color} #FF{color}" />'
-                for index, color in enumerate(colors)]
-        out.append('    </ColorConfiguration>')
-    preset_back, preset_digits = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
-    custom_back, custom_digits = '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'
     out += [
+        '    </ColorConfiguration>',
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # The preset, under the custom background and digits: each custom
-        # setting covers the preset once it is a color, not the transparent
-        # preset option. No switch: switches nested in one another do not
-        # follow the editor, and editing a color is enough to customize.
     ]
-    out += background_xml(preset_back, 'preset_background')
-    out += background_xml(custom_back, 'custom_background')
-    out += digits_xml(glyphs, size, corners, preset_digits, 'preset')
-    out += digits_xml(glyphs, size, corners, custom_digits, 'custom')
+    out += background_xml('[CONFIGURATION.palette.0]', 'background')
+    out += digits_xml(glyphs, size, corners, '[CONFIGURATION.palette.1]', 'digits')
     out += ['  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
@@ -340,8 +295,6 @@ def strings_xml(french=False):
            '<resources>']
     out += [f'  <string name="palette{index}">{french_name if french else english}</string>'
             for index, (english, french_name, _, _) in enumerate(PALETTES)]
-    out += [f'  <string name="custom{index}">{french_name if french else english}</string>'
-            for index, (english, french_name, _) in enumerate(custom_colors())]
     out += ['</resources>', '']
     return '\n'.join(out)
 
