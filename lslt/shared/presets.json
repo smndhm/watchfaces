@@ -1,0 +1,150 @@
+{
+  "description": "LSLT's color presets, shared by its versions: a dark background and light digits, each pair reaching the WCAG contrast of 4.5:1 for text unless it says why not. The first is the default.",
+  "presets": [
+    {
+      "name": {
+        "en": "Black and white",
+        "fr": "Noir et blanc"
+      },
+      "background": "#000000",
+      "digits": "#FFFFFF"
+    },
+    {
+      "name": {
+        "en": "Christmas",
+        "fr": "Noël"
+      },
+      "background": "#0B3D22",
+      "digits": "#FF4136",
+      "contrastException": "Christmas is only Christmas in its classic green and red: the darkest fir green and a bright red reach 3.6:1."
+    },
+    {
+      "name": {
+        "en": "Fir and lime",
+        "fr": "Vert sapin et citron"
+      },
+      "background": "#0B3D2E",
+      "digits": "#E4F04E"
+    },
+    {
+      "name": {
+        "en": "Violet and yellow",
+        "fr": "Violet et jaune"
+      },
+      "background": "#3D1A78",
+      "digits": "#FFD500"
+    },
+    {
+      "name": {
+        "en": "Plum and peach",
+        "fr": "Prune et pêche"
+      },
+      "background": "#4A1942",
+      "digits": "#FFC09F"
+    },
+    {
+      "name": {
+        "en": "Burgundy and pink",
+        "fr": "Bordeaux et rose"
+      },
+      "background": "#6D071A",
+      "digits": "#F8C8DC"
+    },
+    {
+      "name": {
+        "en": "Navy and sky blue",
+        "fr": "Marine et bleu ciel"
+      },
+      "background": "#1D3557",
+      "digits": "#A8DADC"
+    },
+    {
+      "name": {
+        "en": "Navy and orange",
+        "fr": "Marine et orange"
+      },
+      "background": "#023047",
+      "digits": "#FFB703"
+    },
+    {
+      "name": {
+        "en": "Forest and mint",
+        "fr": "Forêt et menthe"
+      },
+      "background": "#0B3D2E",
+      "digits": "#B7E4C7"
+    },
+    {
+      "name": {
+        "en": "Klein and yellow",
+        "fr": "Klein et jaune"
+      },
+      "background": "#002FA7",
+      "digits": "#FFD500"
+    },
+    {
+      "name": {
+        "en": "Brick and cream",
+        "fr": "Brique et crème"
+      },
+      "background": "#9B2226",
+      "digits": "#FAF3DD"
+    },
+    {
+      "name": {
+        "en": "Indigo and lavender",
+        "fr": "Indigo et lavande"
+      },
+      "background": "#2B2D6E",
+      "digits": "#C8B6FF"
+    },
+    {
+      "name": {
+        "en": "Blue and yellow",
+        "fr": "Bleu et jaune"
+      },
+      "background": "#0F4C81",
+      "digits": "#FFD500"
+    },
+    {
+      "name": {
+        "en": "Violet and orange",
+        "fr": "Violet et orange"
+      },
+      "background": "#3D1A78",
+      "digits": "#FF8C42"
+    },
+    {
+      "name": {
+        "en": "Klein and pink",
+        "fr": "Klein et rose"
+      },
+      "background": "#002FA7",
+      "digits": "#F8C8DC"
+    },
+    {
+      "name": {
+        "en": "Emerald and cream",
+        "fr": "Émeraude et crème"
+      },
+      "background": "#00674F",
+      "digits": "#FAF3DD"
+    },
+    {
+      "name": {
+        "en": "Magenta and pink",
+        "fr": "Magenta et rose"
+      },
+      "background": "#BB2649",
+      "digits": "#FFE4E8"
+    },
+    {
+      "name": {
+        "en": "Pebble",
+        "fr": "Pebble"
+      },
+      "background": "#0000AA",
+      "digits": "#FF55FF"
+    }
+  ]
+}

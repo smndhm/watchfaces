@@ -1,7 +1,7 @@
 // Renders the feature graphics of the Google Play listing, 1024 × 500, from
 // their pages, which use the design system: run it from the repository root,
-// after wearos/lslt/generate.py and pnpm install.
-// Usage: node wearos/lslt/store/feature-graphic.mjs
+// after lslt/wear-os/generate.py and pnpm install.
+// Usage: node lslt/wear-os/store/feature-graphic.mjs
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 

@@ -1,6 +1,6 @@
 # LSLT for Wear OS
 
-An experiment: the [LSLT](../../watchfaces/lslt/) Pebble watchface as a Wear OS watch face, in the [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF), version 1 (Wear OS 4 and later).
+An experiment: the [LSLT](../pebble/) Pebble watchface as a Wear OS watch face, in the [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF), version 1 (Wear OS 4 and later).
 
 | Thin | Mid | Bold | Ambient |
 |---|---|---|---|
@@ -14,13 +14,13 @@ These previews are drawn by `generate.py`. On a Wear OS emulator:
 
 ## How it works
 
-A WFF watch face is XML that the watch draws itself: there is no code. `generate.py` writes it from the Pebble glyphs in `watchfaces/lslt/src/c/digits.c`, so both watch faces share one drawing:
+A WFF watch face is XML that the watch draws itself: there is no code. `generate.py` writes it from the Pebble glyphs in `lslt/pebble/src/c/digits.c`, so both watch faces share one drawing:
 
 - Each digit is the same set of rectangles as on Pebble. Every rectangle moves linearly between its regular and bold position, so it is written once, with a `Transform` per coordinate that adds the distance to its bold position times the weight.
 - The weight is the same as on Pebble: the minutes over the hour for the hour digits, the seconds over the minute for the minute digits.
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
-- Colors are chosen in the watch face editor among 18 presets: black and white first, then Christmas (red on fir green), then a dark background and light digits from known palettes (Pantone colors of the year, Klein blue, Coolors). Each reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks, except Christmas: it is only Christmas in its classic green and red, at 3.6:1 with the darkest green and a bright red, and colors too close to tell apart on a watch (CIEDE2000) are merged. Each option holds both colors, the background and the digits: with a single color per option, the watch face would not follow the editor.
+- Colors are chosen in the watch face editor among 18 presets, from `lslt/shared/presets.json`, which LSLT's versions share: black and white first, then Christmas (red on fir green), then a dark background and light digits from known palettes (Pantone colors of the year, Klein blue, Coolors). Each reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks, except Christmas: it is only Christmas in its classic green and red, at 3.6:1 with the darkest green and a bright red, and colors too close to tell apart on a watch (CIEDE2000) are merged. Each option holds both colors, the background and the digits: with a single color per option, the watch face would not follow the editor.
 - In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the digits color of the preset.
 
 ## Develop
@@ -28,14 +28,14 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 `generate.py` needs Python 3 and Pillow, for the previews:
 
 ```bash
-wearos/lslt/generate.py          # write watchface.xml, the color names and the previews
-wearos/lslt/generate.py --check  # fail if the XML files are not up to date
+lslt/wear-os/generate.py          # write watchface.xml, the color names and the previews
+lslt/wear-os/generate.py --check  # fail if the XML files are not up to date
 ```
 
 Building the APK needs the Android SDK (Android Studio, or `ANDROID_HOME`) and JDK 17:
 
 ```bash
-cd wearos/lslt
+cd lslt/wear-os
 ./gradlew assembleDebug
 ```
 
@@ -55,7 +55,7 @@ Touch the screen if it still shows the previous watch face. On a watch, turn on 
 ## Release on Google Play
 
 - `generate.py` also writes the listing's icon and screenshots in `store/`, and checks that ambient mode lights at most 15% of the screen, as Google Play requires.
-- `store/feature-graphic.mjs` renders the feature graphics (1024 × 500) from their pages, which use the design system (`@dume/ds`): `pnpm install`, then `node wearos/lslt/store/feature-graphic.mjs` from the repository root, with Playwright installed.
+- `store/feature-graphic.mjs` renders the feature graphics (1024 × 500) from their pages, which use the design system (`@dume/ds`): `pnpm install`, then `node lslt/wear-os/store/feature-graphic.mjs` from the repository root, with Playwright installed.
 - `store/listing.md` holds the listing's texts, in English and French, to paste in the Play Console.
 - The privacy policy is a page of the repository's site, in `site/`, published by the [Pages workflow](../../.github/workflows/pages.yml) with the design system: https://smndhm.github.io/watchfaces/lslt/privacy/.
 - The Wear OS workflow builds the bundle for Google Play (`bundleRelease`), signed with the upload key when the repository's secrets hold it (`LSLT_KEYSTORE_BASE64`, `LSLT_KEYSTORE_PASSWORD`, `LSLT_KEY_ALIAS`, `LSLT_KEY_PASSWORD`), and checks its memory footprint with Google Play's evaluator.
