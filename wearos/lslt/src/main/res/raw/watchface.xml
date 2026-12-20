@@ -6,7 +6,7 @@
   <UserConfigurations>
     <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="0">
       <ColorOption id="0" displayName="@string/palette0" colors="#FF000000 #FFFFFFFF" />
-      <ColorOption id="1" displayName="@string/palette1" colors="#FF0F4D2B #FFF8B229" />
+      <ColorOption id="1" displayName="@string/palette1" colors="#FF0B3D22 #FFFF4136" />
       <ColorOption id="2" displayName="@string/palette2" colors="#FF0B3D2E #FFE4F04E" />
       <ColorOption id="3" displayName="@string/palette3" colors="#FF3D1A78 #FFFFD500" />
       <ColorOption id="4" displayName="@string/palette4" colors="#FF4A1942 #FFFFC09F" />

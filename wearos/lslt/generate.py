@@ -63,7 +63,7 @@ POSITIONS = [
 # digits. Each must reach the WCAG contrast of 4.5:1 for text, checked below.
 PALETTES = [
     ('Black and white', 'Noir et blanc', '000000', 'FFFFFF'),
-    ('Christmas', 'Noël', '0F4D2B', 'F8B229'),
+    ('Christmas', 'Noël', '0B3D22', 'FF4136'),
     ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
     ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD500'),
     ('Plum and peach', 'Prune et pêche', '4A1942', 'FFC09F'),
@@ -83,6 +83,9 @@ PALETTES = [
 ]
 DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
+# Presets allowed under that contrast: Christmas is only Christmas in its
+# classic green and red, here the darkest green and a bright red (3.6:1).
+CONTRAST_EXCEPTIONS = {'Christmas'}
 
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
@@ -261,7 +264,8 @@ def digits_xml(glyphs, size, corners, color, name):
 
 def watchface_xml(glyphs):
     for english, _, dark, light in PALETTES:
-        assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
+        assert (contrast(dark, light) >= MIN_CONTRAST
+                or english in CONTRAST_EXCEPTIONS), f'{english}: contrast too low'
     default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
     out = [
