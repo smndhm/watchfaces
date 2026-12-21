@@ -108,7 +108,7 @@ The interpolation factor encodes time progression:
 
 Glyph results are cached in `CachedGlyph` structs and only recalculated when the digit or interpolation value changes, reducing per-second CPU work.
 
-The settings page offers presets, shared with the Wear OS version, and two color pickers: a preset sets the colors, changing a color makes them custom, and the watch only receives `BGCOLOR` and `FGCOLOR`. `lslt/pebble/generate.py` writes `src/pkjs/presets.js` from `lslt/shared/presets.json`, rounding each color to Pebble's 64. Do not edit the generated file. The `Pebble` workflow checks the generated files, builds the watch face and takes the screenshots. The `Publish LSLT on the Pebble appstore` workflow, run by hand from `main`, uploads a release to Core Devices' appstore with `pebble publish` (see `lslt/pebble/README.md`, Release).
+The settings page offers presets, shared with the Wear OS version, and two color pickers: a preset sets the colors, changing a color makes them custom, and the watch only receives `BGCOLOR` and `FGCOLOR`. `lslt/pebble/generate.py` writes `src/pkjs/presets.js` from `lslt/shared/presets.json`, rounding each color to Pebble's 64. Do not edit the generated file. The `Pebble` workflow checks the generated files, builds the watch face and takes the screenshots. The `Publish LSLT on the Pebble appstore` workflow, run by hand from `main`, builds it in one job and uploads the release to Core Devices' appstore in another, with the GitHub OIDC token the store trusts (see `lslt/pebble/README.md`, Release).
 
 ### claude-fails — PDC resource approach
 
