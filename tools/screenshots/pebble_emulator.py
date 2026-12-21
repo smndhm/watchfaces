@@ -34,8 +34,11 @@ def connect_emulator(platform, retries=3):
             return pebble
         except Exception as e:
             if attempt < retries - 1:
-                print(f'  retry {attempt+1}…')
-                time.sleep(3)
+                # An emulator that started badly refuses every connection:
+                # stop it, so that the next attempt starts a new one.
+                print(f'  retry {attempt+1} after {e}…')
+                shutdown_emulator(platform)
+                time.sleep(5 * (attempt + 1))
             else:
                 raise
 
