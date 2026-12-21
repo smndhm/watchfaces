@@ -3,6 +3,15 @@ plugins {
     id("com.android.application") version "9.0.0"
 }
 
+// The version is package.json's, which Changesets bumps: major.minor.patch
+// gives the versionCode, major * 1000000 + minor * 1000 + patch, which grows
+// with each version as Google Play requires.
+@Suppress("UNCHECKED_CAST")
+val appVersion = (groovy.json.JsonSlurper().parse(file("package.json")) as Map<String, Any>)["version"] as String
+val appVersionCode = appVersion.split(".").map(String::toInt).let { (major, minor, patch) ->
+    major * 1_000_000 + minor * 1_000 + patch
+}
+
 android {
     enableKotlin = false
     namespace = "io.github.smndhm.lslt"
@@ -12,8 +21,8 @@ android {
         applicationId = "io.github.smndhm.lslt"
         minSdk = 33
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersion
     }
 
     // The upload key for Google Play, from the environment (the workflow

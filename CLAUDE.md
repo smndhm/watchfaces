@@ -44,7 +44,7 @@ There are no test suites. Validation is by running on the emulator; for lslt, th
 
 ## Releasing
 
-A pull request that changes a watch face adds a changeset (`pnpm changeset`, or a `.changeset/*.md` file naming the package, `lslt`, `fwc26` or `claude-fails`, its bump and a line for its CHANGELOG). Do not edit versions or CHANGELOGs by hand: the `Release` workflow's "Version watch faces" pull request does, and merging it publishes the Pebble watch faces whose version changed as drafts.
+A pull request that changes a watch face adds a changeset (`pnpm changeset`, or a `.changeset/*.md` file naming the package, `lslt`, `lslt-wear-os`, `fwc26` or `claude-fails`, its bump and a line for its CHANGELOG). Do not edit versions or CHANGELOGs by hand: the `Release` workflow's "Version watch faces" pull request does, and merging it publishes the Pebble watch faces whose version changed as drafts, and builds the signed bundle of a Wear OS one. `lslt/wear-os/build.gradle.kts` reads its version from its `package.json`.
 
 The `Publish a Pebble watch face` workflow, run by hand from `main`, uploads a watch face's release to Core Devices' appstore: the version and CHANGELOG notes of its `package.json`, to the app `pebble.appStoreId`, signed in with the GitHub OIDC token its dashboard trusts. See the README, Publishing on the Pebble appstore.
 

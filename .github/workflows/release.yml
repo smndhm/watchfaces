@@ -4,7 +4,8 @@ name: Release
 # "Version watch faces" pull request, which bumps the versions and writes the
 # CHANGELOGs. Once it is merged, no changeset is left: publishes each Pebble
 # watch face whose version changed, as a draft, with the "Publish a Pebble
-# watch face" workflow, the one the store trusts.
+# watch face" workflow, the one the store trusts, and builds the signed bundle
+# of a Wear OS watch face whose version changed, to upload on Google Play.
 
 on:
   push:
@@ -68,5 +69,19 @@ jobs:
               echo "$watchface: $before -> $version, publishing as a draft"
               gh workflow run pebble-publish.yml --ref main \
                 -f watchface="$watchface" -f visible=false
+            fi
+          done
+
+      - name: Build the Wear OS bundles whose version changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for manifest in */wear-os/package.json; do
+            version=$(jq -r .version "$manifest")
+            before=$(git show "$BEFORE:$manifest" 2>/dev/null | jq -r .version || true)
+            if [ "$version" != "$before" ]; then
+              echo "${manifest%/package.json}: $before -> $version, building its signed bundle"
+              gh workflow run wear-os.yml --ref main
             fi
           done
