@@ -39,6 +39,22 @@ Digits interpolate between a thin and bold weight as time progresses — hour di
 
 | thin | mid | bold |
 |------|-----|------|
-| ![](lslt/pebble/screenshots/basalt/thin.png) | ![](lslt/pebble/screenshots/basalt/mid.png) | ![](lslt/pebble/screenshots/basalt/bold.png) |
+| ![](lslt/pebble/screenshots/basalt/blue/thin.png) | ![](lslt/pebble/screenshots/basalt/blue/mid.png) | ![](lslt/pebble/screenshots/basalt/blue/bold.png) |
 
 [→ README](lslt/pebble/README.md) · [→ Wear OS version](lslt/wear-os/README.md)
+
+---
+
+## Publishing on the Pebble appstore
+
+The `Publish a Pebble watch face` workflow uploads a watch face as a new release on Core Devices' Pebble appstore. Run it from `main` (Actions, Run workflow) and choose the watch face. It sends:
+
+- the `.pbw`, built in a job that cannot get a store token;
+- the `version` of its `package.json`, and the notes of that version's section in its `CHANGELOG.md` (`## 0.7.0` or `## v0.1.0 — …`);
+- to the app whose ID is `pebble.appStoreId` in its `package.json`, as in the app's dashboard URL.
+
+The release is a draft unless "visible" is checked, and the store keeps its screenshots. Bump the version and add its section to the CHANGELOG first.
+
+The upload signs in with the workflow's GitHub OIDC token: no password is stored. The store accepts it only for an app whose dashboard trusts it, under "Publish from GitHub Actions", with this repository, `.github/workflows/pebble-publish.yml` and `main`. It only adds releases to an app already on the store: publish a new watch face once from the dashboard, or with `pebble login` and `pebble publish`, then add its `appStoreId` and its name to the workflow's choices.
+
+Rebble's appstore no longer shares Core's apps: upload the `.pbw` there by hand, on [dev-portal.rebble.io](https://dev-portal.rebble.io).

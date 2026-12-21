@@ -6,19 +6,20 @@ on:
       - .github/workflows/pebble.yml
       - lslt/pebble/**
       - lslt/shared/**
-      - tools/screenshots/**
+      - fwc26/pebble/**
+      - claude-fails/pebble/**
+      - tools/**
   workflow_dispatch:
 
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: lslt/pebble
-
 jobs:
   lslt:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lslt/pebble
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -56,3 +57,30 @@ jobs:
         with:
           name: lslt-pebble-screenshots
           path: lslt/pebble/screenshots/
+
+  # The other watch faces are only built, as the publish workflow builds them.
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        watchface: [fwc26, claude-fails]
+    defaults:
+      run:
+        working-directory: ${{ matrix.watchface }}/pebble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the Pebble SDK
+        run: |
+          pipx install uv
+          uv tool install pebble-tool==5.5.0
+          pebble sdk install latest
+
+      - name: Build the watch face
+        run: pebble build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.watchface }}-pebble
+          path: ${{ matrix.watchface }}/pebble/build/pebble.pbw

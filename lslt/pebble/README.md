@@ -49,7 +49,7 @@ The `Pebble` workflow checks the generated files are up to date, builds the watc
 
 LSLT is on two stores, which no longer share their apps:
 
-- **Core Devices' Pebble appstore**, the default in the Pebble app: run the `Publish LSLT on the Pebble appstore` workflow from `main` (Actions, Run workflow). It builds the watch face in one job, then uploads it in another as a new release of LSLT, with the version of `package.json` and the notes of its section in `CHANGELOG.md`. The upload signs in with the workflow's GitHub OIDC token, which the store accepts because LSLT's dashboard trusts this repository, workflow and branch ("Publish from GitHub Actions"). The release is a draft unless "visible" is checked, and the store keeps its screenshots.
+- **Core Devices' Pebble appstore**, the default in the Pebble app: run the `Publish a Pebble watch face` workflow from `main` (Actions, Run workflow), choosing `lslt`. See the repository's README, Publishing on the Pebble appstore. The release is a draft unless "visible" is checked, and the store keeps its screenshots.
 - **Rebble's appstore**: upload `build/pebble.pbw` (the `lslt-pebble` artifact of the `Pebble` workflow) as a new release on [dev-portal.rebble.io](https://dev-portal.rebble.io).
 
 Bump `version` in `package.json` and add its section to `CHANGELOG.md` first.

@@ -23,6 +23,7 @@
   "pebble": {
     "displayName": "World Cup 2026",
     "uuid": "c2edb3a7-a11c-4e91-8c24-c4b87c7649de",
+    "appStoreId": "6a27b31deb57ea0009836d8c",
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
