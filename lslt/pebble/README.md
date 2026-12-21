@@ -2,9 +2,10 @@
 
 A minimalist Pebble/Rebble watchface that animates a custom variable font — digit weight grows smoothly over time.
 
-| Thin | Color | Bold |
+| Thin | Mid | Bold |
 |---|---|---|
-| ![](screenshots/basalt/thin.png) | ![](screenshots/basalt/mid.png) | ![](screenshots/basalt/bold.png) |
+| ![](screenshots/basalt/blue/thin.png) | ![](screenshots/basalt/blue/mid.png) | ![](screenshots/basalt/blue/bold.png) |
+| ![](screenshots/basalt/christmas/thin.png) | ![](screenshots/basalt/christmas/mid.png) | ![](screenshots/basalt/christmas/bold.png) |
 
 ## How it works
 
