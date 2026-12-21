@@ -1,0 +1,48 @@
+/* The feature graphic of the Google Play listing: 1024 × 500, in the dark theme. */
+.feature-graphic-page {
+  margin: 0;
+}
+
+.feature-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 64rem;
+  block-size: 31.25rem;
+  padding-inline: var(--ds-b-size-48);
+  background-color: #000;
+}
+
+.feature-graphic__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-b-size-16);
+  max-inline-size: 22rem;
+}
+
+.feature-graphic__title {
+  margin: 0;
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.feature-graphic__tagline {
+  margin: 0;
+  font-size: var(--ds-b-size-24);
+  line-height: 2rem;
+  color: var(--ds-b-color-text-muted);
+}
+
+.feature-graphic__screens {
+  display: flex;
+  gap: var(--ds-b-size-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-graphic__screen {
+  inline-size: 11rem;
+  block-size: 11rem;
+}

@@ -25,7 +25,7 @@ All six Pebble platforms: aplite, basalt, chalk, diorite, emery, flint.
 ## Build
 
 ```bash
-cd watchfaces/lslt
+cd lslt/pebble
 pebble build
 pebble install --emulator basalt
 ```

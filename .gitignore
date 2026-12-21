@@ -5,6 +5,9 @@ __pycache__/
 .claude/
 docs/
 **/screenshots/old/
-watchfaces/**/package-lock.json
-watchfaces/**/pnpm-lock.yaml
-watchfaces/**/yarn.lock
+*/pebble/**/package-lock.json
+*/pebble/**/pnpm-lock.yaml
+*/pebble/**/yarn.lock
+
+# The design system, copied by the Pages workflow
+site/ds/

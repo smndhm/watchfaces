@@ -19,8 +19,8 @@ Captures screenshots for a watchface by driving the Pebble emulator.
 **Requires:** pebble-tool Python (shebang auto-selects it)
 
 ```bash
-tools/screenshots/make_screenshots.py watchfaces/fwc26/screenshots/config.json
-tools/screenshots/make_screenshots.py watchfaces/lslt/screenshots/config.json
+tools/screenshots/make_screenshots.py fwc26/pebble/screenshots/config.json
+tools/screenshots/make_screenshots.py lslt/pebble/screenshots/config.json
 ```
 
 Reads `screenshots/config.json` in the watchface directory. Derives platforms from `package.json` and the app binary from `build/`. Outputs to `screenshots/<platform>/[team/]<slug>.png`.
@@ -56,8 +56,8 @@ Composes a grid PNG from all captured screenshots.
 **Requires:** system Python + Pillow
 
 ```bash
-tools/screenshots/make_grid.py watchfaces/fwc26/screenshots/
-tools/screenshots/make_grid.py watchfaces/lslt/screenshots/
+tools/screenshots/make_grid.py fwc26/pebble/screenshots/
+tools/screenshots/make_grid.py lslt/pebble/screenshots/
 ```
 
 Reads `config.json` for column ordering. Outputs `screenshots/grid.png`.
@@ -77,7 +77,7 @@ Scripts for generating `src/c/digit_paths.h` from glyph sources. Pass any watchf
 Converts `<watchface>/resources/svg/0.svg` … `9.svg` into C path arrays.
 
 ```bash
-python3 tools/font/svg_to_c.py watchfaces/fwc26
+python3 tools/font/svg_to_c.py fwc26/pebble
 ```
 
 ### `fontra_to_c.py`
@@ -85,9 +85,9 @@ python3 tools/font/svg_to_c.py watchfaces/fwc26
 Converts Fontra glyph JSON files into C path arrays.
 
 ```bash
-python3 tools/font/fontra_to_c.py watchfaces/fwc26
+python3 tools/font/fontra_to_c.py fwc26/pebble
 # or with a custom glyphs directory:
-python3 tools/font/fontra_to_c.py watchfaces/fwc26 --fontra ~/fonts/myfont/glyphs
+python3 tools/font/fontra_to_c.py fwc26/pebble --fontra ~/fonts/myfont/glyphs
 ```
 
 Default Fontra path: `~/fonts/fwc26/Untitled.fontra/glyphs/`.
@@ -96,4 +96,4 @@ Both scripts produce identical output — use whichever source is available.
 
 ### `svg_to_pdc.py`
 
-Converts SVGs to Pebble PDC format. Used by `watchfaces/claude-fails/` only — not needed for fwc26.
+Converts SVGs to Pebble PDC format. Used by `claude-fails/pebble/` only — not needed for fwc26.

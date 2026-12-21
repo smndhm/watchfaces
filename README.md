@@ -1,14 +1,20 @@
-# Pebble Watchfaces
+# Watch faces
 
-A monorepo of [Rebble](https://rebble.io) / Pebble SDK 3 watchfaces.
+My watch faces, one folder each, with a folder per platform: [Rebble](https://rebble.io) / Pebble SDK 3, and Wear OS.
 
 ```
-watchfaces/
-  fwc26/    ← World Cup 2026
-  lslt/     ← minimalist variable-font animation
+lslt/
+  shared/    ← what its versions share: the color presets
+  pebble/    ← minimalist variable-font animation
+  wear-os/   ← the same as a Wear OS watch face (Watch Face Format)
+fwc26/
+  pebble/    ← World Cup 2026
+claude-fails/
+  pebble/    ← archived: earlier WC2026 PDC approach
 tools/
-  font/       ← glyph generation scripts
-  screenshots/ ← emulator capture + grid compositor
+  font/         ← glyph generation scripts
+  screenshots/  ← emulator capture + grid compositor
+site/        ← the watch faces' pages (privacy policy), on GitHub Pages
 ```
 
 ---
@@ -19,11 +25,11 @@ A watchface inspired by the FWC2026 typeface. Digits are drawn as filled polygon
 
 | basalt | chalk |
 |--------|-------|
-| ![](watchfaces/fwc26/screenshots/basalt/france/logo.png) | ![](watchfaces/fwc26/screenshots/chalk/france/logo.png) |
-| ![](watchfaces/fwc26/screenshots/basalt/france/sup_hm.png) | ![](watchfaces/fwc26/screenshots/chalk/france/sup_hm.png) |
-| ![](watchfaces/fwc26/screenshots/basalt/france/classic.png) | ![](watchfaces/fwc26/screenshots/chalk/france/classic.png) |
+| ![](fwc26/pebble/screenshots/basalt/france/logo.png) | ![](fwc26/pebble/screenshots/chalk/france/logo.png) |
+| ![](fwc26/pebble/screenshots/basalt/france/sup_hm.png) | ![](fwc26/pebble/screenshots/chalk/france/sup_hm.png) |
+| ![](fwc26/pebble/screenshots/basalt/france/classic.png) | ![](fwc26/pebble/screenshots/chalk/france/classic.png) |
 
-[→ Full grid](watchfaces/fwc26/screenshots/grid.png) · [→ README](watchfaces/fwc26/README.md)
+[→ Full grid](fwc26/pebble/screenshots/grid.png) · [→ README](fwc26/pebble/README.md)
 
 ---
 
@@ -33,6 +39,6 @@ Digits interpolate between a thin and bold weight as time progresses — hour di
 
 | thin | mid | bold |
 |------|-----|------|
-| ![](watchfaces/lslt/screenshots/basalt/thin.png) | ![](watchfaces/lslt/screenshots/basalt/mid.png) | ![](watchfaces/lslt/screenshots/basalt/bold.png) |
+| ![](lslt/pebble/screenshots/basalt/thin.png) | ![](lslt/pebble/screenshots/basalt/mid.png) | ![](lslt/pebble/screenshots/basalt/bold.png) |
 
-[→ README](watchfaces/lslt/README.md)
+[→ README](lslt/pebble/README.md) · [→ Wear OS version](lslt/wear-os/README.md)

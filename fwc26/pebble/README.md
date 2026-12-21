@@ -64,7 +64,7 @@ Afrique du Sud · Algérie · Allemagne · Angleterre · Arabie Saoudite · Arge
 ## Build
 
 ```bash
-cd watchfaces/fwc26
+cd fwc26/pebble
 pebble build
 pebble install --emulator basalt
 ```
@@ -72,8 +72,8 @@ pebble install --emulator basalt
 Digit paths are generated from the SVG sources in `resources/svg/`:
 
 ```bash
-python3 tools/font/svg_to_c.py watchfaces/fwc26       # from resources/svg/*.svg
-python3 tools/font/fontra_to_c.py watchfaces/fwc26    # from Fontra glyph editor
+python3 tools/font/svg_to_c.py fwc26/pebble       # from resources/svg/*.svg
+python3 tools/font/fontra_to_c.py fwc26/pebble    # from Fontra glyph editor
 ```
 
 ## Credits
