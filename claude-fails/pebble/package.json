@@ -14,6 +14,7 @@
   "pebble": {
     "displayName": "Claude Fails",
     "uuid": "15c044be-3f8e-423c-84c7-ac4a004c2bc1",
+    "appStoreId": "6a2a58c32a809d000935dd97",
     "sdkVersion": "3",
     "enableMultiJS": false,
     "targetPlatforms": [

@@ -18,6 +18,7 @@
   "pebble": {
     "displayName": "LSLT",
     "uuid": "bd0ddcf5-d9e4-4e4c-9906-e5e41acc1e01",
+    "appStoreId": "69372f6797c9a200096af59e",
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
