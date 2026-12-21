@@ -1,5 +1,6 @@
 packages:
   - "*/pebble"
+  - "*/wear-os"
 
 catalog:
   "@rebble/clay": "1.0.10"

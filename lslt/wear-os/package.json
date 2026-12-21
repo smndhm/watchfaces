@@ -1,0 +1,6 @@
+{
+  "name": "lslt-wear-os",
+  "version": "1.0.0",
+  "description": "LSLT as a Wear OS watch face: its version, kept by Changesets, is the app's versionName and gives its versionCode.",
+  "private": true
+}

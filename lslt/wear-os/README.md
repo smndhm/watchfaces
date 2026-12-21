@@ -54,6 +54,8 @@ Touch the screen if it still shows the previous watch face. On a watch, turn on 
 
 ## Release on Google Play
 
+- The version is the one of `package.json`, which Changesets bumps (the package `lslt-wear-os`, with its `CHANGELOG.md`): it is the app's `versionName`, and gives its `versionCode`, major × 1000000 + minor × 1000 + patch, which grows with each version as Google Play requires. When it changes on `main`, the `Release` workflow builds the signed bundle.
+
 - `generate.py` also writes the listing's icon and screenshots in `store/`, and checks that ambient mode lights at most 15% of the screen, as Google Play requires.
 - `store/feature-graphic.mjs` renders the feature graphics (1024 × 500) from their pages, which use the design system (`@dume/ds`): `pnpm install`, then `node lslt/wear-os/store/feature-graphic.mjs` from the repository root, with Playwright installed.
 - `store/listing.md` holds the listing's texts, in English and French, to paste in the Play Console.
