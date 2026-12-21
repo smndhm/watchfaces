@@ -52,7 +52,7 @@ LSLT is on two stores, which no longer share their apps:
 - **Core Devices' Pebble appstore**, the default in the Pebble app: run the `Publish a Pebble watch face` workflow from `main` (Actions, Run workflow), choosing `lslt`. See the repository's README, Publishing on the Pebble appstore. The release is a draft unless "visible" is checked, and the store keeps its screenshots.
 - **Rebble's appstore**: upload `build/pebble.pbw` (the `lslt-pebble` artifact of the `Pebble` workflow) as a new release on [dev-portal.rebble.io](https://dev-portal.rebble.io).
 
-Bump `version` in `package.json` and add its section to `CHANGELOG.md` first.
+Its version and CHANGELOG come from changesets: see the repository's README, Releasing.
 
 ## Credits
 

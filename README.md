@@ -45,6 +45,18 @@ Digits interpolate between a thin and bold weight as time progresses — hour di
 
 ---
 
+## Releasing
+
+Versions and CHANGELOGs are kept by [Changesets](https://github.com/changesets/changesets). A pull request that changes a watch face adds a changeset, which says which watch face changes, how (patch, minor, major) and what, in a line for its CHANGELOG:
+
+```bash
+pnpm changeset
+```
+
+On `main`, the `Release` workflow gathers the pending changesets in a "Version watch faces" pull request, which bumps the `version` of each `package.json` and writes its CHANGELOG. Merging that pull request publishes each Pebble watch face whose version changed, as a draft on Core Devices' appstore, with the workflow below. Publish the draft from the store's dashboard.
+
+The repository lets GitHub Actions create pull requests (Settings, Actions, General, Workflow permissions), for the "Version watch faces" one.
+
 ## Publishing on the Pebble appstore
 
 The `Publish a Pebble watch face` workflow uploads a watch face as a new release on Core Devices' Pebble appstore. Run it from `main` (Actions, Run workflow) and choose the watch face. It sends:
@@ -53,7 +65,7 @@ The `Publish a Pebble watch face` workflow uploads a watch face as a new release
 - the `version` of its `package.json`, and the notes of that version's section in its `CHANGELOG.md` (`## 0.7.0` or `## v0.1.0 — …`);
 - to the app whose ID is `pebble.appStoreId` in its `package.json`, as in the app's dashboard URL.
 
-The release is a draft unless "visible" is checked, and the store keeps its screenshots. Bump the version and add its section to the CHANGELOG first.
+The release is a draft unless "visible" is checked, and the store keeps its screenshots. The `Release` workflow runs it for each new version; run it by hand to publish again.
 
 The upload signs in with the workflow's GitHub OIDC token: no password is stored. The store accepts it only for an app whose dashboard trusts it, under "Publish from GitHub Actions", with this repository, `.github/workflows/pebble-publish.yml` and `main`. It only adds releases to an app already on the store: publish a new watch face once from the dashboard, or with `pebble login` and `pebble publish`, then add its `appStoreId` and its name to the workflow's choices.
 

@@ -1,0 +1,74 @@
+name: Release
+
+# On main, with changesets pending (.changeset/*.md): opens or updates the
+# "Version watch faces" pull request, which bumps the versions and writes the
+# CHANGELOGs. Once it is merged, no changeset is left: publishes each Pebble
+# watch face whose version changed, as a draft, with the "Publish a Pebble
+# watch face" workflow, the one the store trusts.
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      has-changesets: ${{ steps.changesets.outputs.hasChangesets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - id: changesets
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          version: pnpm changeset version
+          title: Version watch faces
+          commit: Version watch faces
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    needs: version
+    if: needs.version.outputs.has-changesets == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Publish the watch faces whose version changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for manifest in */pebble/package.json; do
+            watchface=${manifest%%/*}
+            version=$(jq -r .version "$manifest")
+            before=$(git show "$BEFORE:$manifest" 2>/dev/null | jq -r .version || true)
+            if [ "$version" != "$before" ]; then
+              echo "$watchface: $before -> $version, publishing as a draft"
+              gh workflow run pebble-publish.yml --ref main \
+                -f watchface="$watchface" -f visible=false
+            fi
+          done
