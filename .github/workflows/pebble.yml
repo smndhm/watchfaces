@@ -46,8 +46,7 @@ jobs:
           rm -rf screenshots/*/
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
-          pip install -q pillow
-          python3 ../../tools/screenshots/make_grid.py screenshots/
+          uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
           find screenshots -name '*.png' | sort
           # The log shows the grid, as base64, for who cannot download artifacts.
           echo "grid.png base64:" && base64 -w0 screenshots/grid.png && echo
