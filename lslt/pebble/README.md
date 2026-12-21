@@ -33,7 +33,7 @@ Pebble shows 64 colors, so each color is rounded to the Pebble color that looks 
 
 ## Platforms
 
-All six Pebble platforms: aplite, basalt, chalk, diorite, emery, flint.
+All seven Pebble platforms: aplite, basalt, chalk, diorite, emery, flint, and gabbro, the Pebble Round 2 (260 × 260, round, color).
 
 ## Build
 

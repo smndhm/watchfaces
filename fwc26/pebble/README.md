@@ -11,7 +11,7 @@ A Pebble/Rebble watchface for the 2026 World Cup, with digits inspired by the to
 - **Pixel style** — retro pixel-grid overlay in logo mode
 - **Geolocation** — auto-detects your country and pre-selects your team at first setup
 - **Multilingual** — settings UI in French, English, Spanish, Portuguese, German
-- **All platforms** — aplite, basalt, chalk, diorite, emery, flint
+- **All platforms** — aplite, basalt, chalk, diorite, emery, flint, gabbro (Pebble Round 2)
 
 ## Display modes
 
