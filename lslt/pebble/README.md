@@ -44,6 +44,15 @@ pebble install --emulator basalt
 
 The `Pebble` workflow checks the generated files are up to date, builds the watch face and takes the screenshots in the emulator.
 
+## Release
+
+LSLT is on two stores, which no longer share their apps:
+
+- **Core Devices' Pebble appstore**, the default in the Pebble app: run the `Publish LSLT on the Pebble appstore` workflow from `main` (Actions, Run workflow). It builds the watch face and uploads it as a new release of LSLT with `pebble publish`, signed in with the workflow's GitHub OIDC token, with the version of `package.json` and the notes of its section in `CHANGELOG.md`. The release is a draft unless "visible" is checked. It only updates an app already on the store and keeps the store's screenshots.
+- **Rebble's appstore**: upload `build/pebble.pbw` (the `lslt-pebble` artifact of the `Pebble` workflow) as a new release on [dev-portal.rebble.io](https://dev-portal.rebble.io).
+
+Bump `version` in `package.json` and add its section to `CHANGELOG.md` first.
+
 ## Credits
 
 Built with the [Rebble SDK](https://rebble.io) and [Clay](https://github.com/pebble/clay).  
