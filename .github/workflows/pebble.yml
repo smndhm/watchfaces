@@ -29,7 +29,8 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq libsdl1.2debian libfdt1 xvfb
-          pipx install pebble-tool
+          pipx install uv
+          uv tool install pebble-tool
           pebble sdk install latest
 
       - name: Build the watch face
@@ -43,7 +44,7 @@ jobs:
       - name: Take the screenshots in the emulator
         run: |
           rm -rf screenshots/*/
-          xvfb-run -a "$(pipx environment --value PIPX_LOCAL_VENVS)/pebble-tool/bin/python" \
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           pip install -q pillow
           python3 ../../tools/screenshots/make_grid.py screenshots/
