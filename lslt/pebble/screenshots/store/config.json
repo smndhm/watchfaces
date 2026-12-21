@@ -12,18 +12,19 @@
     },
     {
       "slug": "3-plum-and-peach",
-      "time": [0, 0, 0],
+      "time": [6, 0, 0],
       "appmessage": { "BGCOLOR": 5570645, "FGCOLOR": 16755285 }
     },
     {
       "slug": "4-pebble",
-      "time": [12, 34, 56],
+      "time": [17, 58, 30],
       "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 }
     }
   ],
   "bw_shots": [
     { "slug": "1-mid", "time": [12, 34, 56] },
     { "slug": "2-bold", "time": [23, 59, 55] },
-    { "slug": "3-thin", "time": [0, 0, 0] }
+    { "slug": "3-thin", "time": [6, 0, 0] },
+    { "slug": "4-late", "time": [17, 58, 30] }
   ]
 }
