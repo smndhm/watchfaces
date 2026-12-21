@@ -9,7 +9,7 @@ Scans the directory for images: platform/slug.png or platform/team/slug.png
 import sys, os, json, argparse
 from PIL import Image, ImageDraw, ImageFont
 
-PLATFORM_ORDER = ['basalt', 'aplite', 'chalk', 'diorite', 'emery', 'flint']
+PLATFORM_ORDER = ['basalt', 'aplite', 'chalk', 'diorite', 'emery', 'flint', 'gabbro']
 BW_PLATFORMS = {'aplite', 'diorite', 'flint'}
 
 CELL_W = 200
