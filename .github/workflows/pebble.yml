@@ -44,14 +44,21 @@ jobs:
 
       - name: Take the screenshots in the emulator
         run: |
-          rm -rf screenshots/*/
+          # The platforms' screenshots, not the store's
+          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store -exec rm -rf {} +
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
+          # The store's screenshots, which publishing can send
+          find screenshots/store -mindepth 1 -maxdepth 1 -type d \
+            ! -name previous ! -name animation -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/store/config.json
           find screenshots -name '*.png' | sort
           # The log shows the screenshots, as a base64 tarball, for who cannot
           # download artifacts.
-          echo "screenshots.tar.gz base64:" && tar -cz screenshots | base64 -w0 && echo
+          echo "screenshots.tar.gz base64:" && \
+            tar -cz --exclude previous --exclude animation screenshots | base64 -w0 && echo
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -84,3 +91,15 @@ jobs:
         with:
           name: ${{ matrix.watchface }}-pebble
           path: ${{ matrix.watchface }}/pebble/build/pebble.pbw
+
+      - name: Take the store's screenshots in the emulator
+        if: hashFiles(format('{0}/pebble/screenshots/store/config.json', matrix.watchface)) != ''
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libsdl1.2debian libfdt1 xvfb
+          find screenshots/store -mindepth 1 -maxdepth 1 -type d \
+            ! -name previous ! -name animation -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/store/config.json
+          find screenshots/store -name '*.png' -newer package.json | sort
+          echo "store-screenshots.tar.gz base64:" && tar -cz --exclude previous --exclude animation screenshots/store | base64 -w0 && echo

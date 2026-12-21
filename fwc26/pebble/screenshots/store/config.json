@@ -1,0 +1,74 @@
+{
+  "time": [20, 26, 0],
+  "shots": [
+    {
+      "slug": "1-logo",
+      "appmessage": {
+        "BGCOLOR": 43775,
+        "FGCOLOR": 255,
+        "COLOR_RIGHT": 16711680,
+        "DISPLAY_MODE": 0,
+        "LOGO_PIXEL": 0,
+        "SUB_MODE": 0
+      }
+    },
+    {
+      "slug": "2-logo-pixel",
+      "appmessage": {
+        "BGCOLOR": 43775,
+        "FGCOLOR": 255,
+        "COLOR_RIGHT": 16711680,
+        "DISPLAY_MODE": 0,
+        "LOGO_PIXEL": 1,
+        "SUB_MODE": 0
+      }
+    },
+    {
+      "slug": "3-superposition-minutes",
+      "appmessage": {
+        "TEAM_INDEX": 23,
+        "DISPLAY_MODE": 1,
+        "LOGO_PIXEL": 0,
+        "SUB_MODE": 0
+      }
+    },
+    {
+      "slug": "4-superposition-hours-minutes",
+      "appmessage": {
+        "TEAM_INDEX": 23,
+        "DISPLAY_MODE": 1,
+        "LOGO_PIXEL": 0,
+        "SUB_MODE": 1
+      }
+    },
+    {
+      "slug": "5-classic",
+      "appmessage": {
+        "BGCOLOR": 43775,
+        "FGCOLOR": 255,
+        "COLOR_RIGHT": 16711680,
+        "DISPLAY_MODE": 2,
+        "LOGO_PIXEL": 0,
+        "SUB_MODE": 0
+      }
+    }
+  ],
+  "bw_shots": [
+    {
+      "slug": "1-logo",
+      "appmessage": { "DISPLAY_MODE": 0, "LOGO_PIXEL": 0, "SUB_MODE": 0 }
+    },
+    {
+      "slug": "2-superposition-minutes",
+      "appmessage": { "DISPLAY_MODE": 1, "LOGO_PIXEL": 0, "SUB_MODE": 0 }
+    },
+    {
+      "slug": "3-superposition-hours-minutes",
+      "appmessage": { "DISPLAY_MODE": 1, "LOGO_PIXEL": 0, "SUB_MODE": 1 }
+    },
+    {
+      "slug": "4-classic",
+      "appmessage": { "DISPLAY_MODE": 2, "LOGO_PIXEL": 0, "SUB_MODE": 0 }
+    }
+  ]
+}

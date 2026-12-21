@@ -23,6 +23,8 @@ A Pebble/Rebble watchface for the 2026 World Cup, with digits inspired by the to
 |---|---|---|
 | ![](screenshots/basalt/france/sup_hm.png) | ![](screenshots/basalt/france/classic.png) | ![](screenshots/aplite/logo.png) |
 
+Every screenshot, the store's too, shows 20:26, for 2026 (`"time": [20, 26, 0]` in `screenshots/config.json`).
+
 ### Logo
 Two large minute digits stacked vertically. Clean, minimal.
 

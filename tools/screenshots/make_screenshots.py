@@ -211,7 +211,14 @@ def main():
 
     config_path = os.path.abspath(args.config)
     screenshots_dir = os.path.dirname(config_path)
+    # The watch face is the closest folder above with a package.json:
+    # screenshots/config.json, or screenshots/store/config.json for the store's
     project_dir = os.path.dirname(screenshots_dir)
+    while not os.path.exists(os.path.join(project_dir, 'package.json')):
+        parent = os.path.dirname(project_dir)
+        if parent == project_dir:
+            sys.exit(f'No package.json above {config_path}')
+        project_dir = parent
 
     with open(config_path) as f:
         config = json.load(f)

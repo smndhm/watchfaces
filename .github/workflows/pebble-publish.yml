@@ -24,6 +24,10 @@ on:
         description: Make the release visible on the store at once, rather than as a draft
         type: boolean
         default: false
+      screenshots:
+        description: Replace the store's screenshots with screenshots/store (its animation first)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -89,6 +93,9 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/release"
           cp build/pebble.pbw "$GITHUB_WORKSPACE/release/app.pbw"
           mv release-notes.txt "$GITHUB_WORKSPACE/release/notes.txt"
+          if [ -d screenshots/store ]; then
+            cp -r screenshots/store "$GITHUB_WORKSPACE/release/screenshots"
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -110,7 +117,28 @@ jobs:
           APP_ID: ${{ needs.build.outputs.app-id }}
           VERSION: ${{ needs.build.outputs.version }}
           IS_PUBLISHED: ${{ inputs.visible }}
+          SCREENSHOTS: ${{ inputs.screenshots }}
         run: |
+          # The store's screenshots, per platform: its animation, then the
+          # screenshots/store/<platform>/ ones, in the order of their names.
+          screenshots=()
+          if [ "$SCREENSHOTS" = true ]; then
+            for dir in screenshots/*/; do
+              platform=$(basename "$dir")
+              case "$platform" in previous|animation) continue ;; esac
+              if [ -f "screenshots/animation/$platform.gif" ]; then
+                screenshots+=(-F "screenshots_$platform=@screenshots/animation/$platform.gif")
+              fi
+              for file in "$dir"*.png; do
+                screenshots+=(-F "screenshots_$platform=@$file")
+              done
+            done
+            if [ ${#screenshots[@]} -eq 0 ]; then
+              echo "::error::No screenshots in screenshots/store"
+              exit 1
+            fi
+            printf '%s\n' "${screenshots[@]}" | grep -v '^-F$'
+          fi
           token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://appstore-api.repebble.com" | jq -r .value)
           echo "::add-mask::$token"
@@ -119,7 +147,8 @@ jobs:
             --form-string "version=$VERSION" \
             --form-string "releaseNotes=$(cat notes.txt)" \
             --form-string "isPublished=$IS_PUBLISHED" \
-            -F "pbwFile=@app.pbw" \
+            --form-string "replaceScreenshots=$SCREENSHOTS" \
+            -F "pbwFile=@app.pbw" "${screenshots[@]}" \
             "https://appstore-api.repebble.com/api/dashboard/apps/$APP_ID/releases" > status.txt
           echo "HTTP $(cat status.txt)"
           jq . response.json || cat response.json
