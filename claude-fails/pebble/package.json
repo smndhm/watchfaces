@@ -30,36 +30,156 @@
     },
     "resources": {
       "media": [
-        {"type": "raw", "name": "DIGIT_STD_0",   "file": "digits/std_0.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_1",   "file": "digits/std_1.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_2",   "file": "digits/std_2.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_3",   "file": "digits/std_3.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_4",   "file": "digits/std_4.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_5",   "file": "digits/std_5.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_6",   "file": "digits/std_6.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_7",   "file": "digits/std_7.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_8",   "file": "digits/std_8.pdc"},
-        {"type": "raw", "name": "DIGIT_STD_9",   "file": "digits/std_9.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_0", "file": "digits/chalk_0.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_1", "file": "digits/chalk_1.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_2", "file": "digits/chalk_2.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_3", "file": "digits/chalk_3.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_4", "file": "digits/chalk_4.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_5", "file": "digits/chalk_5.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_6", "file": "digits/chalk_6.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_7", "file": "digits/chalk_7.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_8", "file": "digits/chalk_8.pdc"},
-        {"type": "raw", "name": "DIGIT_CHALK_9", "file": "digits/chalk_9.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_0", "file": "digits/emery_0.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_1", "file": "digits/emery_1.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_2", "file": "digits/emery_2.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_3", "file": "digits/emery_3.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_4", "file": "digits/emery_4.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_5", "file": "digits/emery_5.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_6", "file": "digits/emery_6.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_7", "file": "digits/emery_7.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_8", "file": "digits/emery_8.pdc"},
-        {"type": "raw", "name": "DIGIT_EMERY_9", "file": "digits/emery_9.pdc"}
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_0",
+          "file": "digits/std_0.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_1",
+          "file": "digits/std_1.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_2",
+          "file": "digits/std_2.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_3",
+          "file": "digits/std_3.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_4",
+          "file": "digits/std_4.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_5",
+          "file": "digits/std_5.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_6",
+          "file": "digits/std_6.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_7",
+          "file": "digits/std_7.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_8",
+          "file": "digits/std_8.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_STD_9",
+          "file": "digits/std_9.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_0",
+          "file": "digits/chalk_0.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_1",
+          "file": "digits/chalk_1.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_2",
+          "file": "digits/chalk_2.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_3",
+          "file": "digits/chalk_3.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_4",
+          "file": "digits/chalk_4.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_5",
+          "file": "digits/chalk_5.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_6",
+          "file": "digits/chalk_6.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_7",
+          "file": "digits/chalk_7.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_8",
+          "file": "digits/chalk_8.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_CHALK_9",
+          "file": "digits/chalk_9.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_0",
+          "file": "digits/emery_0.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_1",
+          "file": "digits/emery_1.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_2",
+          "file": "digits/emery_2.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_3",
+          "file": "digits/emery_3.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_4",
+          "file": "digits/emery_4.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_5",
+          "file": "digits/emery_5.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_6",
+          "file": "digits/emery_6.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_7",
+          "file": "digits/emery_7.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_8",
+          "file": "digits/emery_8.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "DIGIT_EMERY_9",
+          "file": "digits/emery_9.pdc"
+        }
       ]
     }
   }
