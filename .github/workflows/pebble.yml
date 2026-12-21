@@ -48,8 +48,9 @@ jobs:
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
           find screenshots -name '*.png' | sort
-          # The log shows the grid, as base64, for who cannot download artifacts.
-          echo "grid.png base64:" && base64 -w0 screenshots/grid.png && echo
+          # The log shows the screenshots, as a base64 tarball, for who cannot
+          # download artifacts.
+          echo "screenshots.tar.gz base64:" && tar -cz screenshots | base64 -w0 && echo
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
