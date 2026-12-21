@@ -1,0 +1,57 @@
+name: Pebble
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/pebble.yml
+      - lslt/pebble/**
+      - lslt/shared/**
+      - tools/screenshots/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: lslt/pebble
+
+jobs:
+  lslt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the generated files are up to date
+        run: python3 generate.py --check
+
+      - name: Install the Pebble SDK
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libsdl1.2debian libfdt1 xvfb
+          pipx install pebble-tool
+          pebble sdk install latest
+
+      - name: Build the watch face
+        run: pebble build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lslt-pebble
+          path: lslt/pebble/build/lslt.pbw
+
+      - name: Take the screenshots in the emulator
+        run: |
+          rm -rf screenshots/*/
+          xvfb-run -a "$(pipx environment --value PIPX_LOCAL_VENVS)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/config.json
+          pip install -q pillow
+          python3 ../../tools/screenshots/make_grid.py screenshots/
+          find screenshots -name '*.png' | sort
+          # The log shows the grid, as base64, for who cannot download artifacts.
+          echo "grid.png base64:" && base64 -w0 screenshots/grid.png && echo
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lslt-pebble-screenshots
+          path: lslt/pebble/screenshots/

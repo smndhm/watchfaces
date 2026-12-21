@@ -40,7 +40,7 @@ pebble install --emulator emery           # large color screen (Pebble 2)
 pebble logs --emulator basalt             # stream app logs
 ```
 
-There are no test suites. Validation is by running on the emulator.
+There are no test suites. Validation is by running on the emulator; for lslt, the `Pebble` workflow builds it and takes the screenshots.
 
 ## Screenshots
 
@@ -107,6 +107,8 @@ The interpolation factor encodes time progression:
 - **Minute digits**: weight = seconds/59 (grows bolder across the minute, resets on minute change)
 
 Glyph results are cached in `CachedGlyph` structs and only recalculated when the digit or interpolation value changes, reducing per-second CPU work.
+
+Colors come from presets, shared with the Wear OS version: `lslt/pebble/generate.py` writes `src/c/presets.h` and `src/pkjs/presets.js` from `lslt/shared/presets.json`, rounding each color to Pebble's 64. Do not edit the generated files. The settings page sends the preset's index (message key `PRESET`). The `Pebble` workflow checks the generated files, builds the watch face and takes the screenshots.
 
 ### claude-fails — PDC resource approach
 

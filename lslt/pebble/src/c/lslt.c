@@ -1,12 +1,10 @@
 #include <pebble.h>
 #include "digits.h"
+#include "presets.h"
 
-// Message keys fallback (generated header may be present in build/include)
-#ifndef MESSAGE_KEY_BGCOLOR
-#define MESSAGE_KEY_BGCOLOR 10000
-#endif
-#ifndef MESSAGE_KEY_FGCOLOR
-#define MESSAGE_KEY_FGCOLOR 10001
+// Message key fallback (generated header may be present in build/include)
+#ifndef MESSAGE_KEY_PRESET
+#define MESSAGE_KEY_PRESET 10000
 #endif
 
 #define MIN2(a, b) ((a) < (b) ? (a) : (b))
@@ -43,15 +41,13 @@ static int8_t s_last_hour_digits[2] = {-1, -1};
 static int8_t s_last_min_digits[2] = {-1, -1};
 static int32_t s_last_hour_interp = -1, s_last_min_interp = -1;
 
-// Theme colors (can be overridden via AppMessage keys BGCOLOR / FGCOLOR)
+// Theme colors, from the preset chosen in the settings (AppMessage key PRESET)
 static GColor s_bg_color;
 static GColor s_fg_color;
-// Track whether each color was initialized from user/settings
-static bool s_bg_initialized = false;
-static bool s_fg_initialized = false;
-// Persistence keys for stored colors
+// Persistence keys: the colors of versions before the presets, then the preset
 #define PERSIST_KEY_BGCOLOR 1
 #define PERSIST_KEY_FGCOLOR 2
+#define PERSIST_KEY_PRESET 3
 
 // Glyph lookup table (in ROM)
 static const GlyphData GLYPH_TABLE[10] = {
@@ -197,25 +193,24 @@ static void custom_layer_update_proc(Layer *layer, GContext *ctx)
   draw_cached_digit(ctx, &s_min_glyphs[1], s_digit_rects[3], ALIGN_LEFT);
 }
 
-// AppMessage inbox received handler - update colors
+// Set the colors of a preset; black and white watches always show the first
+static void apply_preset(int32_t preset) {
+  if (preset < 0 || preset >= PRESET_COUNT) preset = 0;
+  preset = PBL_IF_COLOR_ELSE(preset, 0);
+  s_bg_color = GColorFromHEX(PRESET_COLORS[preset][0]);
+  s_fg_color = GColorFromHEX(PRESET_COLORS[preset][1]);
+  if (s_window) window_set_background_color(s_window, s_bg_color);
+  if (s_custom_layer) layer_mark_dirty(s_custom_layer);
+}
+
+// AppMessage inbox received handler - update the preset
 static void inbox_received_callback(DictionaryIterator *iter, void *context) {
-  Tuple *tuple = dict_read_first(iter);
-  while (tuple) {
-    if (tuple->key == MESSAGE_KEY_BGCOLOR) {
-      uint32_t v = (uint32_t)tuple->value->int32;
-      s_bg_color = GColorFromHEX(v);
-      if (s_window) window_set_background_color(s_window, s_bg_color);
-      s_bg_initialized = true;
-      persist_write_int(PERSIST_KEY_BGCOLOR, (int)v);
-    } else if (tuple->key == MESSAGE_KEY_FGCOLOR) {
-      uint32_t v = (uint32_t)tuple->value->int32;
-      s_fg_color = GColorFromHEX(v);
-      if (s_custom_layer) layer_mark_dirty(s_custom_layer);
-      s_fg_initialized = true;
-      persist_write_int(PERSIST_KEY_FGCOLOR, (int)v);
-    }
-    tuple = dict_read_next(iter);
-  }
+  Tuple *tuple = dict_find(iter, MESSAGE_KEY_PRESET);
+  if (!tuple) return;
+  int32_t preset = tuple->type == TUPLE_CSTRING ? atoi(tuple->value->cstring)
+                                                : tuple->value->int32;
+  persist_write_int(PERSIST_KEY_PRESET, preset);
+  apply_preset(preset);
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
@@ -280,15 +275,6 @@ static void recalculate_layout(void) {
 
 static void window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
-  // Initialize default colors only if not already set by user
-  if (!s_bg_initialized) {
-    s_bg_color = GColorBlack;
-    s_bg_initialized = true;
-  }
-  if (!s_fg_initialized) {
-    s_fg_color = GColorWhite;
-    s_fg_initialized = true;
-  }
   window_set_background_color(window, s_bg_color);
   
   // Use layer_get_unobstructed_bounds()
@@ -344,17 +330,11 @@ static void window_unload(Window *window) {
 }
 
 static void init(void) {
-  // Load persisted colors if available (do this before creating the window so window_load sees them)
-  if (persist_exists(PERSIST_KEY_BGCOLOR)) {
-    int32_t v = persist_read_int(PERSIST_KEY_BGCOLOR);
-    s_bg_color = GColorFromHEX((uint32_t)v);
-    s_bg_initialized = true;
-  }
-  if (persist_exists(PERSIST_KEY_FGCOLOR)) {
-    int32_t v = persist_read_int(PERSIST_KEY_FGCOLOR);
-    s_fg_color = GColorFromHEX((uint32_t)v);
-    s_fg_initialized = true;
-  }
+  // Free colors gave way to presets: forget them, and start from the first preset
+  persist_delete(PERSIST_KEY_BGCOLOR);
+  persist_delete(PERSIST_KEY_FGCOLOR);
+  // Load the persisted preset (before creating the window so window_load sees it)
+  apply_preset(persist_exists(PERSIST_KEY_PRESET) ? persist_read_int(PERSIST_KEY_PRESET) : 0);
 
   s_window = window_create();
   window_set_window_handlers(s_window, (WindowHandlers){.load = window_load, .unload = window_unload});

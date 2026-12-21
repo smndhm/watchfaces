@@ -1,6 +1,7 @@
 {
   "color_variants": [
-    { "slug": "blue", "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 } }
+    { "slug": "blue", "appmessage": { "PRESET": 17 } },
+    { "slug": "christmas", "appmessage": { "PRESET": 1 } }
   ],
   "shots": [
     { "slug": "thin", "time": [0, 0, 0] },

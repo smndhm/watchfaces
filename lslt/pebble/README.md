@@ -15,8 +15,19 @@ Each digit transitions from thin to bold as time progresses:
 
 ## Settings
 
-- **Background** — any Pebble color
-- **Foreground** — any Pebble color
+- **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more. Black and white watches (aplite, diorite, flint) always show black and white.
+
+The settings page is in French when the watch is, in English otherwise.
+
+## Presets
+
+`generate.py` writes `src/c/presets.h` (the colors) and `src/pkjs/presets.js` (the names) from `lslt/shared/presets.json`: do not edit them, change the presets and run it.
+
+```bash
+lslt/pebble/generate.py
+```
+
+Pebble shows 64 colors, so each color is rounded to the Pebble color that looks the closest (CIEDE2000). The generator fails if two presets become the same, or if one falls under the WCAG contrast of 4.5:1 without the exception it carries in `presets.json` (Christmas, at 2.9:1 on Pebble).
 
 ## Platforms
 
@@ -29,6 +40,8 @@ cd lslt/pebble
 pebble build
 pebble install --emulator basalt
 ```
+
+The `Pebble` workflow checks the generated files are up to date, builds the watch face and takes the screenshots in the emulator.
 
 ## Credits
 
