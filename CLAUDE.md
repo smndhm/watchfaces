@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-A monorepo of watch faces, one directory per watch face with one per platform: Pebble/Rebble (each a standalone Pebble SDK 3 app, targeting the full platform set: aplite, basalt, chalk, diorite, emery, flint) and Wear OS. What a watch face's versions share goes in its `shared/` directory.
+A monorepo of watch faces, one directory per watch face with one per platform: Pebble/Rebble (each a standalone Pebble SDK 3 app, targeting aplite, basalt, chalk, diorite, emery and flint, and gabbro, the Pebble Round 2, for lslt and fwc26) and Wear OS. What a watch face's versions share goes in its `shared/` directory.
 
 ```
 lslt/
