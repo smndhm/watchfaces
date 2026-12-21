@@ -23,7 +23,7 @@ tools/screenshots/make_screenshots.py fwc26/pebble/screenshots/config.json
 tools/screenshots/make_screenshots.py lslt/pebble/screenshots/config.json
 ```
 
-Reads `screenshots/config.json` in the watchface directory. Derives platforms from `package.json` and the app binary from `build/`. Outputs to `screenshots/<platform>/[team/]<slug>.png`.
+Reads the given config, `screenshots/config.json` or another below the watchface directory, such as `screenshots/store/config.json`, and writes next to it. Derives platforms from `package.json` and the app binary from `build/`. Outputs to `screenshots/<platform>/[team/]<slug>.png`.
 
 **Config format — simple shots** (same set for all platforms):
 ```json

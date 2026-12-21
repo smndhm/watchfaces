@@ -48,6 +48,11 @@ jobs:
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
+          # The store's screenshots, which publishing can send
+          find screenshots/store -mindepth 1 -maxdepth 1 -type d \
+            ! -name previous ! -name animation -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/store/config.json
           find screenshots -name '*.png' | sort
           # The log shows the screenshots, as a base64 tarball, for who cannot
           # download artifacts.

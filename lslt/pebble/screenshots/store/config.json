@@ -1,0 +1,29 @@
+{
+  "shots": [
+    {
+      "slug": "1-black-and-white",
+      "time": [12, 34, 56],
+      "appmessage": { "BGCOLOR": 0, "FGCOLOR": 16777215 }
+    },
+    {
+      "slug": "2-christmas",
+      "time": [23, 59, 59],
+      "appmessage": { "BGCOLOR": 21760, "FGCOLOR": 16733525 }
+    },
+    {
+      "slug": "3-klein-and-yellow",
+      "time": [0, 0, 0],
+      "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16776960 }
+    },
+    {
+      "slug": "4-pebble",
+      "time": [12, 34, 56],
+      "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 }
+    }
+  ],
+  "bw_shots": [
+    { "slug": "1-mid", "time": [12, 34, 56] },
+    { "slug": "2-bold", "time": [23, 59, 59] },
+    { "slug": "3-thin", "time": [0, 0, 0] }
+  ]
+}
