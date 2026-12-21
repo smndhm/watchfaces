@@ -35,7 +35,8 @@
       "media": []
     },
     "messageKeys": [
-      "PRESET"
+      "BGCOLOR",
+      "FGCOLOR"
     ]
   },
   "dependencies": {

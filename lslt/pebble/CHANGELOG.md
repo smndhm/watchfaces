@@ -40,5 +40,5 @@ Chore:
 
 Features:
 
-- Choose among the color presets of the Wear OS version, instead of free background and foreground colors: black and white, Christmas and 16 more. Colors chosen in earlier versions go back to black and white.
+- Choose among the color presets of the Wear OS version: black and white, Christmas and 16 more. A preset sets the background and digit colors, which can still be any color: changing one makes them custom.
 - Show the settings page in French when the watch is in French.

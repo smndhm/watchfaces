@@ -16,13 +16,14 @@ Each digit transitions from thin to bold as time progresses:
 
 ## Settings
 
-- **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more. Black and white watches (aplite, diorite, flint) always show black and white.
+- **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
+- **Background** and **Digits** — any Pebble color. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
 
-The settings page is in French when the watch is, in English otherwise.
+The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
 
 ## Presets
 
-`generate.py` writes `src/c/presets.h` (the colors) and `src/pkjs/presets.js` (the names) from `lslt/shared/presets.json`: do not edit them, change the presets and run it.
+`generate.py` writes `src/pkjs/presets.js` (the names and colors) from `lslt/shared/presets.json`: do not edit it, change the presets and run it.
 
 ```bash
 lslt/pebble/generate.py
