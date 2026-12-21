@@ -1,0 +1,71 @@
+name: Publish LSLT on the Pebble appstore
+
+# Uploads lslt/pebble as a new release of LSLT on Core Devices' Pebble appstore
+# (appstore-api.repebble.com), with the version of its package.json and the
+# release notes of its CHANGELOG. It signs in with the workflow's GitHub OIDC
+# token: no password is stored. It only updates an app that is already on the
+# store, and keeps the screenshots the store has.
+
+on:
+  workflow_dispatch:
+    inputs:
+      visible:
+        description: Make the release visible on the store at once, rather than as a draft
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: lslt-pebble-publish
+
+defaults:
+  run:
+    working-directory: lslt/pebble
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the generated files are up to date
+        run: python3 generate.py --check
+
+      - name: Read the version and its release notes
+        run: |
+          version=$(jq -r .version package.json)
+          notes=$(awk -v heading="## $version" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md | sed '/./,$!d')
+          if [ -z "$notes" ]; then
+            echo "::error::CHANGELOG.md has no notes for $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_ENV"
+          {
+            echo 'notes<<EOF'
+            echo "$notes"
+            echo EOF
+          } >> "$GITHUB_ENV"
+          echo "LSLT $version"
+          echo "$notes"
+
+      - name: Install the Pebble SDK
+        run: |
+          pipx install uv
+          uv tool install pebble-tool==5.5.0
+          pebble sdk install latest
+
+      - name: Build the watch face
+        run: pebble build
+
+      - name: Publish the release
+        run: |
+          pebble publish --non-interactive --pbw build/pebble.pbw \
+            --release-notes "$notes" ${{ inputs.visible && '--is-published' || '' }}

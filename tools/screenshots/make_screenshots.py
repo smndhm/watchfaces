@@ -54,7 +54,8 @@ def load_project(project_dir):
         pkg = json.load(f)
     pebble = pkg['pebble']
     app_uuid = UUID(pebble['uuid'])
-    pbw_path = os.path.join(project_dir, 'build', f"{pkg['name']}.pbw")
+    # The app is named after its directory: build/pebble.pbw for lslt/pebble
+    pbw_path = os.path.join(project_dir, 'build', f'{os.path.basename(project_dir)}.pbw')
     platforms = pebble.get('targetPlatforms', [])
 
     mk_path = os.path.join(project_dir, 'build', 'js', 'message_keys.json')
@@ -142,6 +143,7 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     total = sum(len(shots) for shots in platform_shots.values())
     done = 0
+    failed = []
 
     for platform, shots in platform_shots.items():
         print(f'\n=== {platform} ===')
@@ -185,6 +187,7 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
         except Exception as e:
             import traceback
             print(f'ERROR on {platform}: {e}')
+            failed.append(platform)
             traceback.print_exc()
             if not captured_ok and os.path.exists(backup_dir):
                 if os.path.exists(platform_dir):
@@ -197,6 +200,8 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
             if os.path.exists(backup_dir):
                 shutil.rmtree(backup_dir)
             time.sleep(2.0)
+
+    return failed
 
 
 def main():
@@ -213,7 +218,9 @@ def main():
 
     app_uuid, pbw_path, platforms, msg_keys = load_project(project_dir)
     platform_shots = build_platform_shots(config, msg_keys, platforms)
-    run(platform_shots, app_uuid, pbw_path, screenshots_dir)
+    failed = run(platform_shots, app_uuid, pbw_path, screenshots_dir)
+    if failed:
+        sys.exit(f"\nFailed on {', '.join(failed)}")
     print(f'\nDone — screenshots in {screenshots_dir}')
 
 

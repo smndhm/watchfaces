@@ -4,10 +4,6 @@ import sys, os, time, datetime, signal, errno
 SITE = '/home/simonduhem/.local/share/uv/tools/pebble-tool/lib/python3.11/site-packages'
 sys.path.insert(0, SITE)
 
-_qemu_dir = os.path.expanduser('~/.pebble-sdk/SDKs/4.9.77/toolchain/bin')
-if _qemu_dir not in os.environ.get('PATH', ''):
-    os.environ['PATH'] = _qemu_dir + os.pathsep + os.environ.get('PATH', '')
-
 from libpebble2.communication import PebbleConnection
 from libpebble2.communication.transports.websocket import MessageTargetPhone
 from libpebble2.communication.transports.websocket.protocol import WebSocketRelayQemu
@@ -17,6 +13,13 @@ from libpebble2.protocol.system import TimeMessage, SetUTC
 import pebble_tool.sdk.emulator as emu_mod
 from pebble_tool.sdk.emulator import ManagedEmulatorTransport
 from pebble_tool.sdk import sdk_manager
+
+# qemu-pebble comes with the current SDK, in its toolchain
+_toolchain = os.path.join(sdk_manager.root_path_for_sdk(sdk_manager.get_current_sdk()), 'toolchain')
+for _dir, _, _files in os.walk(_toolchain):
+    if 'qemu-pebble' in _files:
+        os.environ['PATH'] = _dir + os.pathsep + os.environ.get('PATH', '')
+        break
 
 BW_PLATFORMS = {'aplite', 'diorite', 'flint'}
 

@@ -35,3 +35,10 @@ Chore:
 
 - Update `@rebble/clay` to 1.0.8.
 - Replace floating-point arithmetic with fixed-point for glyph rendering.
+
+## 0.7.0
+
+Features:
+
+- Choose among the color presets of the Wear OS version: black and white, Christmas and 16 more. A preset sets the background and digit colors, which can still be any color: changing one makes them custom.
+- Show the settings page in French when the watch is in French.
