@@ -38,14 +38,14 @@ importers:
   fwc26/pebble:
     dependencies:
       '@rebble/clay':
-        specifier: 1.0.10
-        version: 1.0.10
+        specifier: 1.1.0
+        version: 1.1.0
 
   lslt/pebble:
     dependencies:
       '@rebble/clay':
-        specifier: 1.0.10
-        version: 1.0.10
+        specifier: 1.1.0
+        version: 1.1.0
 
   lslt/wear-os: {}
 
@@ -393,8 +393,8 @@ packages:
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
     engines: {node: '>=22.13'}
 
-  '@rebble/clay@1.0.10':
-    resolution: {integrity: sha512-84EL9J6egrnWk/FzqCxRa9/vqO4fx7SBxdttthLEpBro+FVqUg+rMlqOzT8+zl4PkBQKAWdnqHwlHaS4heiXKg==}
+  '@rebble/clay@1.1.0':
+    resolution: {integrity: sha512-JiJdu0V9nR1lskp73g1wb7gCTA4I0GMTpDwmls6UpATiX96sBMT14EeZCwSFpsL8OkXfLI78O70lsgnM1V9Hzg==}
 
   '@scaleway/changesets-renovate@4.0.8':
     resolution: {integrity: sha512-q9FQemCFiORapL9xs7jI6F5uDnf5vZyJ/sKh/8b395joKx/4cbZk1PL8VxjtDMNQXoFjm/2fwlcWuw89ov7Guw==}
@@ -1974,7 +1974,7 @@ snapshots:
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
-  '@rebble/clay@1.0.10': {}
+  '@rebble/clay@1.1.0': {}
 
   '@scaleway/changesets-renovate@4.0.8(@changesets/cli@3.2.0)':
     dependencies:
