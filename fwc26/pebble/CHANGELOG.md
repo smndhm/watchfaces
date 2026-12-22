@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- d5ed3c7: Updated dependency `@rebble/clay` to `1.1.0`.
+
 ## 0.2.0
 
 ### Minor Changes
