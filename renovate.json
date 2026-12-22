@@ -10,5 +10,17 @@
       "depNameTemplate": "pebble-tool",
       "datasourceTemplate": "pypi"
     }
+  ],
+  "packageRules": [
+    {
+      "description": "Only the Pebble and Wear OS builds, run on pull requests, check these: a pull request rather than a merge on the Renovate branch checks",
+      "matchManagers": ["gradle", "gradle-wrapper"],
+      "automergeType": "pr"
+    },
+    {
+      "description": "Same for what the Pebble watch faces are built with",
+      "matchPackageNames": ["@rebble/clay", "pebble-tool"],
+      "automergeType": "pr"
+    }
   ]
 }

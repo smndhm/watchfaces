@@ -15,43 +15,48 @@ A Pebble/Rebble watchface for the 2026 World Cup, with digits inspired by the to
 
 ## Display modes
 
-| Logo | Logo Pixel | Superposition |
-|---|---|---|
+| Logo                                    | Logo Pixel                                    | Superposition                                  |
+| --------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
 | ![](screenshots/basalt/france/logo.png) | ![](screenshots/basalt/france/logo_pixel.png) | ![](screenshots/basalt/france/sup_minutes.png) |
 
-| Superposition H+M | Classique | B&W |
-|---|---|---|
+| Superposition H+M                         | Classique                                  | B&W                              |
+| ----------------------------------------- | ------------------------------------------ | -------------------------------- |
 | ![](screenshots/basalt/france/sup_hm.png) | ![](screenshots/basalt/france/classic.png) | ![](screenshots/aplite/logo.png) |
 
 Every screenshot, the store's too, shows 20:26, for 2026 (`"time": [20, 26, 0]` in `screenshots/config.json`).
 
 ### Logo
+
 Two large minute digits stacked vertically. Clean, minimal.
 
 ### Logo Pixel
+
 Same as Logo with a pixel-grid effect rendered in the digit colors. Not available on B&W platforms (aplite, diorite, flint).
 
 ### Superposition — Minutes
+
 Two minute digits arranged diagonally with a large overlap, in the style of Panini WC26 sticker cards.
 
 ### Superposition — Heure + Minutes
+
 Two overlapping digit pairs — hours on top, minutes below. Shows full HH MM.
 
 ### Classique
+
 Standard 2×2 grid: hours on the top row, minutes on the bottom.
 
 ## Settings
 
-| Setting | Modes | Description |
-|---|---|---|
-| Mode | All | Logo / Superposition / Classique |
-| Style | Logo only | Normal or Pixel |
-| Affichage | Superposition only | Minutes only or Heure + Minutes |
-| Équipe | Superposition only | 48 qualified nations with preset colors |
-| Fond | All | Background color |
-| Chiffre 1 | Custom only | Left digit color |
-| Chiffre 2 | Custom only | Right digit color |
-| Chevauchement | Superposition + custom | Overlap zone color |
+| Setting       | Modes                  | Description                             |
+| ------------- | ---------------------- | --------------------------------------- |
+| Mode          | All                    | Logo / Superposition / Classique        |
+| Style         | Logo only              | Normal or Pixel                         |
+| Affichage     | Superposition only     | Minutes only or Heure + Minutes         |
+| Équipe        | Superposition only     | 48 qualified nations with preset colors |
+| Fond          | All                    | Background color                        |
+| Chiffre 1     | Custom only            | Left digit color                        |
+| Chiffre 2     | Custom only            | Right digit color                       |
+| Chevauchement | Superposition + custom | Overlap zone color                      |
 
 Choosing a team preset fills all four colors automatically. Select **— Personnalisé —** to set colors freely.
 

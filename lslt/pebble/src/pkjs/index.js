@@ -9,7 +9,7 @@ const TEXT = {
     background: 'Background',
     digits: 'Digits',
     blackAndWhite: 'This watch shows LSLT in black and white.',
-    save: 'Save'
+    save: 'Save',
   },
   fr: {
     colors: 'Couleurs',
@@ -18,8 +18,8 @@ const TEXT = {
     background: 'Fond',
     digits: 'Chiffres',
     blackAndWhite: 'Cette montre affiche LSLT en noir et blanc.',
-    save: 'Enregistrer'
-  }
+    save: 'Enregistrer',
+  },
 };
 
 // The settings page, in the watch's language. Color watches get the presets
@@ -42,30 +42,30 @@ function config(language) {
             .map(function (preset, index) {
               return { label: preset[language], value: String(index) };
             })
-            .concat({ label: text.custom, value: 'custom' })
+            .concat({ label: text.custom, value: 'custom' }),
         },
         {
           type: 'color',
           messageKey: 'BGCOLOR',
           label: text.background,
           allowGray: false,
-          defaultValue: '000000'
+          defaultValue: '000000',
         },
         {
           type: 'color',
           messageKey: 'FGCOLOR',
           label: text.digits,
           allowGray: false,
-          defaultValue: 'ffffff'
-        }
-      ]
+          defaultValue: 'ffffff',
+        },
+      ],
     },
     {
       type: 'section',
       capabilities: ['BW'],
-      items: [{ type: 'text', defaultValue: text.blackAndWhite }]
+      items: [{ type: 'text', defaultValue: text.blackAndWhite }],
     },
-    { type: 'submit', defaultValue: text.save }
+    { type: 'submit', defaultValue: text.save },
   ];
 }
 
@@ -84,10 +84,7 @@ function linkPresetAndColors() {
 
     function matchingPreset() {
       for (let index = 0; index < colors.length; index++) {
-        if (
-          colors[index][0] === background.get() &&
-          colors[index][1] === digits.get()
-        ) {
+        if (colors[index][0] === background.get() && colors[index][1] === digits.get()) {
           return String(index);
         }
       }
@@ -112,12 +109,12 @@ function linkPresetAndColors() {
 }
 
 const clay = new Clay(config('en'), linkPresetAndColors, {
-  autoHandleEvents: false
+  autoHandleEvents: false,
 });
 
 Pebble.addEventListener('showConfiguration', function () {
   const watch = Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : null;
-  clay.config = config(watch && /^fr/.test(watch.language) ? 'fr' : 'en');
+  clay.config = config(watch && watch.language.startsWith('fr') ? 'fr' : 'en');
   // What Clay sets itself when it handles the events, and the presets' colors
   // for the page: the watch tells which items its capabilities show.
   clay.meta = {
@@ -127,8 +124,8 @@ Pebble.addEventListener('showConfiguration', function () {
     userData: {
       colors: presets.map(function (preset) {
         return [preset.background, preset.digits];
-      })
-    }
+      }),
+    },
   };
   Pebble.openURL(clay.generateUrl());
 });

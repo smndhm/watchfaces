@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./node_modules/@dume/dev-config/lint/oxlint.json"],
+  "overrides": [
+    {
+      "files": ["*/pebble/src/pkjs/**"],
+      "rules": {
+        "eslint/no-new": "off",
+        "eslint/no-unused-vars": ["error", { "caughtErrors": "none" }],
+        "unicorn/prefer-add-event-listener": "off"
+      }
+    }
+  ]
+}

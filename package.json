@@ -4,14 +4,21 @@
   "private": true,
   "packageManager": "pnpm@11.5.2+sha256.749dc54fbd3dcde9e414baae32c177ca84770d3fcd69c8816d579adc3e6a2c99",
   "scripts": {
-    "lint": "biome check",
-    "format": "biome format --write .",
-    "check-versions": "syncpack lint"
+    "lint": "prettier . --check && oxlint && stylelint \"**/*.css\" && dev-config sync --check",
+    "lint:fix": "prettier . --write && oxlint --fix && stylelint \"**/*.css\" --fix",
+    "test": "python3 lslt/pebble/generate.py --check && python3 lslt/wear-os/generate.py --check",
+    "check-versions": "syncpack lint",
+    "prepare": "dev-config hooks"
   },
+  "prettier": "@dume/dev-config/lint/prettier",
   "devDependencies": {
-    "@biomejs/biome": "2.4.16",
     "@changesets/cli": "3.2.0",
+    "@dume/dev-config": "1.5.0",
     "@dume/ds": "0.10.0",
+    "@scaleway/changesets-renovate": "4.0.8",
+    "oxlint": "1.98.0",
+    "prettier": "3.10.3",
+    "stylelint": "17.16.0",
     "syncpack": "15.3.1"
   }
 }

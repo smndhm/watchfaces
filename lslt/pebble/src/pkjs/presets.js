@@ -5,108 +5,108 @@ module.exports = [
     en: 'Black and white',
     fr: 'Noir et blanc',
     background: 0x000000,
-    digits: 0xffffff
+    digits: 0xffffff,
   },
   {
     en: 'Christmas',
     fr: 'Noël',
     background: 0x005500,
-    digits: 0xff5555
+    digits: 0xff5555,
   },
   {
     en: 'Fir and lime',
     fr: 'Vert sapin et citron',
     background: 0x005555,
-    digits: 0xffff55
+    digits: 0xffff55,
   },
   {
     en: 'Violet and yellow',
     fr: 'Violet et jaune',
     background: 0x5500aa,
-    digits: 0xffff00
+    digits: 0xffff00,
   },
   {
     en: 'Plum and peach',
     fr: 'Prune et pêche',
     background: 0x550055,
-    digits: 0xffaa55
+    digits: 0xffaa55,
   },
   {
     en: 'Burgundy and pink',
     fr: 'Bordeaux et rose',
     background: 0x550000,
-    digits: 0xffaaaa
+    digits: 0xffaaaa,
   },
   {
     en: 'Navy and sky blue',
     fr: 'Marine et bleu ciel',
     background: 0x0055aa,
-    digits: 0xaaffff
+    digits: 0xaaffff,
   },
   {
     en: 'Navy and orange',
     fr: 'Marine et orange',
     background: 0x0000aa,
-    digits: 0xffaa00
+    digits: 0xffaa00,
   },
   {
     en: 'Forest and mint',
     fr: 'Forêt et menthe',
     background: 0x005555,
-    digits: 0xaaffaa
+    digits: 0xaaffaa,
   },
   {
     en: 'Klein and yellow',
     fr: 'Klein et jaune',
     background: 0x0000aa,
-    digits: 0xffff00
+    digits: 0xffff00,
   },
   {
     en: 'Brick and cream',
     fr: 'Brique et crème',
     background: 0xaa0000,
-    digits: 0xffffff
+    digits: 0xffffff,
   },
   {
     en: 'Indigo and lavender',
     fr: 'Indigo et lavande',
     background: 0x000055,
-    digits: 0xaaaaff
+    digits: 0xaaaaff,
   },
   {
     en: 'Blue and yellow',
     fr: 'Bleu et jaune',
     background: 0x0055aa,
-    digits: 0xffff00
+    digits: 0xffff00,
   },
   {
     en: 'Violet and orange',
     fr: 'Violet et orange',
     background: 0x5500aa,
-    digits: 0xffaa55
+    digits: 0xffaa55,
   },
   {
     en: 'Klein and pink',
     fr: 'Klein et rose',
     background: 0x0000aa,
-    digits: 0xffaaaa
+    digits: 0xffaaaa,
   },
   {
     en: 'Emerald and cream',
     fr: 'Émeraude et crème',
     background: 0x005555,
-    digits: 0xffffff
+    digits: 0xffffff,
   },
   {
     en: 'Magenta and pink',
     fr: 'Magenta et rose',
     background: 0xaa0055,
-    digits: 0xffffff
+    digits: 0xffffff,
   },
   {
     en: 'Pebble',
     fr: 'Pebble',
     background: 0x0000aa,
-    digits: 0xff55ff
-  }
+    digits: 0xff55ff,
+  },
 ];

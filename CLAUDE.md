@@ -21,11 +21,15 @@ tools/
 site/            ← the watch faces' pages (privacy policy), published by the Pages workflow
 ```
 
-| Watchface | Description |
-|---|---|
-| `fwc26/pebble/` | World Cup 2026 watchface using a custom FWC26 typeface (active development) |
-| `lslt/pebble/` | Minimalist watchface that animates a variable font — digit weight grows over the minute/hour |
-| `claude-fails/pebble/` | Earlier WC2026 attempt using pre-baked PDC resources instead of drawn paths |
+| Watchface              | Description                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| `fwc26/pebble/`        | World Cup 2026 watchface using a custom FWC26 typeface (active development)                  |
+| `lslt/pebble/`         | Minimalist watchface that animates a variable font — digit weight grows over the minute/hour |
+| `claude-fails/pebble/` | Earlier WC2026 attempt using pre-baked PDC resources instead of drawn paths                  |
+
+## Lint and checks
+
+From the root: `pnpm lint` (Prettier, oxlint, Stylelint and `dev-config sync --check`, from `@dume/dev-config`) and `pnpm test` (the generators' `--check`). The pre-commit hook fixes and formats the staged files. `.claude/settings.json`, `.claude/CLAUDE.md` and `.husky/pre-commit` are copied by `pnpm exec dev-config sync`: do not edit them.
 
 ## Build & Run
 
@@ -71,6 +75,7 @@ tools/screenshots/make_grid.py lslt/pebble/screenshots/
 ### Pebble app structure
 
 Every watchface follows the same pattern:
+
 - `init()` → `app_event_loop()` → `deinit()` in `main()`
 - Drawing happens in `layer_set_update_proc` callbacks — `layer_mark_dirty()` triggers a redraw
 - Phone settings are sent via AppMessage, parsed in `inbox_received_callback`, and saved with `persist_write_*`
@@ -79,12 +84,14 @@ Every watchface follows the same pattern:
 ### fwc26 — custom typeface rendering
 
 Digits are stored as polygon point arrays in `src/c/digit_paths.h` (generated — do not edit directly). The coordinate space is `x ∈ [0,1000], y ∈ [0,750]`; `draw_digit()` scales them at draw time to any `GRect` via integer arithmetic:
+
 ```c
 pt.x * rect.w / 1000 + origin.x
 pt.y * rect.h / 750  + origin.y
 ```
 
 Two display modes toggled by tap or settings:
+
 - **Clock mode**: four digits H1 H2 M1 M2 in two vertically-stacked, overlapping pairs. The overlap column is painted by a separate `s_overlap_layers[]` on top, blending to `TRANSCOLOR` in that zone (color platforms only).
 - **Logo mode**: just the minute digits (M1 M2), stacked vertically at a larger size.
 
@@ -109,6 +116,7 @@ python3 tools/font/svg_to_c.py fwc26/pebble
 Glyphs are axis-aligned rectangles (up to `MAX_CONTOURS=6` contours of 4 points each), not outline paths. Two data arrays per digit (`*_regular`, `*_bold`) are interpolated using fixed-point arithmetic (`FP_SHIFT=8`).
 
 The interpolation factor encodes time progression:
+
 - **Hour digits**: weight = minutes/59 (grows bolder across the hour, resets on hour change)
 - **Minute digits**: weight = seconds/59 (grows bolder across the minute, resets on minute change)
 

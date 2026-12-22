@@ -2,15 +2,15 @@
 
 An experiment: the [LSLT](../pebble/) Pebble watchface as a Wear OS watch face, in the [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF), version 1 (Wear OS 4 and later).
 
-| Thin | Mid | Bold | Ambient |
-|---|---|---|---|
+| Thin                   | Mid                   | Bold                   | Ambient                   |
+| ---------------------- | --------------------- | ---------------------- | ------------------------- |
 | ![](previews/thin.png) | ![](previews/mid.png) | ![](previews/bold.png) | ![](previews/ambient.png) |
 
 These previews are drawn by `generate.py`. On a Wear OS emulator:
 
-| 12:47:48 | Ambient, 08:46 | Duke blue and shocking pink, 08:56 |
-|---|---|---|
-| ![](previews/emulator.png) | ![](previews/emulator-ambient.png) | ![](previews/emulator-colors.png) |
+| 12:47:48                   | Ambient, 08:46                     | Duke blue and shocking pink, 08:56 |
+| -------------------------- | ---------------------------------- | ---------------------------------- |
+| ![](previews/emulator.png) | ![](previews/emulator-ambient.png) | ![](previews/emulator-colors.png)  |
 
 ## How it works
 
@@ -61,4 +61,3 @@ Touch the screen if it still shows the previous watch face. On a watch, turn on 
 - `store/listing.md` holds the listing's texts, in English and French, to paste in the Play Console.
 - The privacy policy is a page of the repository's site, in `site/`, published by the [Pages workflow](../../.github/workflows/pages.yml) with the design system: https://smndhm.github.io/watchfaces/lslt/privacy/.
 - The Wear OS workflow builds the bundle for Google Play (`bundleRelease`), signed with the upload key when the repository's secrets hold it (`LSLT_KEYSTORE_BASE64`, `LSLT_KEYSTORE_PASSWORD`, `LSLT_KEY_ALIAS`, `LSLT_KEY_PASSWORD`), and checks its memory footprint with Google Play's evaluator.
-

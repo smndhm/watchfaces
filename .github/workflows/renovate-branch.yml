@@ -1,0 +1,21 @@
+name: Renovate branch
+
+on:
+  push:
+    branches:
+      - 'renovate/**'
+
+jobs:
+  # Copies @dume/dev-config's files, adds the changesets of the updated dependencies, then runs the checks on that
+  # commit (see smndhm/dev-config). The Pebble and Wear OS builds only run on pull requests: renovate.json opens one
+  # for the updates that only they can check.
+  renovate-branch:
+    uses: smndhm/dev-config/.github/workflows/renovate-branch.yml@9062531dc6e1ab1b0bc5c31f032b6d9ab7223044 # main
+    permissions:
+      contents: write
+      statuses: write
+    with:
+      changesets: true
+      checks: |
+        pnpm lint
+        pnpm test
