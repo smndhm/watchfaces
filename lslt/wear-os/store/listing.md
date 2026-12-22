@@ -12,6 +12,13 @@ The story teaser, to announce the release, is in [`teaser/`](teaser/).
 - Category: watch face. Data safety: no data collected or shared. Ads: none.
 - The Play Console's forms, release notes and testers: [`play-console.md`](play-console.md).
 
+## Tagline
+
+LSLT's, on the feature graphics, the Pebble store's banner and the short descriptions:
+
+- English: **Watch the hour grow bold**
+- French: **Regardez l'heure s'épaissir**
+
 ## English (en-US)
 
 **App name** (30 characters at most)
@@ -20,7 +27,7 @@ LSLT
 
 **Short description** (80 characters at most)
 
-A minimalist watch face whose digits grow bolder as time goes by
+Watch the hour grow bold: a minimalist watch face
 
 **Full description**
 
@@ -42,7 +49,7 @@ LSLT
 
 **Description courte** (80 caractères au plus)
 
-Un cadran minimaliste dont les chiffres s'épaississent avec le temps
+Regardez l'heure s'épaissir : un cadran minimaliste
 
 **Description complète**
 
