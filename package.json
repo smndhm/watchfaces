@@ -2,7 +2,7 @@
   "name": "pebble",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@11.5.2+sha256.749dc54fbd3dcde9e414baae32c177ca84770d3fcd69c8816d579adc3e6a2c99",
+  "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73",
   "scripts": {
     "lint": "prettier . --check && oxlint && stylelint \"**/*.css\" && dev-config sync --check",
     "lint:fix": "prettier . --write && oxlint --fix && stylelint \"**/*.css\" --fix",
