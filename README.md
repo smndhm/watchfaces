@@ -53,7 +53,7 @@ Versions and CHANGELOGs are kept by [Changesets](https://github.com/changesets/c
 pnpm changeset
 ```
 
-On `main`, the `Release` workflow gathers the pending changesets in a "Version watch faces" pull request, which bumps the `version` of each `package.json` and writes its CHANGELOG. Merging that pull request publishes each Pebble watch face whose version changed, as a draft on Core Devices' appstore, with its store screenshots when it has some, with the workflow below; publish the draft from the store's dashboard. For a Wear OS watch face whose version changed, it runs the Wear OS workflow, whose `lslt-wear-os-bundle` artifact is the signed bundle to upload on Google Play.
+On `main`, the `Release` workflow gathers the pending changesets in a "Version watch faces" pull request, which bumps the `version` of each `package.json` and writes its CHANGELOG. Merging that pull request publishes each Pebble watch face whose version changed, visible at once on Core Devices' appstore, with its store screenshots when it has some, with the workflow below: merging the pull request is releasing. For a Wear OS watch face whose version changed, it runs the Wear OS workflow, whose `lslt-wear-os-bundle` artifact is the signed bundle to upload on Google Play.
 
 The repository lets GitHub Actions create pull requests (Settings, Actions, General, Workflow permissions), for the "Version watch faces" one.
 

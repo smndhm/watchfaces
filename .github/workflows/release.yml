@@ -3,7 +3,7 @@ name: Release
 # On main, with changesets pending (.changeset/*.md): opens or updates the
 # "Version watch faces" pull request, which bumps the versions and writes the
 # CHANGELOGs. Once it is merged, no changeset is left: publishes each Pebble
-# watch face whose version changed, as a draft, with the "Publish a Pebble
+# watch face whose version changed, visible at once, with the "Publish a Pebble
 # watch face" workflow, the one the store trusts, and builds the signed bundle
 # of a Wear OS watch face whose version changed, to upload on Google Play.
 
@@ -71,9 +71,9 @@ jobs:
               if [ -f "$watchface/pebble/screenshots/store/config.json" ]; then
                 screenshots=true
               fi
-              echo "$watchface: $before -> $version, publishing as a draft (screenshots: $screenshots)"
+              echo "$watchface: $before -> $version, publishing (screenshots: $screenshots)"
               gh workflow run pebble-publish.yml --ref main \
-                -f watchface="$watchface" -f visible=false -f screenshots="$screenshots"
+                -f watchface="$watchface" -f visible=true -f screenshots="$screenshots"
             fi
           done
 
