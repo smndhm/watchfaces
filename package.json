@@ -10,7 +10,6 @@
     "check-versions": "syncpack lint",
     "prepare": "dev-config hooks"
   },
-  "prettier": "@dume/dev-config/lint/prettier",
   "devDependencies": {
     "@changesets/cli": "3.2.0",
     "@dume/dev-config": "1.5.0",

@@ -509,7 +509,7 @@ function clayCustomFn() {
           xhr.open('GET', 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude);
           xhr.send();
         },
-        function () {},
+        function () {}
       );
     }
   });
@@ -536,7 +536,7 @@ function requestConfig() {
   Pebble.sendAppMessage(
     { REQUEST_CONFIG: 1 },
     function () {},
-    function () {},
+    function () {}
   );
 }
 
