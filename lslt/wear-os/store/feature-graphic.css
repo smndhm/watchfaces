@@ -8,21 +8,56 @@
 
   box-sizing: border-box;
 
-  /* The hero, centered in the fixed height of the graphic */
+  /* The hero, on one line, centered in the fixed height of the graphic */
+  flex-wrap: nowrap;
   align-content: center;
   inline-size: 64rem;
   block-size: 31.25rem;
+
+  /* The straps run off the top and the bottom */
+  padding-block: 0;
   padding-inline: var(--ds-b-size-48);
+  overflow: hidden;
   background-color: #000;
 }
 
-.feature-graphic__screens {
-  gap: var(--ds-b-size-16);
+.feature-graphic__title {
+  /* As wide as its line, not the hero's 18rem */
+  flex: none;
+  white-space: nowrap;
+}
+
+.feature-graphic__watches {
+  flex-wrap: nowrap;
+  gap: 0;
+  align-items: center;
   inline-size: auto;
 }
 
-.feature-graphic__screen {
+/* The watches face on, one behind the other: those behind smaller, darker and
+   out of focus, as in a photo */
+.feature-graphic__watch {
+  position: relative;
+}
+
+.feature-graphic__watch--back {
+  z-index: 1;
+  filter: blur(var(--ds-b-size-4)) brightness(55%);
+  transform: scale(70%);
+}
+
+.feature-graphic__watch--middle {
+  z-index: 2;
+  margin-inline-start: calc(var(--ds-b-size-40) * -2);
+  filter: blur(var(--ds-b-size-border-1)) brightness(75%);
+  transform: scale(85%);
+}
+
+.feature-graphic__watch--front {
+  z-index: 3;
+  margin-inline-start: calc(var(--ds-b-size-40) * -2);
+}
+
+.feature-graphic__picture {
   display: block;
-  inline-size: 11rem;
-  block-size: 11rem;
 }
