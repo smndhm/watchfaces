@@ -2,7 +2,7 @@
   "name": "lslt",
   "author": "smndhm",
   "description": "A minimalist digital watchface that animates a custom variable font, smoothly growing the glyph weight over time.",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "keywords": [
     "pebble",
     "watchface",
