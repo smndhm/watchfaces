@@ -1,0 +1,33 @@
+/* The marketing banner of the Pebble appstore listing: 720 × 320, in the dark theme, laid out by @dume/ds's hero. */
+.banner-page {
+  margin: 0;
+}
+
+.banner {
+  --ds-c-hero-size-heading: var(--ds-b-size-48);
+  --ds-c-hero-size-text: var(--ds-b-size-16);
+
+  box-sizing: border-box;
+
+  /* The hero, on one line, centered in the fixed height of the banner */
+  flex-wrap: nowrap;
+  align-content: center;
+  inline-size: 45rem;
+  block-size: 20rem;
+  padding-inline: var(--ds-b-size-32);
+  overflow: hidden;
+  background-color: #000;
+}
+
+.banner__watches {
+  flex-wrap: nowrap;
+  gap: var(--ds-b-size-24);
+  align-items: center;
+  inline-size: auto;
+}
+
+.banner__title {
+  /* As wide as its line, not the hero's 18rem */
+  flex: none;
+  white-space: nowrap;
+}

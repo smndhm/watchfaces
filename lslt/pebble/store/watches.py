@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""
+Put LSLT's store screenshots in pictures of Pebble watches, for the banner.
+
+Usage: lslt/pebble/store/watches.py
+
+The pictures are CloudPebble's (MIT License, github.com/pebble/cloudpebble,
+ide/static/ide/img/pebbles/): pebble-black.png (tintin-black.png), the
+original Pebble, its 144 × 168 screen at 46, 104; pebble-time-black.png
+(snowy-black.png), the Pebble Time, its screen at 50, 91, its corners rounded;
+pebble-time-round-black.png (spalding-20mm-black.png), the Pebble Time Round,
+its 180-pixel round screen at 35.5, 85.5. Each watch is scaled to SCALE, to
+fit the banner three abreast, spaced, their digits
+from the thinnest to the boldest: 06:00, 17:58, 23:59, and written as watch-*.png next to this script.
+"""
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+SCREENSHOTS = HERE.parent / 'screenshots' / 'store'
+SCALE = 0.42
+WATCHES = [
+    # picture, its screen (left, top), its shape, screenshot, out
+    ('pebble-black.png', (46, 104), 'rectangle', 'aplite/3-thin.png', 'watch-original.png'),
+    ('pebble-time-black.png', (50, 91), 'rounded', 'basalt/4-pebble.png', 'watch-time.png'),
+    ('pebble-time-round-black.png', (35.5, 85.5), 'round', 'chalk/2-christmas.png', 'watch-time-round.png'),
+]
+
+for picture, (left, top), shape, screenshot, out in WATCHES:
+    watch = Image.open(HERE / picture).convert('RGBA')
+    screen = Image.open(SCREENSHOTS / screenshot).convert('RGBA')
+    # Drawn at four times the size, for the round screen's edge, then scaled down
+    big = watch.resize((watch.width * 4, watch.height * 4), Image.NEAREST)
+    face = screen.resize((screen.width * 4, screen.height * 4), Image.NEAREST)
+    mask = Image.new('L', face.size, 0)
+    draw = ImageDraw.Draw(mask)
+    if shape == 'round':
+        draw.ellipse((0, 0, face.width - 1, face.height - 1), fill=255)
+    elif shape == 'rounded':
+        draw.rounded_rectangle((0, 0, face.width - 1, face.height - 1), radius=24, fill=255)
+    else:
+        draw.rectangle((0, 0, face.width - 1, face.height - 1), fill=255)
+    big.paste(face, (round(left * 4), round(top * 4)), mask)
+    small = big.resize((round(watch.width * SCALE), round(watch.height * SCALE)), Image.LANCZOS)
+    small.save(HERE / out)
+    print(out, small.size)
