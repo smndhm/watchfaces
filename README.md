@@ -70,3 +70,9 @@ The release is a draft unless "visible" is checked. With "screenshots" checked, 
 The upload signs in with the workflow's GitHub OIDC token: no password is stored. The store accepts it only for an app whose dashboard trusts it, under "Publish from GitHub Actions", with this repository, `.github/workflows/pebble-publish.yml` and `main`. It only adds releases to an app already on the store: publish a new watch face once from the dashboard, or with `pebble login` and `pebble publish`, then add its `appStoreId` and its name to the workflow's choices.
 
 Rebble's appstore no longer shares Core's apps: upload the `.pbw` there by hand, on [dev-portal.rebble.io](https://dev-portal.rebble.io).
+
+---
+
+## Dependencies
+
+[Renovate](https://docs.renovatebot.com) keeps the dependencies up to date, with `renovate.json` extending `smndhm/dev-config`'s preset: the npm packages, the GitHub Actions pinned to a commit, the Android Gradle plugin and the Gradle wrapper of `lslt/wear-os`, and `pebble-tool` in the Pebble workflows. Its pull requests run the usual checks.

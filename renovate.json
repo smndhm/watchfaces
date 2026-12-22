@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>smndhm/dev-config//renovate/default"],
+  "customManagers": [
+    {
+      "description": "pebble-tool, pinned in the Pebble workflows",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.yml$/"],
+      "matchStrings": ["pebble-tool==(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "pebble-tool",
+      "datasourceTemplate": "pypi"
+    }
+  ]
+}
