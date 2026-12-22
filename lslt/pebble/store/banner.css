@@ -5,7 +5,7 @@
 
 .banner {
   /* The name as wide as the tagline below it */
-  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 32);
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 22);
   --ds-c-hero-size-text: var(--ds-b-size-16);
 
   box-sizing: border-box;
@@ -31,11 +31,4 @@
   /* As wide as its line, not the hero's 18rem */
   flex: none;
   white-space: nowrap;
-}
-
-/* The name in lowercase, read the same */
-.banner__name {
-  /* Its ascenders' height: no capital, no descender */
-  line-height: 0.8;
-  text-transform: lowercase;
 }

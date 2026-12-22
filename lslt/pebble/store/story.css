@@ -5,7 +5,7 @@
 
 .story {
   /* The title as wide as the tagline below it */
-  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 80);
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 56);
   --ds-c-hero-size-text: var(--ds-b-size-40);
 
   box-sizing: border-box;
@@ -62,11 +62,4 @@
 
 .story__picture {
   display: block;
-}
-
-/* The name in lowercase, read the same */
-.story__name {
-  /* Its ascenders' height: no capital, no descender */
-  line-height: 0.8;
-  text-transform: lowercase;
 }
