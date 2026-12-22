@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Put LSLT's watch face in the teaser's round watch, for the feature graphic.
+Put LSLT's watch face in the teaser's round watch, in three sizes, for the
+feature graphic.
 
 Usage: lslt/wear-os/store/watches.py
 
 The watch is teaser/round_watch.py's, its strap cut above and below; its
 screen shows the watch face from the thinnest digits to the boldest: 00:00 in
 black and white, 12:34 in the Pebble colors, 23:59 in the Christmas ones.
-Writes watch-*.png next to this script, WIDTH pixels wide.
+Writes watch-*.png next to this script, each its own width.
 """
 import importlib.util
 from pathlib import Path
@@ -15,16 +16,16 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-WIDTH = 240
 # The height kept, in screen diameters: the case, and the strap beyond the
 # graphic's edges
-HEIGHT = 5.4
+HEIGHT = 6.6
 # The strap's length, each side of the center, longer than the teaser's
-STRAP = 4400
+STRAP = 5400
+# Three sizes of watch, as Wear OS watches come in, smallest to largest
 WATCHES = [
-    ('watch-00-00.png', (0, 0, 0), 'Black and white'),
-    ('watch-12-34.png', (12, 34, 56), 'Pebble'),
-    ('watch-23-59.png', (23, 59, 55), 'Christmas'),
+    ('watch-00-00.png', (0, 0, 0), 'Black and white', 144),
+    ('watch-12-34.png', (12, 34, 56), 'Pebble', 168),
+    ('watch-23-59.png', (23, 59, 55), 'Christmas', 192),
 ]
 
 
@@ -43,7 +44,7 @@ def main():
     round_watch.LENGTH = STRAP
     picture, glass, (cx, cy) = round_watch.build()
     diameter = round_watch.S
-    for out, time, palette in WATCHES:
+    for out, time, palette, width in WATCHES:
         background, foreground = colors[palette]
         face = generate.render(glyphs, time, background, foreground, pixels=diameter).convert('RGBA')
         mask = Image.new('L', face.size, 0)
@@ -53,7 +54,7 @@ def main():
         watch.alpha_composite(glass)
         half = HEIGHT * diameter / 2
         watch = watch.crop(watch.getbbox()[:1] + (round(cy - half),) + watch.getbbox()[2:3] + (round(cy + half),))
-        watch = watch.resize((WIDTH, round(watch.height * WIDTH / watch.width)), Image.LANCZOS)
+        watch = watch.resize((width, round(watch.height * width / watch.width)), Image.LANCZOS)
         watch.save(HERE / out)
         print(out, watch.size)
 
