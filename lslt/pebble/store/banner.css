@@ -31,3 +31,8 @@
   flex: none;
   white-space: nowrap;
 }
+
+/* The name in lowercase, read the same */
+.banner__name {
+  text-transform: lowercase;
+}

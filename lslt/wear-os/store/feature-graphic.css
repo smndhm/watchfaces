@@ -61,3 +61,8 @@
 .feature-graphic__picture {
   display: block;
 }
+
+/* The name in lowercase, read the same */
+.feature-graphic__name {
+  text-transform: lowercase;
+}
