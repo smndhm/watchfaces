@@ -1,5 +1,5 @@
-// Renders the marketing banner of the Pebble appstore listing, 720 × 320, from
-// its page, which uses the design system: run it from the repository root,
+// Renders the marketing banner of the Pebble appstore listing, 720 × 320, and
+// the story of its release, 1080 × 1920, from their pages, which uses the design system: run it from the repository root,
 // after pnpm install.
 // Usage: node lslt/pebble/store/banner.mjs
 import { createRequire } from 'node:module';
@@ -16,4 +16,9 @@ await page.goto(new URL('banner.html', import.meta.url).href);
 await page.evaluate(() => Promise.all([...document.fonts].map(font => font.load())));
 await page.evaluate(() => document.fonts.ready);
 await page.locator('.banner').screenshot({ path: `${store}banner.png` });
+await page.setViewportSize({ width: 1200, height: 2000 });
+await page.goto(new URL('story.html', import.meta.url).href);
+await page.evaluate(() => Promise.all([...document.fonts].map(font => font.load())));
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.story').screenshot({ path: `${store}story.png` });
 await browser.close();

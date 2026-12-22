@@ -9,7 +9,8 @@ ide/static/ide/img/pebbles/): pebble-black.png (tintin-black.png), the
 original Pebble, its 144 × 168 screen at 46, 104; pebble-time-black.png
 (snowy-black.png), the Pebble Time, its screen at 50, 91, its corners rounded;
 pebble-time-round-black.png (spalding-20mm-black.png), the Pebble Time Round,
-its 180-pixel round screen at 35.5, 85.5. Each watch is scaled to SCALE, to
+its 180-pixel round screen at 35.5, 85.5. Each watch is scaled to SCALE, and to STORY_SCALE for the
+story as story-watch-*.png, to
 fit the banner three abreast, spaced, their digits
 from the thinnest to the boldest: 00:00, 12:34, 23:59, and written as watch-*.png next to this script.
 """
@@ -22,6 +23,8 @@ SCREENSHOTS = HERE.parent / 'screenshots' / 'store'
 # The banner's own, from screenshots/config.json, taken by the Pebble workflow
 BANNER_SCREENSHOTS = HERE / 'screenshots'
 SCALE = 0.42
+# The story's, larger
+STORY_SCALE = 2.0
 WATCHES = [
     # picture, its screen (left, top), its shape, screenshot, out
     ('pebble-black.png', (46, 104), 'rectangle', 'aplite/00-00.png', 'watch-original.png'),
@@ -45,6 +48,7 @@ for picture, (left, top), shape, screenshot, out in WATCHES:
     else:
         draw.rectangle((0, 0, face.width - 1, face.height - 1), fill=255)
     big.paste(face, (round(left * 4), round(top * 4)), mask)
-    small = big.resize((round(watch.width * SCALE), round(watch.height * SCALE)), Image.LANCZOS)
-    small.save(HERE / out)
-    print(out, small.size)
+    for scale, name in ((SCALE, out), (STORY_SCALE, f'story-{out}')):
+        small = big.resize((round(watch.width * scale), round(watch.height * scale)), Image.LANCZOS)
+        small.save(HERE / name)
+        print(name, small.size)
