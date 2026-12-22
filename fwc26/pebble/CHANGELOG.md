@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- a1285ab: Run on the Pebble Round 2 (gabbro).
+
 ## v0.1.0 — Initial release
 
 World Cup 2026 watchface with a custom typeface inspired by the tournament logo.

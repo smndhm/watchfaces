@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.8.0
+
+### Minor Changes
+
+- a1285ab: Run on the Pebble Round 2 (gabbro).
+
 ## 0.7.0
 
 Features:
