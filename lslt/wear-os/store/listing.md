@@ -9,6 +9,7 @@ pages, with the design system.
 - Privacy policy: https://smndhm.github.io/watchfaces/lslt/privacy/ (French:
   https://smndhm.github.io/watchfaces/lslt/confidentialite/)
 - Category: watch face. Data safety: no data collected or shared. Ads: none.
+- The Play Console's forms, release notes and testers: [`play-console.md`](play-console.md).
 
 ## English (en-US)
 
