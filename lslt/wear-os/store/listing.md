@@ -2,7 +2,7 @@
 
 The texts of the LSLT listing, to paste in the Play Console, and its images, in this folder:
 `icon.png` (512 × 512), `feature-graphic-en.png` and `feature-graphic-fr.png` (1024 × 500),
-`screenshot-1.png` to `screenshot-6.png` (1024 × 1024, one per preset shown). `generate.py`
+`screenshot-1.png` to `screenshot-4.png` (1024 × 1024: black and white at 12:34:56, Christmas at 23:59:55, plum and peach at 06:00:00 and Pebble at 17:58:30, as on the Pebble store). `generate.py`
 draws the icon and screenshots; `feature-graphic.mjs` renders the feature graphics from their
 pages, with the design system.
 

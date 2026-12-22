@@ -77,11 +77,13 @@ PREVIEW_COLORS = ('0000AA', 'FF55FF')
 # Google Play: in ambient mode, a watch face lights 15% of its pixels at most,
 # on average, white counting 100% (WO-P7).
 MAX_AMBIENT_LIGHT = 0.15
-# Store screenshots: 1:1, the watch face only, showing its presets (WO-G6), at
-# a time where the hour digits are half bold.
-STORE_TIME = (10, 30, 30)
-STORE_PRESETS = ['Black and white', 'Christmas', 'Klein and yellow',
-                 'Plum and peach', 'Navy and orange', 'Pebble']
+# Store screenshots: 1:1, the watch face only, showing its presets (WO-G6),
+# those of the Pebble store (lslt/pebble/screenshots/store/config.json): four
+# backgrounds, and the ten digits between the four times.
+STORE_SHOTS = [('Black and white', (12, 34, 56)), ('Christmas', (23, 59, 55)),
+               ('Plum and peach', (6, 0, 0)), ('Pebble', (17, 58, 30))]
+# The icon: a time where the hour digits are half bold.
+ICON_TIME = (10, 30, 30)
 STORE_SIZE = 1024
 ICON_SIZE = 512
 
@@ -387,11 +389,13 @@ def main():
 
     STORE_DIR.mkdir(exist_ok=True)
     presets = {english: (dark, light) for english, _, dark, light in PALETTES}
-    for index, name in enumerate(STORE_PRESETS, start=1):
-        render(glyphs, STORE_TIME, *presets[name], pixels=STORE_SIZE).save(
+    for stale in STORE_DIR.glob('screenshot-*.png'):
+        stale.unlink()
+    for index, (name, time) in enumerate(STORE_SHOTS, start=1):
+        render(glyphs, time, *presets[name], pixels=STORE_SIZE).save(
             STORE_DIR / f'screenshot-{index}.png')
     # The icon: the watch face, centered, touching the edges (WO-G4).
-    render(glyphs, STORE_TIME, *presets[DEFAULT_PALETTE], pixels=ICON_SIZE).save(
+    render(glyphs, ICON_TIME, *presets[DEFAULT_PALETTE], pixels=ICON_SIZE).save(
         STORE_DIR / 'icon.png')
 
     PREVIEWS_DIR.mkdir(exist_ok=True)
