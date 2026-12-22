@@ -1,48 +1,78 @@
-/* The feature graphic of the Google Play listing: 1024 × 500, in the dark theme. */
+/* The feature graphic of the Google Play listing: 1024 × 500, in the dark theme, laid out by @dume/ds's hero. */
 .feature-graphic-page {
   margin: 0;
 }
 
 .feature-graphic {
+  /* The name as wide as the tagline below it, in each language */
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 34);
+
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+  /* The hero, on one line, centered in the graphic */
+  flex-wrap: nowrap;
+  place-content: center center;
   inline-size: 64rem;
   block-size: 31.25rem;
+
+  /* The straps run off the top and the bottom */
+  padding-block: 0;
   padding-inline: var(--ds-b-size-48);
+  overflow: hidden;
   background-color: #000;
 }
 
-.feature-graphic__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-b-size-16);
-  max-inline-size: 22rem;
-}
-
 .feature-graphic__title {
-  margin: 0;
-  font-size: calc(var(--ds-b-size-48) * 2);
-  line-height: 1;
+  /* As wide as its line, not the hero's 18rem */
+  flex: none;
+
+  /* Centered on its text, without the hero's margin below */
+  margin-block-end: 0;
+  white-space: nowrap;
 }
 
-.feature-graphic__tagline {
-  margin: 0;
-  font-size: var(--ds-b-size-24);
-  line-height: 2rem;
-  color: var(--ds-b-color-text-muted);
+.feature-graphic__watches {
+  flex-wrap: nowrap;
+  gap: 0;
+  align-items: center;
+  inline-size: auto;
 }
 
-.feature-graphic__screens {
-  display: flex;
-  gap: var(--ds-b-size-16);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+/* Three sizes of watch, one behind the other: the smaller behind, darker and
+   out of focus, as in a photo. Their overlaps, 40 and 72 pixels, put their
+   centers 150 pixels apart or so. */
+.feature-graphic__watch {
+  position: relative;
+  flex-shrink: 0;
 }
 
-.feature-graphic__screen {
-  inline-size: 11rem;
-  block-size: 11rem;
+.feature-graphic__watch--back {
+  z-index: 1;
+  filter: blur(var(--ds-b-size-4)) brightness(55%);
+}
+
+.feature-graphic__watch--middle {
+  z-index: 2;
+  margin-inline-start: calc(var(--ds-b-size-40) * -1);
+  filter: blur(var(--ds-b-size-border-1)) brightness(80%);
+}
+
+.feature-graphic__watch--front {
+  z-index: 3;
+  margin-inline-start: calc(var(--ds-b-size-24) * -3);
+}
+
+.feature-graphic__picture {
+  display: block;
+}
+
+/* The name, as wide as the tagline, close above it: its line as high as its
+   capitals */
+.feature-graphic__name {
+  margin-block-end: var(--ds-b-size-4);
+  line-height: 0.75;
+}
+
+.feature-graphic--fr {
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 30);
 }

@@ -36,6 +36,8 @@ Config format (JSON):
       "bw_shots": [{"slug": "logo", "appmessage": {"DISPLAY_MODE": 0, ...}}, ...]
     }
 
+  "platforms_only": ["basalt"] takes the screenshots on those platforms only.
+
   team_mode "colors" sends BGCOLOR/FGCOLOR/COLOR_RIGHT from team colors.
   team_mode "index"  sends TEAM_INDEX from team.
 """
@@ -117,6 +119,8 @@ def build_platform_shots(config, msg_keys, platforms):
     platform_overrides = config.get('platforms', {})
     platform_shots = {}
     for platform in platforms:
+        if 'platforms_only' in config and platform not in config['platforms_only']:
+            continue
         is_bw = platform in emu.BW_PLATFORMS
         base_msg = {**global_msg,
                     **(color_msg if not is_bw else {}),

@@ -1,0 +1,11 @@
+{
+  "platforms_only": ["aplite", "basalt"],
+  "shots": [
+    {
+      "slug": "pebble-12-34",
+      "time": [12, 34, 56],
+      "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 }
+    }
+  ],
+  "bw_shots": [{ "slug": "00-00", "time": [0, 0, 0] }]
+}

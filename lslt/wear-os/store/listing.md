@@ -2,13 +2,22 @@
 
 The texts of the LSLT listing, to paste in the Play Console, and its images, in this folder:
 `icon.png` (512 × 512), `feature-graphic-en.png` and `feature-graphic-fr.png` (1024 × 500),
-`screenshot-1.png` to `screenshot-6.png` (1024 × 1024, one per preset shown). `generate.py`
-draws the icon and screenshots; `feature-graphic.mjs` renders the feature graphics from their
-pages, with the design system.
+`screenshot-1.png` to `screenshot-4.png` (1024 × 1024: black and white at 12:34:56, Christmas at 23:59:55, plum and peach at 06:00:00 and Pebble at 17:58:30, as on the Pebble store). `generate.py`
+draws the icon and screenshots; `watches.py` puts the watch face in the teaser's round watch,
+and `feature-graphic.mjs` renders the feature graphics from their pages, with the design system.
+The story teaser, to announce the release, is in [`teaser/`](teaser/).
 
 - Privacy policy: https://smndhm.github.io/watchfaces/lslt/privacy/ (French:
   https://smndhm.github.io/watchfaces/lslt/confidentialite/)
 - Category: watch face. Data safety: no data collected or shared. Ads: none.
+- The Play Console's forms, release notes and testers: [`play-console.md`](play-console.md).
+
+## Tagline
+
+LSLT's, on the feature graphics, the Pebble store's banner and the short descriptions:
+
+- English: **Watch the hour grow bold**
+- French: **L'heure prend du poids**
 
 ## English (en-US)
 
@@ -18,7 +27,7 @@ LSLT
 
 **Short description** (80 characters at most)
 
-A minimalist watch face whose digits grow bolder as time goes by
+Watch the hour grow bold: a minimalist watch face
 
 **Full description**
 
@@ -40,7 +49,7 @@ LSLT
 
 **Description courte** (80 caractères au plus)
 
-Un cadran minimaliste dont les chiffres s'épaississent avec le temps
+L'heure prend du poids : un cadran minimaliste
 
 **Description complète**
 

@@ -1,0 +1,74 @@
+/* The story of LSLT's Pebble release, 1080 × 1920, in the dark theme, laid out by @dume/ds's hero: the title above, the watches below, one behind the other, down a diagonal. */
+.story-page {
+  margin: 0;
+}
+
+.story {
+  /* The title as wide as the tagline below it */
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 56);
+  --ds-c-hero-size-text: var(--ds-b-size-40);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-b-size-8);
+  justify-content: center;
+  inline-size: 67.5rem;
+  block-size: 120rem;
+  padding-block: 0;
+  padding-inline: var(--ds-b-size-48);
+  overflow: hidden;
+  background-color: #000;
+}
+
+.story__title {
+  /* Centered on its text, without the hero's margin below */
+  margin-block-end: 0;
+  text-align: center;
+}
+
+.story__watches {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* The watches face on, one behind the other, down a diagonal: those behind
+   smaller, darker and slightly out of focus, as in a photo */
+.story__watch {
+  position: relative;
+}
+
+.story__watch--back {
+  z-index: 1;
+  align-self: flex-start;
+  filter: blur(var(--ds-b-size-4)) brightness(70%);
+  transform: scale(80%);
+}
+
+.story__watch--middle {
+  z-index: 2;
+  align-self: center;
+  margin-block-start: calc(var(--ds-b-size-40) * -9);
+  filter: blur(var(--ds-b-size-border-1)) brightness(85%);
+  transform: scale(90%);
+}
+
+.story__watch--front {
+  z-index: 3;
+  align-self: flex-end;
+  margin-block-start: calc(var(--ds-b-size-40) * -9);
+}
+
+.story__picture {
+  display: block;
+}
+
+/* The name, as wide as the tagline, close above it: its line as high as its
+   capitals */
+.story__name {
+  margin-block-end: var(--ds-b-size-4);
+  line-height: 0.75;
+}
