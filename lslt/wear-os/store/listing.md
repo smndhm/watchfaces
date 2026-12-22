@@ -17,7 +17,7 @@ The story teaser, to announce the release, is in [`teaser/`](teaser/).
 LSLT's, on the feature graphics, the Pebble store's banner and the short descriptions:
 
 - English: **Watch the hour grow bold**
-- French: **Regardez l'heure s'épaissir**
+- French: **L'heure prend du poids**
 
 ## English (en-US)
 
@@ -49,7 +49,7 @@ LSLT
 
 **Description courte** (80 caractères au plus)
 
-Regardez l'heure s'épaissir : un cadran minimaliste
+L'heure prend du poids : un cadran minimaliste
 
 **Description complète**
 
