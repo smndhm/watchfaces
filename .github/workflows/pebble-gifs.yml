@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -yq libsdl1.2debian libfdt1 xvfb
           pipx install uv
-          uv tool install pebble-tool==5.5.0
+          uv tool install pebble-tool==5.5.1
           pebble sdk install latest
 
       - name: Build the watch face
