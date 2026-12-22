@@ -84,7 +84,7 @@ jobs:
       - name: Install the Pebble SDK
         run: |
           pipx install uv
-          uv tool install pebble-tool==5.5.0
+          uv tool install pebble-tool==5.5.1
           pebble sdk install latest
 
       - name: Build the watch face
