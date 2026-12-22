@@ -12,6 +12,15 @@ tools/
 
 ## screenshots/
 
+### `make_gif.py` and `frames_to_gif.py`
+
+The animated GIF of a store listing: `make_gif.py` (pebble-tool Python) sets the emulator's time step by step, as `screenshots/store/animation/animation.json` says, and saves a frame each time; `frames_to_gif.py` (Pillow) makes a looping GIF of them, 30 seconds long by default.
+
+```bash
+tools/screenshots/make_gif.py lslt/pebble/screenshots/store/animation/animation.json
+tools/screenshots/frames_to_gif.py lslt/pebble/screenshots/store/animation/animation.json
+```
+
 ### `make_screenshots.py`
 
 Captures screenshots for a watchface by driving the Pebble emulator.
