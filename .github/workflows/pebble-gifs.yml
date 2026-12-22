@@ -1,0 +1,56 @@
+name: Pebble animated GIFs
+
+# Captures the animated GIFs of a watch face's store listing in the emulator,
+# from its screenshots/store/animation/animation.json: about 15 minutes a
+# platform. Commit the GIFs it gives: publishing sends them first.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/pebble-gifs.yml
+      - '*/pebble/screenshots/store/animation/animation.json'
+      - tools/screenshots/make_gif.py
+      - tools/screenshots/frames_to_gif.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gifs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        watchface: [lslt]
+    defaults:
+      run:
+        working-directory: ${{ matrix.watchface }}/pebble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the Pebble SDK
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libsdl1.2debian libfdt1 xvfb
+          pipx install uv
+          uv tool install pebble-tool==5.5.0
+          pebble sdk install latest
+
+      - name: Build the watch face
+        run: pebble build
+
+      - name: Capture the frames and make the GIFs
+        run: |
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_gif.py screenshots/store/animation/animation.json
+          uv run --no-project --with pillow python ../../tools/screenshots/frames_to_gif.py \
+            screenshots/store/animation/animation.json
+          # The log shows the GIFs, as a base64 tarball, for who cannot download artifacts.
+          echo "gifs.tar.gz base64:" && tar -cz screenshots/store/animation/*.gif | base64 -w0 && echo
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.watchface }}-gifs
+          path: ${{ matrix.watchface }}/pebble/screenshots/store/animation/*.gif

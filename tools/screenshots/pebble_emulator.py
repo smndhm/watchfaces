@@ -55,7 +55,7 @@ def set_24h(pebble):
     time.sleep(0.2)
 
 
-def set_time(pebble, hour, minute, second=0):
+def set_time(pebble, hour, minute, second=0, settle=1.5):
     # Use tomorrow as base so the timestamp is always in the future — the
     # Pebble emulator rejects backward time jumps, which happens whenever
     # the target H:M:S is earlier than the current real-world time.
@@ -66,7 +66,8 @@ def set_time(pebble, hour, minute, second=0):
     tz_minutes = tz_offset // 60
     tz_name = "UTC%+d" % (tz_minutes // 60)
     pebble.send_packet(TimeMessage(message=SetUTC(unix_time=ts, utc_offset=tz_minutes, tz_name=tz_name)))
-    time.sleep(1.5)
+    # The time the watch face takes to draw the new time
+    time.sleep(settle)
 
 
 def send_appmessage(pebble, app_uuid, msg):

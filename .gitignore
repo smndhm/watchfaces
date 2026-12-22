@@ -11,3 +11,4 @@ docs/
 
 # The design system, copied by the Pages workflow
 site/ds/
+**/screenshots/store/animation/frames/
