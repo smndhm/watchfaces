@@ -2,7 +2,7 @@ build
 .lock-*
 node_modules
 __pycache__/
-.claude/
+.claude/settings.local.json
 docs/
 **/screenshots/old/
 */pebble/**/package-lock.json

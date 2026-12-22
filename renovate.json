@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>smndhm/dev-config//renovate/default"],
+  "customManagers": [
+    {
+      "description": "pebble-tool, pinned in the Pebble workflows",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.yml$/"],
+      "matchStrings": ["pebble-tool==(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "pebble-tool",
+      "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Only the Pebble and Wear OS builds, run on pull requests, check these: a pull request rather than a merge on the Renovate branch checks",
+      "matchManagers": ["gradle", "gradle-wrapper"],
+      "automergeType": "pr"
+    },
+    {
+      "description": "Same for what the Pebble watch faces are built with",
+      "matchPackageNames": ["@rebble/clay", "pebble-tool"],
+      "automergeType": "pr"
+    }
+  ]
+}

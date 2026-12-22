@@ -21,7 +21,7 @@ var i18n = {
     pixelModes: ['Normal', 'Pixel'],
     subMode: 'Affichage',
     subModes: ['Minutes', 'Heure + Minutes'],
-    modes: ['Logo', 'Superposition', 'Classique']
+    modes: ['Logo', 'Superposition', 'Classique'],
   },
   en: {
     display: 'Display',
@@ -39,7 +39,7 @@ var i18n = {
     pixelModes: ['Normal', 'Pixel'],
     subMode: 'Display',
     subModes: ['Minutes', 'Hour + Minutes'],
-    modes: ['Logo', 'Overlap', 'Classic']
+    modes: ['Logo', 'Overlap', 'Classic'],
   },
   es: {
     display: 'Pantalla',
@@ -57,7 +57,7 @@ var i18n = {
     pixelModes: ['Normal', 'Pixel'],
     subMode: 'Visualización',
     subModes: ['Minutos', 'Hora + Minutos'],
-    modes: ['Logo', 'Superposición', 'Clásico']
+    modes: ['Logo', 'Superposición', 'Clásico'],
   },
   pt: {
     display: 'Visualização',
@@ -75,7 +75,7 @@ var i18n = {
     pixelModes: ['Normal', 'Pixel'],
     subMode: 'Exibição',
     subModes: ['Minutos', 'Hora + Minutos'],
-    modes: ['Logo', 'Sobreposição', 'Clássico']
+    modes: ['Logo', 'Sobreposição', 'Clássico'],
   },
   de: {
     display: 'Anzeige',
@@ -93,8 +93,8 @@ var i18n = {
     pixelModes: ['Normal', 'Pixel'],
     subMode: 'Anzeige',
     subModes: ['Minuten', 'Stunde + Minuten'],
-    modes: ['Logo', 'Überlappung', 'Klassisch']
-  }
+    modes: ['Logo', 'Überlappung', 'Klassisch'],
+  },
 };
 
 // Team names sorted alphabetically in French (index = kTeams[] index in C)
@@ -147,7 +147,7 @@ var teamNames = {
     'Tchéquie',
     'Tunisie',
     'Türkiye',
-    'Uruguay'
+    'Uruguay',
   ],
   en: [
     'South Africa',
@@ -197,8 +197,8 @@ var teamNames = {
     'Czechia',
     'Tunisia',
     'Türkiye',
-    'Uruguay'
-  ]
+    'Uruguay',
+  ],
 };
 // Spanish, Portuguese, German fall back to English team names
 teamNames.es = teamNames.en;
@@ -209,13 +209,7 @@ teamNames.de = teamNames.en;
 // Language detection
 // ---------------------------------------------------------------------------
 
-var langCode = (
-  typeof navigator !== 'undefined' && navigator.language
-    ? navigator.language
-    : 'en'
-)
-  .split('-')[0]
-  .toLowerCase();
+var langCode = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en').split('-')[0].toLowerCase();
 var t = i18n[langCode] || i18n.en;
 var names = teamNames[langCode] || teamNames.en;
 
@@ -270,7 +264,7 @@ var countryToTeam = {
   CZ: 44,
   TN: 45,
   TR: 46,
-  UY: 47
+  UY: 47,
 };
 // Scotland (index 18) detected separately via ISO3166-2-lvl4 = GB-SCT
 
@@ -301,8 +295,8 @@ var clayConfig = [
         options: [
           { label: t.modes[0], value: 0 }, // Logo
           { label: t.modes[1], value: 1 }, // Superposition
-          { label: t.modes[2], value: 2 } // Classique
-        ]
+          { label: t.modes[2], value: 2 }, // Classique
+        ],
       },
       {
         type: 'select',
@@ -311,8 +305,8 @@ var clayConfig = [
         defaultValue: 0,
         options: [
           { label: t.pixelModes[0], value: 0 },
-          { label: t.pixelModes[1], value: 1 }
-        ]
+          { label: t.pixelModes[1], value: 1 },
+        ],
       },
       {
         type: 'select',
@@ -321,10 +315,10 @@ var clayConfig = [
         defaultValue: 0,
         options: [
           { label: t.subModes[0], value: 0 },
-          { label: t.subModes[1], value: 1 }
-        ]
-      }
-    ]
+          { label: t.subModes[1], value: 1 },
+        ],
+      },
+    ],
   },
   {
     type: 'section',
@@ -335,9 +329,9 @@ var clayConfig = [
         messageKey: 'TEAM_INDEX',
         label: t.yourTeam,
         defaultValue: 48,
-        options: teamOptions
-      }
-    ]
+        options: teamOptions,
+      },
+    ],
   },
   {
     type: 'section',
@@ -348,46 +342,40 @@ var clayConfig = [
         messageKey: 'BGCOLOR',
         label: t.bg,
         allowGray: false,
-        defaultValue: '000000'
+        defaultValue: '000000',
       },
       {
         type: 'color',
         messageKey: 'FGCOLOR',
         label: t.left,
         allowGray: false,
-        defaultValue: 'FFFFFF'
+        defaultValue: 'FFFFFF',
       },
       {
         type: 'color',
         messageKey: 'COLOR_RIGHT',
         label: t.right,
         allowGray: false,
-        defaultValue: 'FFFFFF'
+        defaultValue: 'FFFFFF',
       },
       {
         type: 'color',
         messageKey: 'COL_COLOR',
         label: t.collision,
         allowGray: false,
-        defaultValue: '000000'
-      }
-    ]
+        defaultValue: '000000',
+      },
+    ],
   },
-  { type: 'submit', defaultValue: t.save }
+  { type: 'submit', defaultValue: t.save },
 ];
 
 function clayCustomFn() {
   var clay = this;
 
   clay.on(clay.EVENTS.AFTER_BUILD, function () {
-    var watchInfo =
-      typeof Pebble !== 'undefined' && Pebble.getActiveWatchInfo
-        ? Pebble.getActiveWatchInfo()
-        : {};
-    var isBW =
-      watchInfo.platform === 'aplite' ||
-      watchInfo.platform === 'diorite' ||
-      watchInfo.platform === 'flint';
+    var watchInfo = typeof Pebble !== 'undefined' && Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : {};
+    var isBW = watchInfo.platform === 'aplite' || watchInfo.platform === 'diorite' || watchInfo.platform === 'flint';
 
     var modeItem = clay.getItemByMessageKey('DISPLAY_MODE');
     var pixelItem = clay.getItemByMessageKey('LOGO_PIXEL');
@@ -402,11 +390,7 @@ function clayCustomFn() {
     if (teamItem) {
       var all = clay.getAllItems();
       var tIdx = all.indexOf(teamItem);
-      if (
-        tIdx > 0 &&
-        all[tIdx - 1].config &&
-        all[tIdx - 1].config.type === 'heading'
-      ) {
+      if (tIdx > 0 && all[tIdx - 1].config && all[tIdx - 1].config.type === 'heading') {
         teamHeading = all[tIdx - 1];
       }
     }
@@ -434,26 +418,42 @@ function clayCustomFn() {
         [bgItem, fgItem, rightItem, colItem].forEach(function (it) {
           if (it) it.hide();
         });
-        if (subModeItem) isSup ? subModeItem.show() : subModeItem.hide();
+        if (subModeItem) {
+          if (isSup) subModeItem.show();
+          else subModeItem.hide();
+        }
         return;
       }
 
       // Pixel style selector: logo only
-      if (pixelItem) isLogo ? pixelItem.show() : pixelItem.hide();
+      if (pixelItem) {
+        if (isLogo) pixelItem.show();
+        else pixelItem.hide();
+      }
       // Sub-mode (Minutes/HM): superposition only
-      if (subModeItem) isSup ? subModeItem.show() : subModeItem.hide();
+      if (subModeItem) {
+        if (isSup) subModeItem.show();
+        else subModeItem.hide();
+      }
       // Team section: superposition only
       [teamItem, teamHeading].forEach(function (it) {
-        if (it) isSup ? it.show() : it.hide();
+        if (!it) return;
+        if (isSup) it.show();
+        else it.hide();
       });
       // Background: always
       if (bgItem) bgItem.show();
       // Digit colors (Chiffre 1 & 2): custom only (shown in both normal and pixel modes)
       [fgItem, rightItem].forEach(function (it) {
-        if (it) isCustom ? it.show() : it.hide();
+        if (!it) return;
+        if (isCustom) it.show();
+        else it.hide();
       });
       // Collision: superposition + custom only
-      if (colItem) isSup && isCustom ? colItem.show() : colItem.hide();
+      if (colItem) {
+        if (isSup && isCustom) colItem.show();
+        else colItem.hide();
+      }
     }
 
     if (modeItem) modeItem.on('change', update);
@@ -467,18 +467,14 @@ function clayCustomFn() {
         [bgItem, s_watchConfig.BGCOLOR],
         [fgItem, s_watchConfig.FGCOLOR],
         [rightItem, s_watchConfig.COLOR_RIGHT],
-        [colItem, s_watchConfig.COL_COLOR]
+        [colItem, s_watchConfig.COL_COLOR],
       ].forEach(function (p) {
         if (p[0] && p[1] !== undefined) p[0].set(argbToColorInt(p[1]));
       });
-      if (teamItem && s_watchConfig.TEAM_INDEX !== undefined)
-        teamItem.set(s_watchConfig.TEAM_INDEX);
-      if (pixelItem && s_watchConfig.LOGO_PIXEL !== undefined)
-        pixelItem.set(s_watchConfig.LOGO_PIXEL);
-      if (subModeItem && s_watchConfig.SUB_MODE !== undefined)
-        subModeItem.set(s_watchConfig.SUB_MODE);
-      if (modeItem && s_watchConfig.DISPLAY_MODE !== undefined)
-        modeItem.set(s_watchConfig.DISPLAY_MODE);
+      if (teamItem && s_watchConfig.TEAM_INDEX !== undefined) teamItem.set(s_watchConfig.TEAM_INDEX);
+      if (pixelItem && s_watchConfig.LOGO_PIXEL !== undefined) pixelItem.set(s_watchConfig.LOGO_PIXEL);
+      if (subModeItem && s_watchConfig.SUB_MODE !== undefined) subModeItem.set(s_watchConfig.SUB_MODE);
+      if (modeItem && s_watchConfig.DISPLAY_MODE !== undefined) modeItem.set(s_watchConfig.DISPLAY_MODE);
       update();
     };
 
@@ -503,21 +499,14 @@ function clayCustomFn() {
               var addr = data.address || {};
               var cc = (addr.country_code || '').toUpperCase();
               var sub = (addr['ISO3166-2-lvl4'] || '').toUpperCase();
-              var idx =
-                cc === 'GB' ? (sub === 'GB-SCT' ? 18 : 3) : countryToTeam[cc];
+              var idx = cc === 'GB' ? (sub === 'GB-SCT' ? 18 : 3) : countryToTeam[cc];
               if (idx !== undefined) {
                 teamItem.set(idx);
                 update();
               }
             } catch (_e) {}
           };
-          xhr.open(
-            'GET',
-            'https://nominatim.openstreetmap.org/reverse?format=json&lat=' +
-              pos.coords.latitude +
-              '&lon=' +
-              pos.coords.longitude
-          );
+          xhr.open('GET', 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude);
           xhr.send();
         },
         function () {}

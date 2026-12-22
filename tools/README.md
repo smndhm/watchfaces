@@ -26,13 +26,13 @@ tools/screenshots/make_screenshots.py lslt/pebble/screenshots/config.json
 Reads the given config, `screenshots/config.json` or another below the watchface directory, such as `screenshots/store/config.json`, and writes next to it. Derives platforms from `package.json` and the app binary from `build/`. Outputs to `screenshots/<platform>/[team/]<slug>.png`.
 
 **Config format — simple shots** (same set for all platforms):
+
 ```json
-{ "shots": [
-    { "slug": "thin", "time": [0, 0, 0], "appmessage": { "BGCOLOR": 0, "FGCOLOR": 16777215 } }
-] }
+{ "shots": [{ "slug": "thin", "time": [0, 0, 0], "appmessage": { "BGCOLOR": 0, "FGCOLOR": 16777215 } }] }
 ```
 
 **Config format — matrix** (color platforms) + **bw_shots** (B&W platforms):
+
 ```json
 {
   "time": [20, 26, 0],
@@ -40,9 +40,7 @@ Reads the given config, `screenshots/config.json` or another below the watchface
     "teams": [{ "slug": "france", "team_index": 23, "bg": 43775, "fg": 255, "fg2": 16711680, "col": 16777215 }],
     "modes": [{ "slug": "logo", "team_mode": "colors", "DISPLAY_MODE": 0, "LOGO_PIXEL": 0, "SUB_MODE": 0 }]
   },
-  "bw_shots": [
-    { "slug": "logo", "appmessage": { "DISPLAY_MODE": 0 } }
-  ]
+  "bw_shots": [{ "slug": "logo", "appmessage": { "DISPLAY_MODE": 0 } }]
 }
 ```
 

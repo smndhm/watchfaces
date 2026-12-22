@@ -12,12 +12,8 @@ const store = fileURLToPath(new URL('.', import.meta.url));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 600 } });
 for (const lang of ['en', 'fr']) {
-  await page.goto(
-    new URL(`feature-graphic-${lang}.html`, import.meta.url).href
-  );
+  await page.goto(new URL(`feature-graphic-${lang}.html`, import.meta.url).href);
   await page.evaluate(() => document.fonts.ready);
-  await page
-    .locator('.feature-graphic')
-    .screenshot({ path: `${store}feature-graphic-${lang}.png` });
+  await page.locator('.feature-graphic').screenshot({ path: `${store}feature-graphic-${lang}.png` });
 }
 await browser.close();

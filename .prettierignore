@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+# Generated: lslt/wear-os/generate.py writes them, and checks them as it writes them
+lslt/wear-os/src/main/res/
+# Built or copied by the workflows
+**/build/
+site/ds/

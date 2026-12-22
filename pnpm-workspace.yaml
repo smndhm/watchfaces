@@ -1,6 +1,13 @@
 packages:
-  - "*/pebble"
-  - "*/wear-os"
+  - '*/pebble'
+  - '*/wear-os'
 
 catalog:
-  "@rebble/clay": "1.0.10"
+  '@rebble/clay': 1.0.10
+
+# My own packages (smndhm/dev-config) can be used as soon as they are published
+minimumReleaseAgeExclude:
+  - '@dume/*'
+
+# Exact versions when adding a dependency: a caret would let in a release nobody tested
+savePrefix: ''
