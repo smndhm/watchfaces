@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-WIDTH = 184
+WIDTH = 240
 # The height kept, in screen diameters: the case, and the strap beyond the
 # graphic's edges
 HEIGHT = 5.4

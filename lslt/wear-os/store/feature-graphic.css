@@ -4,7 +4,8 @@
 }
 
 .feature-graphic {
-  --ds-c-hero-size-heading: calc(var(--ds-b-size-48) * 2);
+  /* The name as wide as the tagline below it, in each language */
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 34);
 
   box-sizing: border-box;
 
@@ -24,6 +25,9 @@
 .feature-graphic__title {
   /* As wide as its line, not the hero's 18rem */
   flex: none;
+
+  /* Centered on its text, without the hero's margin below */
+  margin-block-end: 0;
   white-space: nowrap;
 }
 
@@ -38,6 +42,7 @@
    out of focus, as in a photo */
 .feature-graphic__watch {
   position: relative;
+  flex-shrink: 0;
 }
 
 .feature-graphic__watch--back {
@@ -60,4 +65,15 @@
 
 .feature-graphic__picture {
   display: block;
+}
+
+/* The name, as wide as the tagline, close above it: its line as high as its
+   capitals */
+.feature-graphic__name {
+  margin-block-end: var(--ds-b-size-4);
+  line-height: 0.75;
+}
+
+.feature-graphic--fr {
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 30);
 }

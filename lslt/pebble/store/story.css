@@ -22,6 +22,8 @@
 }
 
 .story__title {
+  /* Centered on its text, without the hero's margin below */
+  margin-block-end: 0;
   text-align: center;
 }
 
@@ -62,4 +64,11 @@
 
 .story__picture {
   display: block;
+}
+
+/* The name, as wide as the tagline, close above it: its line as high as its
+   capitals */
+.story__name {
+  margin-block-end: var(--ds-b-size-4);
+  line-height: 0.75;
 }
