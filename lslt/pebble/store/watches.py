@@ -11,7 +11,7 @@ original Pebble, its 144 × 168 screen at 46, 104; pebble-time-black.png
 pebble-time-round-black.png (spalding-20mm-black.png), the Pebble Time Round,
 its 180-pixel round screen at 35.5, 85.5. Each watch is scaled to SCALE, to
 fit the banner three abreast, spaced, their digits
-from the thinnest to the boldest: 06:00, 12:34, 23:59, and written as watch-*.png next to this script.
+from the thinnest to the boldest: 00:00, 12:34, 23:59, and written as watch-*.png next to this script.
 """
 from pathlib import Path
 
@@ -24,7 +24,7 @@ BANNER_SCREENSHOTS = HERE / 'screenshots'
 SCALE = 0.42
 WATCHES = [
     # picture, its screen (left, top), its shape, screenshot, out
-    ('pebble-black.png', (46, 104), 'rectangle', 'aplite/3-thin.png', 'watch-original.png'),
+    ('pebble-black.png', (46, 104), 'rectangle', 'aplite/00-00.png', 'watch-original.png'),
     ('pebble-time-black.png', (50, 91), 'rounded', 'basalt/pebble-12-34.png', 'watch-time.png'),
     ('pebble-time-round-black.png', (35.5, 85.5), 'round', 'chalk/2-christmas.png', 'watch-time-round.png'),
 ]
