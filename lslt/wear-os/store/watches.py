@@ -23,9 +23,9 @@ HEIGHT = 6.6
 STRAP = 5400
 # Three sizes of watch, as Wear OS watches come in, smallest to largest
 WATCHES = [
-    ('watch-00-00.png', (0, 0, 0), 'Black and white', 144),
-    ('watch-12-34.png', (12, 34, 56), 'Pebble', 168),
-    ('watch-23-59.png', (23, 59, 55), 'Christmas', 192),
+    ('watch-00-00.png', (0, 0, 0), 'Black and white', 176),
+    ('watch-12-34.png', (12, 34, 56), 'Pebble', 208),
+    ('watch-23-59.png', (23, 59, 55), 'Christmas', 240),
 ]
 
 

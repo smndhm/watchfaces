@@ -33,13 +33,33 @@
 
 .feature-graphic__watches {
   flex-wrap: nowrap;
-  gap: var(--ds-b-size-32);
+  gap: 0;
   align-items: center;
   inline-size: auto;
 }
 
+/* Three sizes of watch, one behind the other: the smaller behind, darker and
+   out of focus, as in a photo. Their overlaps, 40 and 72 pixels, put their
+   centers 150 pixels apart or so. */
 .feature-graphic__watch {
+  position: relative;
   flex-shrink: 0;
+}
+
+.feature-graphic__watch--back {
+  z-index: 1;
+  filter: blur(var(--ds-b-size-4)) brightness(55%);
+}
+
+.feature-graphic__watch--middle {
+  z-index: 2;
+  margin-inline-start: calc(var(--ds-b-size-40) * -1);
+  filter: blur(var(--ds-b-size-border-1)) brightness(80%);
+}
+
+.feature-graphic__watch--front {
+  z-index: 3;
+  margin-inline-start: calc(var(--ds-b-size-24) * -3);
 }
 
 .feature-graphic__picture {
