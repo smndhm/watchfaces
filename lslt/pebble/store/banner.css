@@ -9,9 +9,9 @@
 
   box-sizing: border-box;
 
-  /* The hero, on one line, centered in the fixed height of the banner */
+  /* The hero, on one line, centered in the banner */
   flex-wrap: nowrap;
-  align-content: center;
+  place-content: center center;
   inline-size: 45rem;
   block-size: 20rem;
   padding-inline: var(--ds-b-size-32);
