@@ -42,6 +42,6 @@
     ]
   },
   "dependencies": {
-    "@rebble/clay": "1.0.10"
+    "@rebble/clay": "1.1.0"
   }
 }
