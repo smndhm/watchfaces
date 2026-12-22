@@ -1,6 +1,6 @@
 // A Watch Face Format watch face: resources only, no code.
 plugins {
-    id("com.android.application") version "9.0.0"
+    id("com.android.application") version "9.5.3"
 }
 
 // The version is package.json's, which Changesets bumps: major.minor.patch
