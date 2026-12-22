@@ -5,16 +5,17 @@
 
 .story {
   /* The title as wide as the tagline below it */
-  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 56);
+  --ds-c-hero-size-heading: calc(var(--ds-b-size-4) * 80);
   --ds-c-hero-size-text: var(--ds-b-size-40);
 
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--ds-b-size-48);
+  gap: var(--ds-b-size-8);
   justify-content: center;
   inline-size: 67.5rem;
   block-size: 120rem;
+  padding-block: 0;
   padding-inline: var(--ds-b-size-48);
   overflow: hidden;
   background-color: #000;
@@ -61,4 +62,11 @@
 
 .story__picture {
   display: block;
+}
+
+/* The name in lowercase, read the same */
+.story__name {
+  /* Its ascenders' height: no capital, no descender */
+  line-height: 0.8;
+  text-transform: lowercase;
 }
