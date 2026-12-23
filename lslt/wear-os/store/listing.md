@@ -9,7 +9,7 @@ The story teaser, to announce the release, is in [`teaser/`](teaser/).
 
 - Privacy policy: https://smndhm.github.io/watchfaces/lslt/privacy/ (French:
   https://smndhm.github.io/watchfaces/lslt/confidentialite/)
-- Category: watch face. Data safety: no data collected or shared. Ads: none.
+- Category: Personalization (a watch face, which the Watch Face Format tells Google Play). Data safety: no data collected or shared. Ads: none.
 - The Play Console's forms, release notes and testers: [`play-console.md`](play-console.md).
 
 ## Tagline
