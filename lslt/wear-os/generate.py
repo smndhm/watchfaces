@@ -82,8 +82,8 @@ MAX_AMBIENT_LIGHT = 0.15
 # backgrounds, and the ten digits between the four times.
 STORE_SHOTS = [('Black and white', (12, 34, 56)), ('Christmas', (23, 59, 55)),
                ('Plum and peach', (6, 0, 0)), ('Pebble', (17, 58, 30))]
-# The icon: a time where the hour digits are half bold.
-ICON_TIME = (10, 30, 30)
+# The icon: 12:34:56, as the first of the Pebble store's screenshots.
+ICON_TIME = (12, 34, 56)
 STORE_SIZE = 1024
 ICON_SIZE = 512
 
