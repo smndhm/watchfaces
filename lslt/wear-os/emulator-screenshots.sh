@@ -171,7 +171,7 @@ bottom_y=$((side * 408 / 450))
 # Tap the first element matching a pattern, scrolling the list until it shows.
 tap_text_scrolling() {
   local result
-  for _ in 1 2 3 4 5 6 7 8; do
+  for _ in $(seq 20); do
     result=$(tap_text "$1")
     echo "$result"
     case $result in
