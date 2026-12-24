@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Install the watch face on a running Wear OS emulator, make it the current
 # watch face and take screenshots: a few seconds apart, as the minute digits
-# grow bolder over the minute, then in ambient mode, then with complications
-# from the system's data sources, in ambient mode too. With a second APK, also
+# grow bolder over the minute, then in ambient mode; then edits it, its colors
+# and its complications from the system's data sources. With a second APK, also
 # take screenshots of that one: the same watch face with other default colors.
 # Usage: emulator-screenshots.sh <output directory> <apk> [<colors apk>]
 set -euo pipefail
@@ -71,48 +71,6 @@ sleep 5
 adb shell input tap 227 227
 sleep 5
 shot awake
-
-# Complications: the system's data sources on this emulator, found by the
-# action they answer to, then set in the two slots as the editor would: by
-# their rank in the watch face, 0 above and 1 below the digits (not their
-# slotId). Types: 3 SHORT_TEXT, 5 RANGED_VALUE.
-sources=$(adb shell cmd package query-services --brief \
-  -a android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST | tr -d '\r' | grep / || true)
-echo "Complication data sources:"
-echo "$sources"
-source_for() {
-  echo "$sources" | grep -i -m1 -E "$1" || true
-}
-set_complication() {
-  if [ -z "$2" ]; then
-    echo "No data source for slot $1"
-    return
-  fi
-  echo "Slot $1: $2 (type $3)"
-  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
-    --es operation set-complication --ecn component "$2" \
-    --es watchFaceId "$package" --ei slot "$1" --ei type "$3"
-  sleep 5
-}
-set_complication 0 "$(source_for '/[^/]*\.DayOfMonthProviderService$')" 3
-set_complication 1 "$(source_for 'StepsProviderService')" 3
-sleep 5
-shot complications-date-steps
-set_complication 0 "$(source_for 'BatteryProviderService')" 5
-set_complication 1 "$(source_for 'NextEventComplicationService|WorldClockProviderService')" 3
-sleep 5
-shot complications-ranged-text
-adb shell settings put global ambient_enabled 1 || true
-adb shell settings put secure doze_always_on 1 || true
-adb shell svc power stayon false
-adb shell input keyevent KEYCODE_SLEEP
-sleep 10
-shot complications-ambient
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell svc power stayon true
-sleep 5
-adb shell input tap 227 227
-sleep 5
 
 if [ -n "$colors_apk" ]; then
   # Uninstall first: a reinstall keeps the colors saved for the watch face.
@@ -199,6 +157,67 @@ adb shell input keyevent KEYCODE_HOME
 editor_step 6-crown-press
 sleep 10
 editor_step 7-watch-face
+
+# Complications, picked in the editor as a hand would, as the debug broadcast
+# cannot set them on a Watch Face Format watch face: the complications page is
+# a swipe away; a tap on a slot lists the data sources, a tap on one sets it.
+# The slots are 160 x 48 on the 450 canvas, centered, at y = 18 and 384.
+size=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1)
+side=${size%x*}
+slot_x=$((side / 2))
+top_y=$((side * 42 / 450))
+bottom_y=$((side * 408 / 450))
+
+# Tap the first element matching a pattern, turning the crown until it shows.
+tap_text_scrolling() {
+  local result
+  for _ in 1 2 3 4 5 6 7 8; do
+    result=$(tap_text "$1")
+    echo "$result"
+    case $result in
+      Tap*) return ;;
+    esac
+    crown 2 1
+  done
+  echo "Nothing matches /$1/ after scrolling"
+}
+
+pick_complication() {
+  # $1: slot's y, $2: data source's pattern, $3: step's name
+  adb shell input tap "$slot_x" "$1"
+  editor_step "$3-list"
+  tap_text_scrolling "$2"
+  editor_step "$3-picked"
+}
+
+edit_complications() {
+  adb shell input swipe "$slot_x" "$slot_x" "$slot_x" "$slot_x" 1500
+  sleep 3
+  tap_text '^edit watch face'
+  sleep 3
+  # Past the two color settings, to the complications
+  adb shell input swipe $((side * 9 / 10)) "$slot_x" $((side / 10)) "$slot_x" 300
+  sleep 2
+  adb shell input swipe $((side * 9 / 10)) "$slot_x" $((side / 10)) "$slot_x" 300
+  editor_step "$1-page"
+  pick_complication "$top_y" "$2" "$1-top"
+  pick_complication "$bottom_y" "$3" "$1-bottom"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 10
+}
+
+edit_complications complications-a '^(date|day of month|day and date)' '^steps'
+shot complications-date-steps
+edit_complications complications-b '^battery' '^(next event|world clock)'
+shot complications-ranged-text
+adb shell settings put global ambient_enabled 1 || true
+adb shell settings put secure doze_always_on 1 || true
+adb shell svc power stayon false
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+shot complications-ambient
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell svc power stayon true
 
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
