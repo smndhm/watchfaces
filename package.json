@@ -14,7 +14,7 @@
     "@dume/dev-config": "2.0.0",
     "@dume/ds": "0.10.0",
     "@scaleway/changesets-renovate": "4.0.8",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "prettier": "3.10.3",
     "stylelint": "18.2.0",
     "syncpack": "15.6.0"
