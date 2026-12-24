@@ -99,7 +99,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Take screenshots on a Wear OS emulator
+      - name: Take screenshots on a large round Wear OS emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
@@ -108,19 +108,30 @@ jobs:
           profile: wearos_large_round
           disable-animations: true
           working-directory: lslt/wear-os
-          script: ./emulator-screenshots.sh build/screenshots build/lslt-default.apk build/lslt-colors.apk
+          script: ./emulator-screenshots.sh build/screenshots/large build/lslt-default.apk build/lslt-colors.apk
+
+      - name: Take screenshots on a small round Wear OS emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: android-wear
+          arch: x86_64
+          profile: wearos_small_round
+          disable-animations: true
+          working-directory: lslt/wear-os
+          script: ./emulator-screenshots.sh build/screenshots/small build/lslt-default.apk build/lslt-colors.apk
 
       # Also in the log, for whoever can read logs but not download artifacts.
       - name: Print the screenshots as base64
         if: always()
         run: |
-          for file in build/screenshots/*; do
-            [ -f "$file" ] || continue
-            echo "::group::$(basename "$file")"
-            echo "BEGIN $(basename "$file")"
+          find build/screenshots -type f | sort | while read -r file; do
+            name=${file#build/screenshots/}
+            echo "::group::$name"
+            echo "BEGIN $name"
             base64 -w 0 "$file"
             echo
-            echo "END $(basename "$file")"
+            echo "END $name"
             echo "::endgroup::"
           done
 

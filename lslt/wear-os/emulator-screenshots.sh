@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Install the watch face on a running Wear OS emulator, make it the current
 # watch face and take screenshots: a few seconds apart, as the minute digits
-# grow bolder over the minute, then in ambient mode. With a second APK, also
+# grow bolder over the minute, then in ambient mode, then with complications
+# from the system's data sources, in ambient mode too. With a second APK, also
 # take screenshots of that one: the same watch face with other default colors.
 # Usage: emulator-screenshots.sh <output directory> <apk> [<colors apk>]
 set -euo pipefail
@@ -70,6 +71,47 @@ sleep 5
 adb shell input tap 227 227
 sleep 5
 shot awake
+
+# Complications: the system's data sources on this emulator, found by the
+# action they answer to, then set in the two slots (1 above, 2 below the
+# digits) as the editor would. Types: 3 SHORT_TEXT, 5 RANGED_VALUE.
+sources=$(adb shell cmd package query-services --brief \
+  -a android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST | tr -d '\r' | grep / || true)
+echo "Complication data sources:"
+echo "$sources"
+source_for() {
+  echo "$sources" | grep -i -m1 -E "$1" || true
+}
+set_complication() {
+  if [ -z "$2" ]; then
+    echo "No data source for slot $1"
+    return
+  fi
+  echo "Slot $1: $2 (type $3)"
+  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
+    --es operation set-complication --ecn component "$2" \
+    --es watchFaceId "$package" --ei slot "$1" --ei type "$3"
+  sleep 5
+}
+set_complication 1 "$(source_for 'dayofmonth|date')" 3
+set_complication 2 "$(source_for 'step')" 3
+sleep 5
+shot complications-date-steps
+set_complication 1 "$(source_for 'battery')" 5
+set_complication 2 "$(source_for 'nextevent|worldclock|timeanddate')" 3
+sleep 5
+shot complications-ranged-text
+adb shell settings put global ambient_enabled 1 || true
+adb shell settings put secure doze_always_on 1 || true
+adb shell svc power stayon false
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+shot complications-ambient
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell svc power stayon true
+sleep 5
+adb shell input tap 227 227
+sleep 5
 
 if [ -n "$colors_apk" ]; then
   # Uninstall first: a reinstall keeps the colors saved for the watch face.
