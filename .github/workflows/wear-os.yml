@@ -110,7 +110,8 @@ jobs:
           working-directory: lslt/wear-os
           script: ./emulator-screenshots.sh build/screenshots/large build/lslt-default.apk build/lslt-colors.apk
 
-      - name: Take screenshots on a small round Wear OS emulator
+      # The small screen in French: its texts, longer, have the least room
+      - name: Take screenshots on a small round Wear OS emulator, in French
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
@@ -119,7 +120,7 @@ jobs:
           profile: wearos_small_round
           disable-animations: true
           working-directory: lslt/wear-os
-          script: ./emulator-screenshots.sh build/screenshots/small build/lslt-default.apk build/lslt-colors.apk
+          script: ./emulator-screenshots.sh build/screenshots/small build/lslt-default.apk build/lslt-colors.apk fr-FR
 
       # Also in the log, for whoever can read logs but not download artifacts.
       - name: Print the screenshots as base64

@@ -4,12 +4,15 @@
 # grow bolder over the minute, then in ambient mode; then edits it, its colors
 # and its complications from the system's data sources. With a second APK, also
 # take screenshots of that one: the same watch face with other default colors.
-# Usage: emulator-screenshots.sh <output directory> <apk> [<colors apk>]
+# Usage: emulator-screenshots.sh <output directory> <apk> [<colors apk> [<locale>]]
+# With a locale, such as fr-FR, the emulator is set to it first: the editor's
+# labels and the complications' texts are then in its language.
 set -euo pipefail
 
 out=$1
 apk=$2
 colors_apk=${3:-}
+locale=${4:-}
 package=io.github.smndhm.lslt
 
 watch_face_services() {
@@ -45,6 +48,18 @@ adb wait-for-device
 until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
 # The watch shows "Starting…" for a while after boot: a watch face set then is lost.
 sleep 60
+if [ -n "$locale" ]; then
+  # The system's language, as root, then a restart of the system for it
+  adb root
+  sleep 5
+  adb wait-for-device
+  adb shell setprop persist.sys.locale "$locale"
+  adb shell setprop ctl.restart zygote
+  sleep 10
+  until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+  sleep 60
+  echo "Locale: $(adb shell getprop persist.sys.locale | tr -d '\r')"
+fi
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 
@@ -138,7 +153,7 @@ crown() {
 
 adb shell input swipe 227 227 227 227 1500
 editor_step 1-long-press
-tap_text '^edit watch face'
+tap_text '^(edit watch face|modifier le cadran)'
 editor_step 2-background
 crown 3 1
 editor_step 3-background-crown
@@ -197,7 +212,7 @@ pick_complication() {
 edit_complications() {
   adb shell input swipe "$slot_x" "$slot_x" "$slot_x" "$slot_x" 1500
   sleep 3
-  tap_text '^edit watch face'
+  tap_text '^(edit watch face|modifier le cadran)'
   sleep 3
   # Past the two color settings, to the complications
   adb shell input swipe $((side * 9 / 10)) "$slot_x" $((side / 10)) "$slot_x" 300
@@ -210,9 +225,9 @@ edit_complications() {
   sleep 10
 }
 
-edit_complications complications-a '^(day of month|date|day and date)' '^step'
+edit_complications complications-a '^(day of month|date|day and date|jour du mois)' '^(step|nombre de pas|pas)'
 shot complications-date-steps
-edit_complications complications-b '^battery' '^(next event|world clock)'
+edit_complications complications-b '^(battery|batterie)' '^(next event|world clock|prochain|horloge)'
 shot complications-ranged-text
 adb shell settings put global ambient_enabled 1 || true
 adb shell settings put secure doze_always_on 1 || true
