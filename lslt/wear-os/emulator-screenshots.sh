@@ -73,8 +73,9 @@ sleep 5
 shot awake
 
 # Complications: the system's data sources on this emulator, found by the
-# action they answer to, then set in the two slots (1 above, 2 below the
-# digits) as the editor would. Types: 3 SHORT_TEXT, 5 RANGED_VALUE.
+# action they answer to, then set in the two slots as the editor would: by
+# their rank in the watch face, 0 above and 1 below the digits (not their
+# slotId). Types: 3 SHORT_TEXT, 5 RANGED_VALUE.
 sources=$(adb shell cmd package query-services --brief \
   -a android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST | tr -d '\r' | grep / || true)
 echo "Complication data sources:"
@@ -93,12 +94,12 @@ set_complication() {
     --es watchFaceId "$package" --ei slot "$1" --ei type "$3"
   sleep 5
 }
-set_complication 1 "$(source_for 'dayofmonth|date')" 3
-set_complication 2 "$(source_for 'step')" 3
+set_complication 0 "$(source_for '/[^/]*\.DayOfMonthProviderService$')" 3
+set_complication 1 "$(source_for 'StepsProviderService')" 3
 sleep 5
 shot complications-date-steps
-set_complication 1 "$(source_for 'battery')" 5
-set_complication 2 "$(source_for 'nextevent|worldclock|timeanddate')" 3
+set_complication 0 "$(source_for 'BatteryProviderService')" 5
+set_complication 1 "$(source_for 'NextEventComplicationService|WorldClockProviderService')" 3
 sleep 5
 shot complications-ranged-text
 adb shell settings put global ambient_enabled 1 || true
