@@ -1894,7 +1894,7 @@
         </Condition>
       </Group>
     </Group>
-    <ComplicationSlot slotId="1" displayName="@string/complication_top" x="145" y="18" width="160" height="48" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
+    <ComplicationSlot slotId="1" displayName="@string/complication_top" x="145" y="18" width="160" height="48" supportedTypes="RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <BoundingRoundBox x="0" y="0" width="160" height="48" cornerRadius="24" />
       <Complication type="SHORT_TEXT">
@@ -2048,7 +2048,7 @@
         </PartImage>
       </Complication>
     </ComplicationSlot>
-    <ComplicationSlot slotId="2" displayName="@string/complication_bottom" x="145" y="384" width="160" height="48" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
+    <ComplicationSlot slotId="2" displayName="@string/complication_bottom" x="145" y="384" width="160" height="48" supportedTypes="RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <BoundingRoundBox x="0" y="0" width="160" height="48" cornerRadius="24" />
       <Complication type="SHORT_TEXT">

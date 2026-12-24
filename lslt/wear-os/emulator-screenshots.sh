@@ -177,6 +177,8 @@ tap_text_scrolling() {
     case $result in
       Tap*) return ;;
     esac
+    echo "Shown:"
+    ui | grep -oE '(text|content-desc)="[^"]+"' | sort -u | sed 's/^/  /' || true
     # Up the list, by a swipe: the emulator's crown does not scroll it
     adb shell input swipe "$slot_x" $((side * 3 / 4)) "$slot_x" $((side / 3)) 400
     sleep 2

@@ -75,7 +75,9 @@ COMPLICATION_SLOTS = [
     ('1', 'complication_top', 18),
     ('2', 'complication_bottom', CANVAS - 18 - COMPLICATION_HEIGHT),
 ]
-COMPLICATION_TYPES = 'SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
+# The editor gives a data source the first of these it offers: a ranged value
+# before its short text, for its bar.
+COMPLICATION_TYPES = 'RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
 COMPLICATION_FONT_SIZE = 20
 COMPLICATION_ICON = 24
 
