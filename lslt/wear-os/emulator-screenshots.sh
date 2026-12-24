@@ -210,7 +210,7 @@ edit_complications() {
   sleep 10
 }
 
-edit_complications complications-a '^(day of month|date|day and date)' '^steps'
+edit_complications complications-a '^(day of month|date|day and date)' '^step'
 shot complications-date-steps
 edit_complications complications-b '^battery' '^(next event|world clock)'
 shot complications-ranged-text
