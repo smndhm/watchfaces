@@ -168,7 +168,7 @@ slot_x=$((side / 2))
 top_y=$((side * 42 / 450))
 bottom_y=$((side * 408 / 450))
 
-# Tap the first element matching a pattern, turning the crown until it shows.
+# Tap the first element matching a pattern, scrolling the list until it shows.
 tap_text_scrolling() {
   local result
   for _ in 1 2 3 4 5 6 7 8; do
@@ -177,7 +177,9 @@ tap_text_scrolling() {
     case $result in
       Tap*) return ;;
     esac
-    crown 2 1
+    # Up the list, by a swipe: the emulator's crown does not scroll it
+    adb shell input swipe "$slot_x" $((side * 3 / 4)) "$slot_x" $((side / 3)) 400
+    sleep 2
   done
   echo "Nothing matches /$1/ after scrolling"
 }
@@ -206,7 +208,7 @@ edit_complications() {
   sleep 10
 }
 
-edit_complications complications-a '^(date|day of month|day and date)' '^steps'
+edit_complications complications-a '^(day of month|date|day and date)' '^steps'
 shot complications-date-steps
 edit_complications complications-b '^battery' '^(next event|world clock)'
 shot complications-ranged-text
