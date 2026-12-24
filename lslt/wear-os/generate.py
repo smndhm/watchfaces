@@ -75,11 +75,17 @@ COMPLICATION_SLOTS = [
     ('1', 'complication_top', 18),
     ('2', 'complication_bottom', CANVAS - 18 - COMPLICATION_HEIGHT),
 ]
-# The editor gives a data source the first of these it offers: a ranged value
-# before its short text, for its bar.
-COMPLICATION_TYPES = 'RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
+# The editor gives a data source the first of these it offers: a short text
+# before a ranged value, so that the battery or the steps show as their value,
+# as the date does; a bar only for a source with nothing but a ranged value.
+COMPLICATION_TYPES = 'SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
 COMPLICATION_FONT_SIZE = 20
 COMPLICATION_ICON = 24
+# With an icon, the icon and the text after it, as a pair: WFF does not measure
+# text, so the icon starts where a text of about five characters would center
+# the pair, and the text follows it, aligned to its start.
+COMPLICATION_ICON_X = 36
+COMPLICATION_ICON_GAP = 6
 
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
@@ -284,13 +290,13 @@ def digits_xml(glyphs, size, corners, color, name):
             + time_xml(glyphs, size, corners, True, color, name))
 
 
-def complication_text_xml(x, y, width, height, color, with_title, indent):
+def complication_text_xml(x, y, width, height, color, with_title, indent, align='CENTER'):
     """The complication's text, and its title after it, on one line, cut short
     with an ellipsis when too long for its width."""
     template = '%s %s' if with_title else '%s'
     parameters = ['[COMPLICATION.TEXT]'] + (['[COMPLICATION.TITLE]'] if with_title else [])
     return ([f'{indent}<PartText x="{x}" y="{y}" width="{width}" height="{height}">',
-             f'{indent}  <Text align="CENTER" ellipsis="TRUE" maxLines="1">',
+             f'{indent}  <Text align="{align}" ellipsis="TRUE" maxLines="1">',
              f'{indent}    <Font family="SYNC_TO_DEVICE" size="{COMPLICATION_FONT_SIZE}" color="{color}">',
              f'{indent}      <Template><![CDATA[{template}]]>']
             + [f'{indent}        <Parameter expression="{p}" />' for p in parameters]
@@ -314,9 +320,9 @@ def complication_line_xml(y, height, color, indent, text_optional=False):
     w = COMPLICATION_WIDTH
     icon = COMPLICATION_ICON
     icon_y = y + (height - icon) // 2
-    # With an icon, the text after it, to 8 from the right edge
-    text_x = 8 + icon + 4
-    text_width = w - text_x - 8
+    # With an icon, the text right after it, to 4 from the right edge
+    text_x = COMPLICATION_ICON_X + icon + COMPLICATION_ICON_GAP
+    text_width = w - text_x - 4
     image, title = '[COMPLICATION.MONOCHROMATIC_IMAGE] != null', '[COMPLICATION.TITLE] != null'
     text = ' && [COMPLICATION.TEXT] != null' if text_optional else ''
     # (name, expression, icon, title, text)
@@ -338,8 +344,8 @@ def complication_line_xml(y, height, color, indent, text_optional=False):
         if with_icon and not with_text:
             out += complication_icon_xml((w - icon) // 2, icon_y, icon, color, inner)
         elif with_icon:
-            out += complication_icon_xml(8, icon_y, icon, color, inner)
-            out += complication_text_xml(text_x, y, text_width, height, color, with_title, inner)
+            out += complication_icon_xml(COMPLICATION_ICON_X, icon_y, icon, color, inner)
+            out += complication_text_xml(text_x, y, text_width, height, color, with_title, inner, 'START')
         else:
             out += complication_text_xml(4, y, w - 8, height, color, with_title, inner)
         out.append(f'{indent}  </Compare>')
