@@ -80,8 +80,9 @@ COMPLICATION_SLOTS = [
 # before a ranged value, so that the battery or the steps show as their value,
 # as the date does; a bar only for a source with nothing but a ranged value.
 COMPLICATION_TYPES = 'SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
-# The value, and its title under it, smaller and fainter, as Wear OS shows
-# them; the icon before them in a row, above them in a column.
+# In a row, above and below the digits, the icon, then the value and its title
+# on one line; in a column, on the sides, the icon above the value, and its
+# title under it, smaller and fainter.
 COMPLICATION_VALUE_SIZE = 20
 COMPLICATION_VALUE_HEIGHT = 22
 COMPLICATION_TITLE_SIZE = 14
@@ -298,13 +299,14 @@ def digits_xml(glyphs, size, corners, color, name):
 
 def complication_text_xml(source, x, y, width, height, size, color, align, indent, alpha=None):
     """A text of the complication on one line, cut short with an ellipsis when
-    too long for its width."""
+    too long for its width: one source, or several, separated by a space."""
     faded = f' alpha="{alpha}"' if alpha is not None else ''
+    sources = source.split()
     return [f'{indent}<PartText x="{x}" y="{y}" width="{width}" height="{height}"{faded}>',
             f'{indent}  <Text align="{align}" ellipsis="TRUE" maxLines="1">',
             f'{indent}    <Font family="SYNC_TO_DEVICE" size="{size}" color="{color}">',
-            f'{indent}      <Template><![CDATA[%s]]>',
-            f'{indent}        <Parameter expression="[COMPLICATION.{source}]" />',
+            f'{indent}      <Template><![CDATA[{" ".join(["%s"] * len(sources))}]]>',
+            *[f'{indent}        <Parameter expression="[COMPLICATION.{name}]" />' for name in sources],
             f'{indent}      </Template>',
             f'{indent}    </Font>',
             f'{indent}  </Text>',
@@ -322,8 +324,26 @@ def complication_parts_xml(width, height, layout, icon, value, title, color, ind
     """The icon, the value and the title, those that are there, laid out in a
     row or a column, centered in the slot."""
     size, gap = COMPLICATION_ICON, COMPLICATION_GAP
-    text_height = (COMPLICATION_VALUE_HEIGHT if value else 0) + (COMPLICATION_TITLE_HEIGHT if title else 0)
     out = []
+    if layout == 'row':
+        # In a row, the value and its title after it, on one line
+        if value or title:
+            source = ' '.join(name for name, on in (('TEXT', value), ('TITLE', title)) if on)
+            if icon:
+                icon_x = COMPLICATION_ROW_ICON_X
+                out += complication_icon_xml(icon_x, (height - size) // 2, size, color, indent)
+                text_x = icon_x + size + gap + 2
+                out += complication_text_xml(source, text_x, (height - COMPLICATION_VALUE_HEIGHT) // 2,
+                                             width - text_x - 4, COMPLICATION_VALUE_HEIGHT,
+                                             COMPLICATION_VALUE_SIZE, color, 'START', indent)
+            else:
+                out += complication_text_xml(source, 4, (height - COMPLICATION_VALUE_HEIGHT) // 2,
+                                             width - 8, COMPLICATION_VALUE_HEIGHT,
+                                             COMPLICATION_VALUE_SIZE, color, 'CENTER', indent)
+        else:
+            out += complication_icon_xml((width - size) // 2, (height - size) // 2, size, color, indent)
+        return out
+    text_height = (COMPLICATION_VALUE_HEIGHT if value else 0) + (COMPLICATION_TITLE_HEIGHT if title else 0)
     if layout == 'row':
         if icon and text_height:
             icon_x = COMPLICATION_ROW_ICON_X

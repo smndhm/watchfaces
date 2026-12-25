@@ -1912,19 +1912,11 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="5" width="90" height="22">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="66" y="27" width="90" height="16" alpha="191">
-              <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -1949,9 +1941,9 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="16" width="90" height="16" alpha="191">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -1960,19 +1952,11 @@
             </PartText>
           </Compare>
           <Compare expression="value_title">
-            <PartText x="4" y="5" width="152" height="22">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="4" y="27" width="152" height="16" alpha="191">
-              <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -1996,9 +1980,9 @@
             </PartText>
           </Compare>
           <Compare expression="title">
-            <PartText x="4" y="16" width="152" height="16" alpha="191">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2023,19 +2007,11 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="5" width="90" height="22">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="66" y="27" width="90" height="16" alpha="191">
-              <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2060,9 +2036,9 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="16" width="90" height="16" alpha="191">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2071,19 +2047,11 @@
             </PartText>
           </Compare>
           <Compare expression="value_title">
-            <PartText x="4" y="5" width="152" height="22">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="4" y="27" width="152" height="16" alpha="191">
-              <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2107,9 +2075,9 @@
             </PartText>
           </Compare>
           <Compare expression="title">
-            <PartText x="4" y="16" width="152" height="16" alpha="191">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2148,19 +2116,11 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="5" width="90" height="22">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="66" y="27" width="90" height="16" alpha="191">
-              <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2185,9 +2145,9 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="16" width="90" height="16" alpha="191">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2196,19 +2156,11 @@
             </PartText>
           </Compare>
           <Compare expression="value_title">
-            <PartText x="4" y="5" width="152" height="22">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="4" y="27" width="152" height="16" alpha="191">
-              <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2232,9 +2184,9 @@
             </PartText>
           </Compare>
           <Compare expression="title">
-            <PartText x="4" y="16" width="152" height="16" alpha="191">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2259,19 +2211,11 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="5" width="90" height="22">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="66" y="27" width="90" height="16" alpha="191">
-              <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2296,9 +2240,9 @@
             <PartImage x="36" y="12" width="24" height="24" tintColor="[CONFIGURATION.palette.1]">
               <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
             </PartImage>
-            <PartText x="66" y="16" width="90" height="16" alpha="191">
+            <PartText x="66" y="13" width="90" height="22">
               <Text align="START" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
@@ -2307,19 +2251,11 @@
             </PartText>
           </Compare>
           <Compare expression="value_title">
-            <PartText x="4" y="5" width="152" height="22">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
                 <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
+                  <Template><![CDATA[%s %s]]>
                     <Parameter expression="[COMPLICATION.TEXT]" />
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-            <PartText x="4" y="27" width="152" height="16" alpha="191">
-              <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
-                  <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
                 </Font>
@@ -2343,9 +2279,9 @@
             </PartText>
           </Compare>
           <Compare expression="title">
-            <PartText x="4" y="16" width="152" height="16" alpha="191">
+            <PartText x="4" y="13" width="152" height="22">
               <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.palette.1]">
+                <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.palette.1]">
                   <Template><![CDATA[%s]]>
                     <Parameter expression="[COMPLICATION.TITLE]" />
                   </Template>
