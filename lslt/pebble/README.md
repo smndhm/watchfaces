@@ -31,9 +31,11 @@ The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos 
 
 The watch face reads and draws them itself, as Pebble has no complications:
 
-- **Date** — the day and its number, in the watch's language (`strftime`, `%a %d`).
-- **Steps** — today's total, from HealthService (the `health` capability). Aplite has no health data: the settings do not offer it there, and the watch face shows nothing where the data is unavailable.
-- **Battery** — its percent, from the battery state service.
+- **Date** — the day, in the watch's language (`strftime`, `%a`), and its number without a zero.
+- **Steps** — today's total, from HealthService (the `health` capability), its thousands grouped as the watch's language writes them: `12 345 pas`, `12,345 steps`. Aplite has no health data: the settings do not offer it there, and the watch face shows nothing where the data is unavailable.
+- **Battery** — its percent, from the battery state service: `42 %` in French, `42%` in English.
+
+Pebble's C library only follows the watch's language for `strftime`: `setlocale` changes `LC_ALL` and `LC_TIME` only, and `localeconv()` groups no digits, so the watch face writes those rules itself.
 
 They are in the digits' color, without a background, in a system font as large as the free space above and below the digits allows: Gothic 14 on 144 × 168 watches, 18 on emery and chalk, 24 on gabbro. On round watches, that space is there already; on rectangular ones, the digits shrink just enough to leave a line above and below them, 17 pixels high (22 on emery), only when an info is shown, the time staying centered. With nothing chosen, the layout is the same as without infos, to the pixel. In Timeline Quick View, the infos are hidden and the time keeps its layout. Their texts are only made again when what they show changes: the date and the steps once a minute, the battery when its state changes; the watch face only subscribes to the services its infos read.
 

@@ -189,6 +189,24 @@ static int info_value(InfoKind kind) {
   }
 }
 
+// A number with its thousands grouped, as the watch's language writes them:
+// a space in French, a comma in English. Pebble's printf and localeconv()
+// group no digits, whatever the language.
+static void format_grouped(char *text, size_t size, int value) {
+  char digits[12];
+  snprintf(digits, sizeof(digits), "%d", value);
+  const char separator = s_french ? ' ' : ',';
+  int length = (int)strlen(digits);
+  size_t out = 0;
+  for (int i = 0; i < length && out + 1 < size; i++) {
+    if (i > 0 && (length - i) % 3 == 0 && digits[0] != '-' && out + 2 < size) {
+      text[out++] = separator;
+    }
+    text[out++] = digits[i];
+  }
+  text[out] = '\0';
+}
+
 static void refresh_info(int slot) {
   InfoKind kind = s_infos[slot];
   int value = info_value(kind);
@@ -199,12 +217,17 @@ static void refresh_info(int slot) {
   if (value < 0) {
     text[0] = '\0';
   } else if (kind == INFO_DATE) {
-    // The day and its number, in the watch's language
-    strftime(text, size, "%a %d", &s_last_time);
+    // The day, in the watch's language, and its number without a zero
+    char day[12];
+    strftime(day, sizeof(day), "%a", &s_last_time);
+    snprintf(text, size, "%s %d", day, s_last_time.tm_mday);
   } else if (kind == INFO_STEPS) {
-    snprintf(text, size, s_french ? "%d pas" : "%d steps", value);
+    char number[16];
+    format_grouped(number, sizeof(number), value);
+    snprintf(text, size, s_french ? "%s pas" : "%s steps", number);
   } else if (kind == INFO_BATTERY) {
-    snprintf(text, size, "%d%%", value);
+    // A space before the percent sign in French
+    snprintf(text, size, s_french ? "%d %%" : "%d%%", value);
   } else {
     text[0] = '\0';
   }
