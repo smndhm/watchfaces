@@ -4,4 +4,6 @@
   <string name="palette">Colors</string>
   <string name="complication_top">Top</string>
   <string name="complication_bottom">Bottom</string>
+  <string name="complication_left">Left</string>
+  <string name="complication_right">Right</string>
 </resources>

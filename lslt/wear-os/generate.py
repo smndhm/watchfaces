@@ -65,27 +65,33 @@ POSITIONS = [
 
 MIN_CONTRAST = 4.5
 
-# Two complication slots, empty until the user picks them in the watch face
-# editor: above and below the digits, which reach y = 72 and y = 377 at their
-# boldest. 48 high, 160 wide, the round screen's edge clearing their corners.
-COMPLICATION_WIDTH = 160
-COMPLICATION_HEIGHT = 48
+# Four complication slots, all empty until the user picks them in the watch
+# face editor: above and below the digits, which reach y = 72 and y = 377 at
+# their boldest, and on their left and right, as they reach x = 73 and x = 376;
+# the round screen's edge clearing the corners of each.
+# (slot id, name's string, x, y, width, height, layout)
 COMPLICATION_SLOTS = [
-    # (slot id, name's string, top)
-    ('1', 'complication_top', 18),
-    ('2', 'complication_bottom', CANVAS - 18 - COMPLICATION_HEIGHT),
+    ('1', 'complication_top', 145, 18, 160, 48, 'row'),
+    ('2', 'complication_bottom', 145, 384, 160, 48, 'row'),
+    ('3', 'complication_left', 12, 175, 56, 100, 'column'),
+    ('4', 'complication_right', 382, 175, 56, 100, 'column'),
 ]
 # The editor gives a data source the first of these it offers: a short text
 # before a ranged value, so that the battery or the steps show as their value,
 # as the date does; a bar only for a source with nothing but a ranged value.
 COMPLICATION_TYPES = 'SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY'
-COMPLICATION_FONT_SIZE = 20
+# The value, and its title under it, smaller and fainter, as Wear OS shows
+# them; the icon before them in a row, above them in a column.
+COMPLICATION_VALUE_SIZE = 20
+COMPLICATION_VALUE_HEIGHT = 26
+COMPLICATION_TITLE_SIZE = 14
+COMPLICATION_TITLE_HEIGHT = 20
+COMPLICATION_TITLE_ALPHA = 191
 COMPLICATION_ICON = 24
-# With an icon, the icon and the text after it, as a pair: WFF does not measure
-# text, so the icon starts where a text of about five characters would center
-# the pair, and the text follows it, aligned to its start.
-COMPLICATION_ICON_X = 36
-COMPLICATION_ICON_GAP = 6
+COMPLICATION_GAP = 4
+# In a row, WFF does not measure text: the icon starts where a value of about
+# five characters would center the pair, and the text follows it.
+COMPLICATION_ROW_ICON_X = 36
 
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
@@ -290,20 +296,19 @@ def digits_xml(glyphs, size, corners, color, name):
             + time_xml(glyphs, size, corners, True, color, name))
 
 
-def complication_text_xml(x, y, width, height, color, with_title, indent, align='CENTER'):
-    """The complication's text, and its title after it, on one line, cut short
-    with an ellipsis when too long for its width."""
-    template = '%s %s' if with_title else '%s'
-    parameters = ['[COMPLICATION.TEXT]'] + (['[COMPLICATION.TITLE]'] if with_title else [])
-    return ([f'{indent}<PartText x="{x}" y="{y}" width="{width}" height="{height}">',
-             f'{indent}  <Text align="{align}" ellipsis="TRUE" maxLines="1">',
-             f'{indent}    <Font family="SYNC_TO_DEVICE" size="{COMPLICATION_FONT_SIZE}" color="{color}">',
-             f'{indent}      <Template><![CDATA[{template}]]>']
-            + [f'{indent}        <Parameter expression="{p}" />' for p in parameters]
-            + [f'{indent}      </Template>',
-               f'{indent}    </Font>',
-               f'{indent}  </Text>',
-               f'{indent}</PartText>'])
+def complication_text_xml(source, x, y, width, height, size, color, align, indent, alpha=None):
+    """A text of the complication on one line, cut short with an ellipsis when
+    too long for its width."""
+    faded = f' alpha="{alpha}"' if alpha is not None else ''
+    return [f'{indent}<PartText x="{x}" y="{y}" width="{width}" height="{height}"{faded}>',
+            f'{indent}  <Text align="{align}" ellipsis="TRUE" maxLines="1">',
+            f'{indent}    <Font family="SYNC_TO_DEVICE" size="{size}" color="{color}">',
+            f'{indent}      <Template><![CDATA[%s]]>',
+            f'{indent}        <Parameter expression="[COMPLICATION.{source}]" />',
+            f'{indent}      </Template>',
+            f'{indent}    </Font>',
+            f'{indent}  </Text>',
+            f'{indent}</PartText>']
 
 
 def complication_icon_xml(x, y, size, color, indent):
@@ -313,95 +318,88 @@ def complication_icon_xml(x, y, size, color, indent):
             f'{indent}</PartImage>']
 
 
-def complication_line_xml(y, height, color, indent, text_optional=False):
-    """One line of text, with the icon before it when there is one, and the
-    title after the text when there is one. A ranged value may have no text:
-    then its icon alone, centered, or nothing."""
-    w = COMPLICATION_WIDTH
-    icon = COMPLICATION_ICON
-    icon_y = y + (height - icon) // 2
-    # With an icon, the text right after it, to 4 from the right edge
-    text_x = COMPLICATION_ICON_X + icon + COMPLICATION_ICON_GAP
-    text_width = w - text_x - 4
-    image, title = '[COMPLICATION.MONOCHROMATIC_IMAGE] != null', '[COMPLICATION.TITLE] != null'
-    text = ' && [COMPLICATION.TEXT] != null' if text_optional else ''
-    # (name, expression, icon, title, text)
-    cases = [
-        ('icon_title', f'{image} && {title}{text}', True, True, True),
-        ('icon', f'{image}{text}', True, False, True),
-        ('title', f'{title}{text}', False, True, True),
-    ]
-    if text_optional:
-        cases += [('text', '[COMPLICATION.TEXT] != null', False, False, True),
-                  ('icon_only', image, True, False, False)]
+def complication_parts_xml(width, height, layout, icon, value, title, color, indent):
+    """The icon, the value and the title, those that are there, laid out in a
+    row or a column, centered in the slot."""
+    size, gap = COMPLICATION_ICON, COMPLICATION_GAP
+    text_height = (COMPLICATION_VALUE_HEIGHT if value else 0) + (COMPLICATION_TITLE_HEIGHT if title else 0)
+    out = []
+    if layout == 'row':
+        if icon and text_height:
+            icon_x = COMPLICATION_ROW_ICON_X
+            text_x, align = icon_x + size + gap + 2, 'START'
+        else:
+            icon_x = (width - size) // 2
+            text_x, align = 4, 'CENTER'
+        if icon:
+            out += complication_icon_xml(icon_x, (height - size) // 2, size, color, indent)
+        top = (height - text_height) // 2
+        text_width = width - text_x - 4
+    else:
+        block = (size if icon else 0) + (gap if icon and text_height else 0) + text_height
+        top = (height - block) // 2
+        if icon:
+            out += complication_icon_xml((width - size) // 2, top, size, color, indent)
+            top += size + (gap if text_height else 0)
+        text_x, text_width, align = 0, width, 'CENTER'
+    if value:
+        out += complication_text_xml('TEXT', text_x, top, text_width, COMPLICATION_VALUE_HEIGHT,
+                                     COMPLICATION_VALUE_SIZE, color, align, indent)
+        top += COMPLICATION_VALUE_HEIGHT
+    if title:
+        out += complication_text_xml('TITLE', text_x, top, text_width, COMPLICATION_TITLE_HEIGHT,
+                                     COMPLICATION_TITLE_SIZE, color, align, indent, COMPLICATION_TITLE_ALPHA)
+    return out
+
+
+def complication_content_xml(width, height, layout, color, indent):
+    """What the complication has among its icon, value and title, each case
+    laid out on its own, the fullest first; nothing when it has none."""
+    present = {'icon': '[COMPLICATION.MONOCHROMATIC_IMAGE] != null',
+               'value': '[COMPLICATION.TEXT] != null',
+               'title': '[COMPLICATION.TITLE] != null'}
+    cases = []
+    for icon in (True, False):
+        for value in (True, False):
+            for title in (True, False):
+                if icon or value or title:
+                    parts = [name for name, on in zip(present, (icon, value, title)) if on]
+                    cases.append(('_'.join(parts), (icon, value, title),
+                                  ' && '.join(present[name] for name in parts)))
+    cases.sort(key=lambda case: -sum(case[1]))
     out = [f'{indent}<Condition>', f'{indent}  <Expressions>']
     out += [f'{indent}    <Expression name="{name}"><![CDATA[{expression}]]></Expression>'
-            for name, expression, _, _, _ in cases]
+            for name, _, expression in cases]
     out.append(f'{indent}  </Expressions>')
-    inner = indent + '    '
-    for name, _, with_icon, with_title, with_text in cases:
+    for name, (icon, value, title), _ in cases:
         out.append(f'{indent}  <Compare expression="{name}">')
-        if with_icon and not with_text:
-            out += complication_icon_xml((w - icon) // 2, icon_y, icon, color, inner)
-        elif with_icon:
-            out += complication_icon_xml(COMPLICATION_ICON_X, icon_y, icon, color, inner)
-            out += complication_text_xml(text_x, y, text_width, height, color, with_title, inner, 'START')
-        else:
-            out += complication_text_xml(4, y, w - 8, height, color, with_title, inner)
+        out += complication_parts_xml(width, height, layout, icon, value, title, color, indent + '    ')
         out.append(f'{indent}  </Compare>')
-    if not text_optional:
-        # A short text always has its text
-        out.append(f'{indent}  <Default>')
-        out += complication_text_xml(4, y, w - 8, height, color, False, inner)
-        out.append(f'{indent}  </Default>')
     out.append(f'{indent}</Condition>')
     return out
 
 
 def complications_xml(color):
-    """The two complication slots: sober, in the digits' color, without a
-    background; nothing drawn when empty; hidden in ambient mode. A tap opens
-    the complication's own action, as for any slot."""
-    w, h = COMPLICATION_WIDTH, COMPLICATION_HEIGHT
-    left = (CANVAS - w) // 2
-    bar_x, bar_width, bar_height = 20, w - 40, 6
-    fraction = ('(clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], '
-                '[COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / '
-                '([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])')
+    """The four complication slots: sober, in the digits' color, without a
+    background; a ranged value shown as its value, without a bar; nothing drawn
+    when empty; hidden in ambient mode. A tap opens the complication's own
+    action, as for any slot."""
     out = []
-    for slot_id, name, top in COMPLICATION_SLOTS:
+    for slot_id, name, x, y, w, h, layout in COMPLICATION_SLOTS:
         out += [
-            f'    <ComplicationSlot slotId="{slot_id}" displayName="@string/{name}" x="{left}" y="{top}" '
+            f'    <ComplicationSlot slotId="{slot_id}" displayName="@string/{name}" x="{x}" y="{y}" '
             f'width="{w}" height="{h}" supportedTypes="{COMPLICATION_TYPES}" isCustomizable="TRUE">',
             '      <Variant mode="AMBIENT" target="alpha" value="0" />',
-            f'      <BoundingRoundBox x="0" y="0" width="{w}" height="{h}" cornerRadius="{h // 2}" />',
-            '      <Complication type="SHORT_TEXT">',
+            f'      <BoundingRoundBox x="0" y="0" width="{w}" height="{h}" cornerRadius="{min(w, h) // 2}" />',
         ]
-        out += complication_line_xml(0, h, color, '        ')
-        out += ['      </Complication>', '      <Complication type="RANGED_VALUE">']
-        # The value, with its icon and title, above a bar that fills up.
-        out += complication_line_xml(0, h - bar_height - 6, color, '        ', text_optional=True)
-        bar = (f'x="{bar_x}" y="{h - bar_height - 2}" width="{bar_width}" height="{bar_height}"')
-        rounded = (f'x="0" y="0" width="{bar_width}" height="{bar_height}" '
-                   f'cornerRadiusX="{bar_height // 2}" cornerRadiusY="{bar_height // 2}"')
+        for kind in ('SHORT_TEXT', 'RANGED_VALUE'):
+            out.append(f'      <Complication type="{kind}">')
+            out += complication_content_xml(w, h, layout, color, '        ')
+            out.append('      </Complication>')
+        image = COMPLICATION_ICON + 8
         out += [
-            # The bar's track, faint, then its value
-            f'        <PartDraw {bar} alpha="77">',
-            f'          <RoundRectangle {rounded}>',
-            f'            <Fill color="{color}" />',
-            '          </RoundRectangle>',
-            '        </PartDraw>',
-            f'        <PartDraw {bar}>',
-            f'          <RoundRectangle {rounded}>',
-            f'            <Fill color="{color}" />',
-            f'            <Transform target="width" value={quoteattr(f"{bar_width} * ({fraction})")} />',
-            '          </RoundRectangle>',
-            '        </PartDraw>',
-            '      </Complication>',
             '      <Complication type="MONOCHROMATIC_IMAGE">',
-        ]
-        out += complication_icon_xml((w - 32) // 2, (h - 32) // 2, 32, color, '        ')
-        out += [
+            *complication_icon_xml((w - image) // 2, (h - image) // 2, image, color, '        '),
             '      </Complication>',
             '      <Complication type="SMALL_IMAGE">',
             f'        <PartImage x="{(w - 40) // 2}" y="{(h - 40) // 2}" width="40" height="40">',
@@ -486,15 +484,18 @@ def render(glyphs, time, background, foreground, ambient=False, pixels=CANVAS):
 
 def check_complications_clear(glyphs):
     """Assert that no digit reaches a complication slot, at any hour, in 12 or
-    24-hour mode, at the boldest the digits get (minute and second 59)."""
+    24-hour mode, at the boldest the digits get (minute and second 59), and
+    that each slot is inside the round screen."""
     import numpy as np
-    w, h = COMPLICATION_WIDTH, COMPLICATION_HEIGHT
-    left = (CANVAS - w) // 2
+    centre = CANVAS / 2
+    for _, name, x, y, w, h, _ in COMPLICATION_SLOTS:
+        for cx, cy in ((x, y), (x + w, y), (x, y + h), (x + w, y + h)):
+            assert (cx - centre) ** 2 + (cy - centre) ** 2 <= centre ** 2, f'{name} leaves the screen'
     for hour in range(24):
         for minute in (0, 59):
             lit = np.array(render(glyphs, (hour, minute, 59), '000000', 'FFFFFF').convert('L')) > 0
-            for _, name, top in COMPLICATION_SLOTS:
-                assert not lit[top:top + h, left:left + w].any(), f'{hour:02}:{minute:02} reaches {name}'
+            for _, name, x, y, w, h, _ in COMPLICATION_SLOTS:
+                assert not lit[y:y + h, x:x + w].any(), f'{hour:02}:{minute:02} reaches {name}'
 
 
 def ambient_light(glyphs):

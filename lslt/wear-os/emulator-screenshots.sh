@@ -176,12 +176,14 @@ editor_step 7-watch-face
 # Complications, picked in the editor as a hand would, as the debug broadcast
 # cannot set them on a Watch Face Format watch face: the complications page is
 # a swipe away; a tap on a slot lists the data sources, a tap on one sets it.
-# The slots are 160 x 48 on the 450 canvas, centered, at y = 18 and 384.
+# On the 450 canvas, the slots' centers: top (225, 42), bottom (225, 408),
+# left (40, 225), right (410, 225).
 size=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1)
 side=${size%x*}
 slot_x=$((side / 2))
-top_y=$((side * 42 / 450))
-bottom_y=$((side * 408 / 450))
+at() {
+  echo $((side * $1 / 450))
+}
 
 # Tap the first element matching a pattern, scrolling the list until it shows.
 tap_text_scrolling() {
@@ -202,14 +204,18 @@ tap_text_scrolling() {
 }
 
 pick_complication() {
-  # $1: slot's y, $2: data source's pattern, $3: step's name
-  adb shell input tap "$slot_x" "$1"
-  editor_step "$3-list"
-  tap_text_scrolling "$2"
-  editor_step "$3-picked"
+  # $1, $2: slot's center on the 450 canvas, $3: data source's pattern, $4: step's name
+  adb shell input tap "$(at "$1")" "$(at "$2")"
+  editor_step "$4-list"
+  tap_text_scrolling "$3"
+  editor_step "$4-picked"
 }
 
+# $1: step's name, then the data sources' patterns for the slots to set, as
+# top, bottom, left, right: an empty pattern leaves a slot as it is.
 edit_complications() {
+  local name=$1
+  shift
   adb shell input swipe "$slot_x" "$slot_x" "$slot_x" "$slot_x" 1500
   sleep 3
   tap_text '^(edit watch face|modifier le cadran)'
@@ -218,17 +224,23 @@ edit_complications() {
   adb shell input swipe $((side * 9 / 10)) "$slot_x" $((side / 10)) "$slot_x" 300
   sleep 2
   adb shell input swipe $((side * 9 / 10)) "$slot_x" $((side / 10)) "$slot_x" 300
-  editor_step "$1-page"
-  pick_complication "$top_y" "$2" "$1-top"
-  pick_complication "$bottom_y" "$3" "$1-bottom"
+  editor_step "$name-page"
+  [ -z "$1" ] || pick_complication 225 42 "$1" "$name-top"
+  [ -z "$2" ] || pick_complication 225 408 "$2" "$name-bottom"
+  [ -z "${3:-}" ] || pick_complication 40 225 "$3" "$name-left"
+  [ -z "${4:-}" ] || pick_complication 410 225 "$4" "$name-right"
   adb shell input keyevent KEYCODE_HOME
   sleep 10
 }
 
-edit_complications complications-a '^(day of month|date|day and date|jour du mois)' '^(step|nombre de pas|pas)'
-shot complications-date-steps
-edit_complications complications-b '^(battery|batterie)' '^(next event|world clock|prochain|horloge)'
-shot complications-ranged-text
+date='^(day of month|date|day and date|jour du mois)'
+steps='^(step|nombre de pas|pas)'
+battery='^(battery|batterie)'
+other='^(next event|world clock|prochain|horloge)'
+edit_complications complications-a "$date" "$steps"
+shot complications-top-bottom
+edit_complications complications-b "$battery" "$other" "$date" "$steps"
+shot complications-all
 adb shell settings put global ambient_enabled 1 || true
 adb shell settings put secure doze_always_on 1 || true
 adb shell svc power stayon false

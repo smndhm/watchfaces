@@ -48,10 +48,10 @@ Première version : LSLT, le cadran minimaliste dont les chiffres s'épaississen
 
 ```
 <en-US>
-Two optional complications, above and below the time, such as the date and your steps: pick them in the watch face editor. Without them, LSLT looks as before.
+Up to four optional complications around the time, such as the date and your steps: pick them in the watch face editor. Without them, LSLT looks as before.
 </en-US>
 <fr-FR>
-Deux complications facultatives, au-dessus et au-dessous de l'heure, comme la date et vos pas : choisissez-les dans l'éditeur de cadran. Sans elles, LSLT reste comme avant.
+Jusqu'à quatre complications facultatives autour de l'heure, comme la date et vos pas : choisissez-les dans l'éditeur de cadran. Sans elles, LSLT reste comme avant.
 </fr-FR>
 ```
 

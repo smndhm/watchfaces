@@ -3,4 +3,6 @@
   <string name="palette">Couleurs</string>
   <string name="complication_top">En haut</string>
   <string name="complication_bottom">En bas</string>
+  <string name="complication_left">À gauche</string>
+  <string name="complication_right">À droite</string>
 </resources>
