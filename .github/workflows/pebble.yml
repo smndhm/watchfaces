@@ -45,7 +45,7 @@ jobs:
       - name: Take the screenshots in the emulator
         run: |
           # The platforms' screenshots, not the store's nor the infos'
-          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store ! -name infos -exec rm -rf {} +
+          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store ! -name infos ! -name infos-fr -exec rm -rf {} +
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
@@ -68,6 +68,12 @@ jobs:
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/infos/config.json
           echo "infos-screenshots.tar.gz base64:" && tar -cz screenshots/infos | base64 -w0 && echo
+          # The same in French, the emulator's firmware being in English
+          LSLT_DEMO_STEPS=12345 LSLT_DEMO_LOCALE=fr_FR pebble build
+          find screenshots/infos-fr -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/infos-fr/config.json
+          echo "infos-fr-screenshots.tar.gz base64:" && tar -cz screenshots/infos-fr | base64 -w0 && echo
           # The watch face's own build again, without the demo step count
           pebble build
 

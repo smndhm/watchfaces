@@ -555,8 +555,14 @@ static void init(void) {
     s_infos[slot] = (v > INFO_NONE && v < INFO_COUNT) ? (InfoKind)v : INFO_NONE;
   }
   // The date in the watch's language
+  #ifdef LSLT_DEMO_LOCALE
+  // For screenshots only: the emulator's firmware is in English
+  setlocale(LC_ALL, LSLT_DEMO_LOCALE);
+  s_french = strncmp(LSLT_DEMO_LOCALE, "fr", 2) == 0;
+  #else
   setlocale(LC_ALL, "");
   s_french = strncmp(i18n_get_system_locale(), "fr", 2) == 0;
+  #endif
 
   s_window = window_create();
   window_set_window_handlers(s_window, (WindowHandlers){.load = window_load, .unload = window_unload});

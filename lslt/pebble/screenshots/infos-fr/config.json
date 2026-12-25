@@ -1,0 +1,17 @@
+{
+  "platforms_only": ["basalt", "chalk", "emery", "gabbro"],
+  "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 },
+  "shots": [
+    {
+      "slug": "1-date-steps",
+      "time": [10, 0, 2],
+      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 2 }
+    },
+    {
+      "slug": "2-steps-battery",
+      "time": [12, 34, 56],
+      "battery": 42,
+      "appmessage": { "TOP_INFO": 2, "BOTTOM_INFO": 3 }
+    }
+  ]
+}
