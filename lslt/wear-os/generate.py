@@ -93,6 +93,7 @@ COMPLICATION_GAP = 4
 # In a row, WFF does not measure text: the icon starts where a value of about
 # five characters would center the pair, and the text follows it.
 COMPLICATION_ROW_ICON_X = 36
+TEST_WEIGHTS = {'1': 'NORMAL', '2': 'MEDIUM', '3': 'BOLD', '4': 'BLACK'}
 
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
@@ -297,14 +298,15 @@ def digits_xml(glyphs, size, corners, color, name):
             + time_xml(glyphs, size, corners, True, color, name))
 
 
-def complication_text_xml(source, x, y, width, height, size, color, align, indent, alpha=None):
+def complication_text_xml(source, x, y, width, height, size, color, align, indent, alpha=None, weight=None):
     """A text of the complication on one line, cut short with an ellipsis when
     too long for its width: one source, or several, separated by a space."""
     faded = f' alpha="{alpha}"' if alpha is not None else ''
     sources = source.split()
     return [f'{indent}<PartText x="{x}" y="{y}" width="{width}" height="{height}"{faded}>',
             f'{indent}  <Text align="{align}" ellipsis="TRUE" maxLines="1">',
-            f'{indent}    <Font family="SYNC_TO_DEVICE" size="{size}" color="{color}">',
+            (f'{indent}    <Font family="lslt" weight="{weight}" size="{size}" color="{color}">' if weight else
+             f'{indent}    <Font family="SYNC_TO_DEVICE" size="{size}" color="{color}">'),
             f'{indent}      <Template><![CDATA[{" ".join(["%s"] * len(sources))}]]>',
             *[f'{indent}        <Parameter expression="[COMPLICATION.{name}]" />' for name in sources],
             f'{indent}      </Template>',
@@ -320,7 +322,7 @@ def complication_icon_xml(x, y, size, color, indent):
             f'{indent}</PartImage>']
 
 
-def complication_parts_xml(width, height, layout, icon, value, title, color, indent):
+def complication_parts_xml(width, height, layout, icon, value, title, color, indent, weight=None):
     """The icon, the value and the title, those that are there, laid out in a
     row or a column, centered in the slot."""
     size, gap = COMPLICATION_ICON, COMPLICATION_GAP
@@ -335,11 +337,11 @@ def complication_parts_xml(width, height, layout, icon, value, title, color, ind
                 text_x = icon_x + size + gap + 2
                 out += complication_text_xml(source, text_x, (height - COMPLICATION_VALUE_HEIGHT) // 2,
                                              width - text_x - 4, COMPLICATION_VALUE_HEIGHT,
-                                             COMPLICATION_VALUE_SIZE, color, 'START', indent)
+                                             COMPLICATION_VALUE_SIZE, color, 'START', indent, weight=weight)
             else:
                 out += complication_text_xml(source, 4, (height - COMPLICATION_VALUE_HEIGHT) // 2,
                                              width - 8, COMPLICATION_VALUE_HEIGHT,
-                                             COMPLICATION_VALUE_SIZE, color, 'CENTER', indent)
+                                             COMPLICATION_VALUE_SIZE, color, 'CENTER', indent, weight=weight)
         else:
             out += complication_icon_xml((width - size) // 2, (height - size) // 2, size, color, indent)
         return out
@@ -364,7 +366,7 @@ def complication_parts_xml(width, height, layout, icon, value, title, color, ind
         text_x, text_width, align = 0, width, 'CENTER'
     if value:
         out += complication_text_xml('TEXT', text_x, top, text_width, COMPLICATION_VALUE_HEIGHT,
-                                     COMPLICATION_VALUE_SIZE, color, align, indent)
+                                     COMPLICATION_VALUE_SIZE, color, align, indent, weight=weight)
         top += COMPLICATION_VALUE_HEIGHT
     if title:
         out += complication_text_xml('TITLE', text_x, top, text_width, COMPLICATION_TITLE_HEIGHT,
@@ -372,7 +374,7 @@ def complication_parts_xml(width, height, layout, icon, value, title, color, ind
     return out
 
 
-def complication_content_xml(width, height, layout, color, indent):
+def complication_content_xml(width, height, layout, color, indent, weight=None):
     """What the complication has among its icon, value and title, each case
     laid out on its own, the fullest first; nothing when it has none."""
     present = {'icon': '[COMPLICATION.MONOCHROMATIC_IMAGE] != null',
@@ -393,7 +395,7 @@ def complication_content_xml(width, height, layout, color, indent):
     out.append(f'{indent}  </Expressions>')
     for name, (icon, value, title), _ in cases:
         out.append(f'{indent}  <Compare expression="{name}">')
-        out += complication_parts_xml(width, height, layout, icon, value, title, color, indent + '    ')
+        out += complication_parts_xml(width, height, layout, icon, value, title, color, indent + '    ', weight)
         out.append(f'{indent}  </Compare>')
     out.append(f'{indent}</Condition>')
     return out
@@ -414,7 +416,7 @@ def complications_xml(color):
         ]
         for kind in ('SHORT_TEXT', 'RANGED_VALUE'):
             out.append(f'      <Complication type="{kind}">')
-            out += complication_content_xml(w, h, layout, color, '        ')
+            out += complication_content_xml(w, h, layout, color, '        ', TEST_WEIGHTS[slot_id])
             out.append('      </Complication>')
         image = COMPLICATION_ICON + 8
         out += [
