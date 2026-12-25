@@ -1,44 +1,76 @@
 {
   "platforms_only": ["aplite", "basalt", "chalk", "emery", "gabbro"],
-  "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695 },
+  "appmessage": {
+    "BGCOLOR": 170,
+    "FGCOLOR": 16733695
+  },
   "shots": [
     {
       "slug": "1-none-mid",
       "time": [12, 34, 56],
-      "appmessage": { "TOP_INFO": 0, "BOTTOM_INFO": 0 }
+      "appmessage": {
+        "TOP_INFO": 0,
+        "BOTTOM_INFO": 0
+      }
     },
     {
       "slug": "2-none-bold",
       "time": [23, 58, 56],
-      "appmessage": { "TOP_INFO": 0, "BOTTOM_INFO": 0 }
+      "appmessage": {
+        "TOP_INFO": 0,
+        "BOTTOM_INFO": 0
+      }
     },
     {
       "slug": "3-date-thin",
       "time": [10, 0, 2],
-      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 0 }
+      "appmessage": {
+        "TOP_INFO": 1,
+        "BOTTOM_INFO": 0
+      }
     },
     {
       "slug": "4-date-steps-thin",
       "time": [10, 0, 2],
-      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 2 }
+      "appmessage": {
+        "TOP_INFO": 1,
+        "BOTTOM_INFO": 2
+      }
     },
     {
       "slug": "5-date-battery-bold",
       "time": [23, 59, 57],
       "battery": 100,
-      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 3 }
+      "appmessage": {
+        "TOP_INFO": 1,
+        "BOTTOM_INFO": 3
+      }
     },
     {
       "slug": "6-steps-battery-mid",
       "time": [12, 34, 56],
       "battery": 42,
-      "appmessage": { "TOP_INFO": 2, "BOTTOM_INFO": 3 }
+      "appmessage": {
+        "TOP_INFO": 2,
+        "BOTTOM_INFO": 3
+      }
     },
     {
       "slug": "7-quick-view",
       "time": [12, 34, 56],
       "quick_view": true,
-      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 2 }
+      "appmessage": {
+        "TOP_INFO": 1,
+        "BOTTOM_INFO": 2
+      }
     }
-  ]
+  ],
+  "platforms": {
+    "aplite": {
+      "appmessage": {
+        "BGCOLOR": 0,
+        "FGCOLOR": 16777215
+      }
+    }
+  }
 }

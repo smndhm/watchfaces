@@ -375,8 +375,10 @@ static void subscribe_info_services(void) {
 
 // Recalculate layout based on current screen dimensions
 // The height an info's line takes, with a margin from the digits, on
-// rectangular screens: the digits leave it free above and below them.
+// rectangular screens: the digits leave it free above and below them. Gothic
+// 14 on 144 x 168, Gothic 18 on emery's larger screen.
 #define INFO_BAND_RECT 17
+#define INFO_BAND_RECT_LARGE 22
 
 static bool infos_chosen(void) {
   return s_infos[INFO_TOP] != INFO_NONE || s_infos[INFO_BOTTOM] != INFO_NONE;
@@ -394,7 +396,8 @@ static void recalculate_layout(void) {
   // On a rectangular screen, the digits shrink just enough to leave an info's
   // line free above and below them, the time staying centered.
   if (s_infos_shown) {
-    s_square_size = MIN2(s_square_size, s_screen_height - 2 * INFO_BAND_RECT);
+    int16_t band = s_screen_width >= 200 ? INFO_BAND_RECT_LARGE : INFO_BAND_RECT;
+    s_square_size = MIN2(s_square_size, s_screen_height - 2 * band);
     if (s_square_size % 2 != 0) s_square_size--;
   }
   #endif
@@ -453,14 +456,14 @@ static void recalculate_layout(void) {
   if (free_space >= 40) {
     s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD);
     s_info_font_offset = 6;
-  } else if (free_space >= 28) {
+  } else if (free_space >= 21) {
     s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD);
     s_info_font_offset = 4;
   } else {
     s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD);
     s_info_font_offset = 3;
   }
-  int16_t line = free_space >= 40 ? 24 : free_space >= 28 ? 18 : 14;
+  int16_t line = free_space >= 40 ? 24 : free_space >= 21 ? 18 : 14;
   // Centered in the free space, kept 1 pixel clear of the digits
   int16_t top_y = (free_space - 1 - line) / 2 - s_info_font_offset;
   int16_t bottom_y = s_screen_height - free_space + 1 + (free_space - 1 - line) / 2 - s_info_font_offset;
