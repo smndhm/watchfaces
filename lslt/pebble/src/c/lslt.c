@@ -8,6 +8,12 @@
 #ifndef MESSAGE_KEY_FGCOLOR
 #define MESSAGE_KEY_FGCOLOR 10001
 #endif
+#ifndef MESSAGE_KEY_TOP_INFO
+#define MESSAGE_KEY_TOP_INFO 10002
+#endif
+#ifndef MESSAGE_KEY_BOTTOM_INFO
+#define MESSAGE_KEY_BOTTOM_INFO 10003
+#endif
 
 #define MIN2(a, b) ((a) < (b) ? (a) : (b))
 
@@ -49,9 +55,32 @@ static GColor s_fg_color;
 // Track whether each color was initialized from user/settings
 static bool s_bg_initialized = false;
 static bool s_fg_initialized = false;
-// Persistence keys for stored colors
+// Persistence keys for stored colors and infos
 #define PERSIST_KEY_BGCOLOR 1
 #define PERSIST_KEY_FGCOLOR 2
+#define PERSIST_KEY_TOP_INFO 3
+#define PERSIST_KEY_BOTTOM_INFO 4
+
+// The infos above and below the time, chosen in the settings: nothing by
+// default, which draws the watch face as without them.
+typedef enum { INFO_NONE = 0, INFO_DATE = 1, INFO_STEPS = 2, INFO_BATTERY = 3, INFO_COUNT } InfoKind;
+enum { INFO_TOP = 0, INFO_BOTTOM = 1 };
+static InfoKind s_infos[2] = {INFO_NONE, INFO_NONE};
+// Their texts, made again only when what they show changes
+static char s_info_texts[2][24];
+static int s_info_values[2] = {-1, -1};
+// Where they go: the free space above and below the digits, when there is
+// room for them (not in Timeline Quick View); and the font they are in.
+static bool s_infos_shown = false;
+static int16_t s_full_height;
+static GRect s_info_rects[2];
+static GFont s_info_font;
+static int16_t s_info_font_offset;
+// The steps' label, in the watch's language
+static bool s_french = false;
+
+static bool infos_chosen(void);
+static void recalculate_layout(void);
 
 // Glyph lookup table (in ROM)
 static const GlyphData GLYPH_TABLE[10] = {
@@ -131,6 +160,95 @@ static void draw_cached_digit(GContext *ctx, const CachedGlyph *cached,
   }
 }
 
+// The value an info shows, to tell when its text needs to be made again:
+// the day of the year, the steps, or the battery's percent; -1 when there is
+// nothing to show.
+static int info_value(InfoKind kind) {
+  switch (kind) {
+    case INFO_DATE:
+      return s_last_time.tm_yday + 1000 * s_last_time.tm_year;
+    case INFO_STEPS: {
+      #if defined(PBL_HEALTH)
+      #ifdef LSLT_DEMO_STEPS
+      return LSLT_DEMO_STEPS;
+      #endif
+      time_t start = time_start_of_today();
+      time_t end = time(NULL);
+      HealthServiceAccessibilityMask mask =
+        health_service_metric_accessible(HealthMetricStepCount, start, end);
+      if (!(mask & HealthServiceAccessibilityMaskAvailable)) return -1;
+      return (int)health_service_sum_today(HealthMetricStepCount);
+      #else
+      return -1;
+      #endif
+    }
+    case INFO_BATTERY:
+      return battery_state_service_peek().charge_percent;
+    default:
+      return -1;
+  }
+}
+
+// A number with its thousands grouped, as the watch's language writes them:
+// a space in French, a comma in English. Pebble's printf and localeconv()
+// group no digits, whatever the language.
+static void format_grouped(char *text, size_t size, int value) {
+  char digits[12];
+  snprintf(digits, sizeof(digits), "%d", value);
+  const char separator = s_french ? ' ' : ',';
+  int length = (int)strlen(digits);
+  size_t out = 0;
+  for (int i = 0; i < length && out + 1 < size; i++) {
+    if (i > 0 && (length - i) % 3 == 0 && digits[0] != '-' && out + 2 < size) {
+      text[out++] = separator;
+    }
+    text[out++] = digits[i];
+  }
+  text[out] = '\0';
+}
+
+static void refresh_info(int slot) {
+  InfoKind kind = s_infos[slot];
+  int value = info_value(kind);
+  if (value == s_info_values[slot]) return;
+  s_info_values[slot] = value;
+  char *text = s_info_texts[slot];
+  size_t size = sizeof(s_info_texts[slot]);
+  if (value < 0) {
+    text[0] = '\0';
+  } else if (kind == INFO_DATE) {
+    // The day, in the watch's language, and its number without a zero
+    char day[12];
+    strftime(day, sizeof(day), "%a", &s_last_time);
+    snprintf(text, size, "%s %d", day, s_last_time.tm_mday);
+  } else if (kind == INFO_STEPS) {
+    char number[16];
+    format_grouped(number, sizeof(number), value);
+    snprintf(text, size, s_french ? "%s pas" : "%s steps", number);
+  } else if (kind == INFO_BATTERY) {
+    // A space before the percent sign in French
+    snprintf(text, size, s_french ? "%d %%" : "%d%%", value);
+  } else {
+    text[0] = '\0';
+  }
+  if (s_custom_layer) layer_mark_dirty(s_custom_layer);
+}
+
+static void refresh_infos(void) {
+  refresh_info(INFO_TOP);
+  refresh_info(INFO_BOTTOM);
+}
+
+static void draw_infos(GContext *ctx) {
+  if (!s_infos_shown) return;
+  graphics_context_set_text_color(ctx, s_fg_color);
+  for (int slot = 0; slot < 2; slot++) {
+    if (s_info_texts[slot][0] == '\0') continue;
+    graphics_draw_text(ctx, s_info_texts[slot], s_info_font, s_info_rects[slot],
+                       GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, NULL);
+  }
+}
+
 // Main update function
 static void custom_layer_update_proc(Layer *layer, GContext *ctx)
 {
@@ -195,6 +313,25 @@ static void custom_layer_update_proc(Layer *layer, GContext *ctx)
   draw_cached_digit(ctx, &s_hour_glyphs[1], s_digit_rects[1], ALIGN_LEFT);
   draw_cached_digit(ctx, &s_min_glyphs[0], s_digit_rects[2], ALIGN_RIGHT);
   draw_cached_digit(ctx, &s_min_glyphs[1], s_digit_rects[3], ALIGN_LEFT);
+
+  draw_infos(ctx);
+}
+
+static void subscribe_info_services(void);
+
+// An info chosen in the settings: kept, and the layout made again for it
+static void set_info(int slot, int value) {
+  InfoKind kind = (value > INFO_NONE && value < INFO_COUNT) ? (InfoKind)value : INFO_NONE;
+  s_infos[slot] = kind;
+  s_info_values[slot] = -2;
+  persist_write_int(slot == INFO_TOP ? PERSIST_KEY_TOP_INFO : PERSIST_KEY_BOTTOM_INFO, (int)kind);
+  subscribe_info_services();
+  recalculate_layout();
+  s_last_hour_digits[0] = s_last_hour_digits[1] = -1;
+  s_last_min_digits[0] = s_last_min_digits[1] = -1;
+  s_last_hour_interp = s_last_min_interp = -1;
+  refresh_infos();
+  if (s_custom_layer) layer_mark_dirty(s_custom_layer);
 }
 
 // AppMessage inbox received handler - update colors
@@ -213,6 +350,10 @@ static void inbox_received_callback(DictionaryIterator *iter, void *context) {
       if (s_custom_layer) layer_mark_dirty(s_custom_layer);
       s_fg_initialized = true;
       persist_write_int(PERSIST_KEY_FGCOLOR, (int)v);
+    } else if (tuple->key == MESSAGE_KEY_TOP_INFO || tuple->key == MESSAGE_KEY_BOTTOM_INFO) {
+      // A number, or the text of one from the settings page
+      int v = tuple->type == TUPLE_CSTRING ? atoi(tuple->value->cstring) : (int)tuple->value->int32;
+      set_info(tuple->key == MESSAGE_KEY_TOP_INFO ? INFO_TOP : INFO_BOTTOM, v);
     }
     tuple = dict_read_next(iter);
   }
@@ -220,14 +361,69 @@ static void inbox_received_callback(DictionaryIterator *iter, void *context) {
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
   s_last_time = *tick_time;
+  // The date, and the steps once a minute: their texts only change with them
+  if (infos_chosen() && (units_changed & MINUTE_UNIT)) refresh_infos();
   layer_mark_dirty(s_custom_layer);
 }
 
+static bool info_used(InfoKind kind) {
+  return s_infos[INFO_TOP] == kind || s_infos[INFO_BOTTOM] == kind;
+}
+
+static void battery_handler(BatteryChargeState state) {
+  refresh_infos();
+}
+
+#if defined(PBL_HEALTH)
+static void health_handler(HealthEventType event, void *context) {
+  if (event == HealthEventMovementUpdate || event == HealthEventSignificantUpdate) refresh_infos();
+}
+static bool s_health_subscribed = false;
+#endif
+static bool s_battery_subscribed = false;
+
+// The services the chosen infos read, and only those
+static void subscribe_info_services(void) {
+  bool battery = info_used(INFO_BATTERY);
+  if (battery && !s_battery_subscribed) battery_state_service_subscribe(battery_handler);
+  if (!battery && s_battery_subscribed) battery_state_service_unsubscribe();
+  s_battery_subscribed = battery;
+  #if defined(PBL_HEALTH)
+  bool health = info_used(INFO_STEPS);
+  if (health && !s_health_subscribed) health_service_events_subscribe(health_handler, NULL);
+  if (!health && s_health_subscribed) health_service_events_unsubscribe();
+  s_health_subscribed = health;
+  #endif
+}
+
 // Recalculate layout based on current screen dimensions
+// The height an info's line takes, with a margin from the digits, on
+// rectangular screens: the digits leave it free above and below them. Gothic
+// 14 on 144 x 168, Gothic 18 on emery's larger screen.
+#define INFO_BAND_RECT 17
+#define INFO_BAND_RECT_LARGE 22
+
+static bool infos_chosen(void) {
+  return s_infos[INFO_TOP] != INFO_NONE || s_infos[INFO_BOTTOM] != INFO_NONE;
+}
+
 static void recalculate_layout(void) {
   // Calculate base layout dimensions
   const int16_t needed = BASE_GLYPH_SIZE * 2 + BASE_GLYPH_SPACING;
   s_square_size = MIN2(s_screen_width, s_screen_height);
+  // Infos only when the whole screen is there: in Timeline Quick View, the
+  // time keeps its own layout, without them.
+  s_infos_shown = infos_chosen() && s_screen_height == s_full_height;
+
+  #ifndef PBL_ROUND
+  // On a rectangular screen, the digits shrink just enough to leave an info's
+  // line free above and below them, the time staying centered.
+  if (s_infos_shown) {
+    int16_t band = s_screen_width >= 200 ? INFO_BAND_RECT_LARGE : INFO_BAND_RECT;
+    s_square_size = MIN2(s_square_size, s_screen_height - 2 * band);
+    if (s_square_size % 2 != 0) s_square_size--;
+  }
+  #endif
 
   #ifdef PBL_ROUND
   // Pre-compute circle constraints for round displays
@@ -276,6 +472,26 @@ static void recalculate_layout(void) {
 
   // Update cached glyph height
   s_cached_glyph_target_height = s_digit_size;
+
+  // The infos: centered in the free space above and below the digits, in a
+  // system font as large as that space allows.
+  int16_t free_space = cy - s_digit_size - hs;
+  if (free_space >= 40) {
+    s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD);
+    s_info_font_offset = 6;
+  } else if (free_space >= 21) {
+    s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD);
+    s_info_font_offset = 4;
+  } else {
+    s_info_font = fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD);
+    s_info_font_offset = 3;
+  }
+  int16_t line = free_space >= 40 ? 24 : free_space >= 21 ? 18 : 14;
+  // Centered in the free space, kept 1 pixel clear of the digits
+  int16_t top_y = (free_space - 1 - line) / 2 - s_info_font_offset;
+  int16_t bottom_y = s_screen_height - free_space + 1 + (free_space - 1 - line) / 2 - s_info_font_offset;
+  s_info_rects[INFO_TOP] = GRect(0, top_y, s_screen_width, line + s_info_font_offset * 2);
+  s_info_rects[INFO_BOTTOM] = GRect(0, bottom_y, s_screen_width, line + s_info_font_offset * 2);
 }
 
 static void window_load(Window *window) {
@@ -301,6 +517,7 @@ static void window_load(Window *window) {
   if (t) s_last_time = *t;
 
   // Calculate initial layout
+  s_full_height = layer_get_bounds(root).size.h;
   recalculate_layout();
 
   // Create layer with full window bounds
@@ -355,6 +572,20 @@ static void init(void) {
     s_fg_color = GColorFromHEX((uint32_t)v);
     s_fg_initialized = true;
   }
+  for (int slot = 0; slot < 2; slot++) {
+    uint32_t key = slot == INFO_TOP ? PERSIST_KEY_TOP_INFO : PERSIST_KEY_BOTTOM_INFO;
+    int v = persist_exists(key) ? persist_read_int(key) : INFO_NONE;
+    s_infos[slot] = (v > INFO_NONE && v < INFO_COUNT) ? (InfoKind)v : INFO_NONE;
+  }
+  // The date in the watch's language
+  #ifdef LSLT_DEMO_LOCALE
+  // For screenshots only: the emulator's firmware is in English
+  setlocale(LC_ALL, LSLT_DEMO_LOCALE);
+  s_french = strncmp(LSLT_DEMO_LOCALE, "fr", 2) == 0;
+  #else
+  setlocale(LC_ALL, "");
+  s_french = strncmp(i18n_get_system_locale(), "fr", 2) == 0;
+  #endif
 
   s_window = window_create();
   window_set_window_handlers(s_window, (WindowHandlers){.load = window_load, .unload = window_unload});
@@ -367,6 +598,8 @@ static void init(void) {
   unobstructed_area_service_subscribe(handlers, NULL);
   
   tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+  subscribe_info_services();
+  refresh_infos();
 
   // AppMessage setup: register inbox handler and open channel
   app_message_register_inbox_received(inbox_received_callback);
@@ -377,6 +610,10 @@ static void init(void) {
 
 static void deinit(void) {
   unobstructed_area_service_unsubscribe();
+  if (s_battery_subscribed) battery_state_service_unsubscribe();
+  #if defined(PBL_HEALTH)
+  if (s_health_subscribed) health_service_events_unsubscribe();
+  #endif
   window_destroy(s_window);
 }
 

@@ -7,7 +7,7 @@ sys.path.insert(0, SITE)
 from libpebble2.communication import PebbleConnection
 from libpebble2.communication.transports.websocket import MessageTargetPhone
 from libpebble2.communication.transports.websocket.protocol import WebSocketRelayQemu
-from libpebble2.communication.transports.qemu.protocol import QemuPacket, QemuTimeFormat
+from libpebble2.communication.transports.qemu.protocol import QemuPacket, QemuTimeFormat, QemuTimelinePeek, QemuBattery
 from libpebble2.services.appmessage import AppMessageService, Int32
 from libpebble2.protocol.system import TimeMessage, SetUTC
 import pebble_tool.sdk.emulator as emu_mod
@@ -53,6 +53,26 @@ def set_24h(pebble):
         target=MessageTargetPhone()
     )
     time.sleep(0.2)
+
+
+def _send_qemu(pebble, data):
+    packet = QemuPacket(data=data)
+    packet.serialise()
+    pebble.transport.send_packet(
+        WebSocketRelayQemu(protocol=packet.protocol, data=data.serialise()),
+        target=MessageTargetPhone()
+    )
+    time.sleep(0.5)
+
+
+def set_quick_view(pebble, enabled):
+    """Timeline Quick View: the bottom of the screen taken by the timeline's peek."""
+    _send_qemu(pebble, QemuTimelinePeek(enabled=enabled))
+    time.sleep(1.5)
+
+
+def set_battery(pebble, percent, charging=False):
+    _send_qemu(pebble, QemuBattery(percent=percent, charging=charging))
 
 
 def set_time(pebble, hour, minute, second=0, settle=1.5):
