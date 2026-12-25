@@ -44,8 +44,8 @@ jobs:
 
       - name: Take the screenshots in the emulator
         run: |
-          # The platforms' screenshots, not the store's
-          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store -exec rm -rf {} +
+          # The platforms' screenshots, not the store's nor the infos'
+          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store ! -name infos -exec rm -rf {} +
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
@@ -59,6 +59,17 @@ jobs:
           # download artifacts.
           echo "screenshots.tar.gz base64:" && \
             tar -cz --exclude previous --exclude animation screenshots | base64 -w0 && echo
+
+      - name: Take the infos' screenshots in the emulator
+        run: |
+          # A build with a five-digit step count, as the emulator counts none
+          LSLT_DEMO_STEPS=12345 pebble build
+          find screenshots/infos -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/infos/config.json
+          echo "infos-screenshots.tar.gz base64:" && tar -cz screenshots/infos | base64 -w0 && echo
+          # The watch face's own build again, without the demo step count
+          pebble build
 
       - name: Take the banner's screenshots in the emulator
         run: |

@@ -38,6 +38,9 @@ Config format (JSON):
 
   "platforms_only": ["basalt"] takes the screenshots on those platforms only.
 
+  A shot can also set the emulator's battery ("battery": 42) and Timeline
+  Quick View ("quick_view": true), which stays until a shot sets it off.
+
   team_mode "colors" sends BGCOLOR/FGCOLOR/COLOR_RIGHT from team colors.
   team_mode "index"  sends TEAM_INDEX from team.
 """
@@ -137,7 +140,8 @@ def build_platform_shots(config, msg_keys, platforms):
         else:
             shots = [{'slug': s['slug'],
                       'time': tuple(s.get('time', default_time)),
-                      'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys)}
+                      'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys),
+                      **{k: s[k] for k in ('battery', 'quick_view') if k in s}}
                      for s in config.get('shots', [])]
         platform_shots[platform] = shots
     return platform_shots
@@ -178,6 +182,10 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
                     emu.send_appmessage(pebble, app_uuid, msg)
                 else:
                     time.sleep(0.5)
+                if 'battery' in shot:
+                    emu.set_battery(pebble, shot['battery'])
+                if 'quick_view' in shot:
+                    emu.set_quick_view(pebble, shot['quick_view'])
 
                 emu.set_time(pebble, *t)
 

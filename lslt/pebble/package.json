@@ -33,12 +33,18 @@
     "watchapp": {
       "watchface": true
     },
+    "capabilities": [
+      "configurable",
+      "health"
+    ],
     "resources": {
       "media": []
     },
     "messageKeys": [
       "BGCOLOR",
-      "FGCOLOR"
+      "FGCOLOR",
+      "TOP_INFO",
+      "BOTTOM_INFO"
     ]
   },
   "dependencies": {

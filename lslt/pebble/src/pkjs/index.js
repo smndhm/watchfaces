@@ -9,6 +9,13 @@ const TEXT = {
     background: 'Background',
     digits: 'Digits',
     blackAndWhite: 'This watch shows LSLT in black and white.',
+    infos: 'Infos',
+    top: 'Above the time',
+    bottom: 'Below the time',
+    none: 'Nothing',
+    date: 'Date',
+    steps: 'Steps',
+    battery: 'Battery',
     save: 'Save',
   },
   fr: {
@@ -18,13 +25,34 @@ const TEXT = {
     background: 'Fond',
     digits: 'Chiffres',
     blackAndWhite: 'Cette montre affiche LSLT en noir et blanc.',
+    infos: 'Infos',
+    top: "Au-dessus de l'heure",
+    bottom: "Au-dessous de l'heure",
+    none: 'Rien',
+    date: 'Date',
+    steps: 'Pas',
+    battery: 'Batterie',
     save: 'Enregistrer',
   },
 };
 
+// The infos an emplacement can show, as the watch numbers them: nothing, the
+// date, the steps, the battery. Aplite counts no steps.
+function infoOptions(text, platform) {
+  return [
+    { label: text.none, value: '0' },
+    { label: text.date, value: '1' },
+    { label: text.steps, value: '2' },
+    { label: text.battery, value: '3' },
+  ].filter(function (option) {
+    return !(option.value === '2' && platform === 'aplite');
+  });
+}
+
 // The settings page, in the watch's language. Color watches get the presets
 // and two color pickers, which the watch reads; black and white ones a note.
-function config(language) {
+// Then the two infos, above and below the time.
+function config(language, platform) {
   const text = TEXT[language];
   return [
     { type: 'heading', defaultValue: 'LSLT' },
@@ -64,6 +92,26 @@ function config(language) {
       type: 'section',
       capabilities: ['BW'],
       items: [{ type: 'text', defaultValue: text.blackAndWhite }],
+    },
+    {
+      type: 'section',
+      items: [
+        { type: 'heading', defaultValue: text.infos },
+        {
+          type: 'select',
+          messageKey: 'TOP_INFO',
+          label: text.top,
+          defaultValue: '0',
+          options: infoOptions(text, platform),
+        },
+        {
+          type: 'select',
+          messageKey: 'BOTTOM_INFO',
+          label: text.bottom,
+          defaultValue: '0',
+          options: infoOptions(text, platform),
+        },
+      ],
     },
     { type: 'submit', defaultValue: text.save },
   ];
@@ -108,13 +156,13 @@ function linkPresetAndColors() {
   });
 }
 
-const clay = new Clay(config('en'), linkPresetAndColors, {
+const clay = new Clay(config('en', null), linkPresetAndColors, {
   autoHandleEvents: false,
 });
 
 Pebble.addEventListener('showConfiguration', function () {
   const watch = Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : null;
-  clay.config = config(watch && watch.language.startsWith('fr') ? 'fr' : 'en');
+  clay.config = config(watch && watch.language.startsWith('fr') ? 'fr' : 'en', watch ? watch.platform : null);
   // What Clay sets itself when it handles the events, and the presets' colors
   // for the page: the watch tells which items its capabilities show.
   clay.meta = {

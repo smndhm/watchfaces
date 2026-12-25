@@ -33,6 +33,9 @@ def build(ctx):
     for platform in ctx.env.TARGET_PLATFORMS:
         ctx.env = ctx.all_envs[platform]
         ctx.set_group(ctx.env.PLATFORM_NAME)
+        # For screenshots only: a step count, as the emulator has none
+        if os.environ.get('LSLT_DEMO_STEPS'):
+            ctx.env.append_value('DEFINES', 'LSLT_DEMO_STEPS=' + str(int(os.environ['LSLT_DEMO_STEPS'])))
         app_elf = '{}/pebble-app.elf'.format(ctx.env.BUILD_DIR)
         ctx.pbl_build(source=ctx.path.ant_glob('src/c/**/*.c'), target=app_elf, bin_type='app')
 

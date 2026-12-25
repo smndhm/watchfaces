@@ -18,8 +18,26 @@ Each digit transitions from thin to bold as time progresses:
 
 - **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
 - **Background** and **Digits** — any Pebble color. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
+- **Above the time** and **Below the time** — an info for each: nothing (by default), the date, the steps or the battery.
 
-The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
+The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
+
+## Infos
+
+| Date and steps                                      | Steps and battery                                     | Timeline Quick View                            |
+| --------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------- |
+| ![](screenshots/infos/basalt/4-date-steps-thin.png) | ![](screenshots/infos/basalt/6-steps-battery-mid.png) | ![](screenshots/infos/basalt/7-quick-view.png) |
+| ![](screenshots/infos/chalk/4-date-steps-thin.png)  | ![](screenshots/infos/chalk/6-steps-battery-mid.png)  | ![](screenshots/infos/chalk/7-quick-view.png)  |
+
+The watch face reads and draws them itself, as Pebble has no complications:
+
+- **Date** — the day and its number, in the watch's language (`strftime`, `%a %d`).
+- **Steps** — today's total, from HealthService (the `health` capability). Aplite has no health data: the settings do not offer it there, and the watch face shows nothing where the data is unavailable.
+- **Battery** — its percent, from the battery state service.
+
+They are in the digits' color, without a background, in a system font as large as the free space above and below the digits allows: Gothic 14 on rectangular watches, 18 on chalk and 24 on gabbro. On round watches, that space is there already; on rectangular ones, the digits shrink just enough to leave a 17-pixel line above and below them, only when an info is shown, the time staying centered. With nothing chosen, the layout is the same as without infos, to the pixel. In Timeline Quick View, the infos are hidden and the time keeps its layout. Their texts are only made again when what they show changes: the date and the steps once a minute, the battery when its state changes; the watch face only subscribes to the services its infos read.
+
+`screenshots/infos/config.json` lists their screenshots, which the Pebble workflow takes with a build counting 12,345 steps (`LSLT_DEMO_STEPS`, for the emulator, which counts none), and shows in its log.
 
 ## Presets
 
