@@ -4,10 +4,12 @@ What the Play Console asks for LSLT, ready to paste: the steps of the first rele
 
 ## Steps
 
-1. **Create the app**: name LSLT, default language English (United States), app (not game), free. Accept the declarations.
-2. **Set up the app** (Dashboard, "Set up your app"): the forms below, then the listing of [`listing.md`](listing.md), with its French translation. The form factor is Wear OS: add it under "Advanced settings", "Form factors", with the Wear OS screenshots.
-3. **Closed testing**: create a track, add the testers (a Google Group is simplest: [Testers](#testers)), and upload the bundle: the `lslt-wear-os-bundle` artifact of the `Wear OS` workflow, signed with the upload key. Let Google Play sign the app (Play App Signing).
-4. **Wait 14 days with at least 12 testers** opted in, then apply for production from the Dashboard.
+1. **Create the app**: name LSLT, default language English (United States), app (not game), free. Accept the declarations. The package name is `io.github.smndhm.lslt`, the bundle's `applicationId`: it cannot change afterwards.
+2. **Add the Wear OS form factor** ("Advanced settings", "Form factors", "Add form factor"): Wear OS releases go through their own tracks, apart from the phone's, which refuse a Wear OS bundle. Its steps: the Wear OS screenshots, a bundle in a Wear OS test track, then opting in to Wear OS and its review rules.
+3. **Set up the app** (Dashboard, "Set up your app"): the forms below, then the listing of [`listing.md`](listing.md), English first, then its French translation ("Manage translations"), with the French feature graphic. The Wear OS screenshots go in the listing's "Wear OS" section, and stand for the two phone screenshots it asks for.
+4. **Internal testing**, on the Wear OS track ("Wear OS only"): upload the bundle, the `lslt-wear-os-bundle` artifact of the `Wear OS` workflow, signed with the upload key; let Google Play sign the app (Play App Signing); add yourself as a tester. No review: open the opt-in link, then install from https://play.google.com/store/apps/details?id=io.github.smndhm.lslt on a computer, choosing the watch, as the phone's store finds it incompatible.
+5. **Closed testing**, on the Wear OS track too: the same bundle, from the library, and the testers (a Google Group is simplest: [Testers](#testers)).
+6. **Wait 14 days with at least 12 testers** opted in, then apply for production from the Dashboard.
 
 ## Forms
 
@@ -19,7 +21,7 @@ What the Play Console asks for LSLT, ready to paste: the steps of the first rele
 
 **Content rating** (IARC questionnaire): category "All other app types"; answer no to every question (violence, sexuality, language, controlled substances, gambling, user interaction, sharing of location or personal information, purchases). Expected rating: Everyone / PEGI 3.
 
-**Target audience**: 13 and over. A watch face is not made for children: choosing under 13 would bring the Families policy, which does not apply here.
+**Target audience**: 13 and over (13–15, 16–17, 18 and over). It does not keep anyone from installing it, which the content rating decides: a watch face is not made for children, and choosing under 13 would bring the Families policy, its requirements and its stricter review.
 
 **News app**: no. **Health apps**: no. **Financial features**: no. **Government app**: no. **COVID-19**: not a contact tracing or status app.
 
