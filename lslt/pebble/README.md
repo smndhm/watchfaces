@@ -74,6 +74,10 @@ LSLT is on two stores, which no longer share their apps:
 
 Its store screenshots, in `screenshots/store/` from `screenshots/store/config.json`, are its animation, then black and white at 12:34:56, Christmas at 23:59:55, plum and peach at 06:00:00 and Pebble at 17:58:30, which show the ten digits between them; black and white watches get the four times. Its version and CHANGELOG come from changesets: see the repository's README, Releasing.
 
+## Privacy
+
+The privacy policy, shared with the Wear OS version, is a page of the repository's site, in `site/`: https://smndhm.github.io/watchfaces/lslt/privacy/ (French: https://smndhm.github.io/watchfaces/lslt/confidentialite/). The watch face reads the steps and the battery only on the watch, to draw them, and stores and sends nothing.
+
 ## Credits
 
 Built with the [Rebble SDK](https://rebble.io) and [Clay](https://github.com/pebble/clay).  
