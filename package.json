@@ -16,7 +16,7 @@
     "@scaleway/changesets-renovate": "4.0.8",
     "oxlint": "1.99.0",
     "prettier": "3.10.3",
-    "stylelint": "18.2.0",
+    "stylelint": "18.3.0",
     "syncpack": "15.6.0"
   }
 }

@@ -190,7 +190,7 @@ importers:
         version: 3.2.0
       '@dume/dev-config':
         specifier: 2.0.0
-        version: 2.0.0(oxlint@1.99.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)
+        version: 2.0.0(oxlint@1.99.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.3.0)
       '@dume/ds':
         specifier: 0.10.0
         version: 0.10.0
@@ -204,8 +204,8 @@ importers:
         specifier: 3.10.3
         version: 3.10.3
       stylelint:
-        specifier: 18.2.0
-        version: 18.2.0
+        specifier: 18.3.0
+        version: 18.3.0
       syncpack:
         specifier: 15.6.0
         version: 15.6.0
@@ -1366,8 +1366,8 @@ packages:
     peerDependencies:
       stylelint: '> 18'
 
-  stylelint@18.2.0:
-    resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
+  stylelint@18.3.0:
+    resolution: {integrity: sha512-fcsBqord5OCCGr++dbfhKoa2UIwSnxJOqzRAb6IREBJJRKs3h7kS5JzhgnYOJxh0wXvS2wh1LXIdumdSPsktbw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -1642,23 +1642,23 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@dume/dev-config@2.0.0(oxlint@1.99.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)':
+  '@dume/dev-config@2.0.0(oxlint@1.99.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.3.0)':
     dependencies:
       '@eslint/json': 2.1.2
       '@eslint/markdown': 9.0.0
       axe-core: 4.14.1
       husky: 9.1.7
       lint-staged: 17.7.0
-      stylelint-config-recess-order: 7.10.2(stylelint-order@9.0.0(stylelint@18.2.0))(stylelint@18.2.0)
-      stylelint-config-standard-scss: 18.0.0(postcss@8.5.35)(stylelint@18.2.0)
-      stylelint-declaration-strict-value: 1.13.0(stylelint@18.2.0)
-      stylelint-order: 9.0.0(stylelint@18.2.0)
-      stylelint-prettier: 5.1.0(prettier@3.10.3)(stylelint@18.2.0)
-      stylelint-use-logical: 3.0.0(stylelint@18.2.0)
+      stylelint-config-recess-order: 7.10.2(stylelint-order@9.0.0(stylelint@18.3.0))(stylelint@18.3.0)
+      stylelint-config-standard-scss: 18.0.0(postcss@8.5.35)(stylelint@18.3.0)
+      stylelint-declaration-strict-value: 1.13.0(stylelint@18.3.0)
+      stylelint-order: 9.0.0(stylelint@18.3.0)
+      stylelint-prettier: 5.1.0(prettier@3.10.3)(stylelint@18.3.0)
+      stylelint-use-logical: 3.0.0(stylelint@18.3.0)
     optionalDependencies:
       oxlint: 1.99.0
       prettier: 3.10.3
-      stylelint: 18.2.0
+      stylelint: 18.3.0
     transitivePeerDependencies:
       - postcss
       - supports-color
@@ -2874,55 +2874,55 @@ snapshots:
       define-properties: 1.2.1
       es-object-atoms: 1.1.2
 
-  stylelint-config-recess-order@7.10.2(stylelint-order@9.0.0(stylelint@18.2.0))(stylelint@18.2.0):
+  stylelint-config-recess-order@7.10.2(stylelint-order@9.0.0(stylelint@18.3.0))(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-order: 9.0.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-order: 9.0.0(stylelint@18.3.0)
 
-  stylelint-config-recommended-scss@18.0.0(postcss@8.5.35)(stylelint@18.2.0):
+  stylelint-config-recommended-scss@18.0.0(postcss@8.5.35)(stylelint@18.3.0):
     dependencies:
       postcss-scss: 4.0.9(postcss@8.5.35)
-      stylelint: 18.2.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
-      stylelint-scss: 7.5.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
+      stylelint-scss: 7.5.0(stylelint@18.3.0)
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-recommended@19.1.0(stylelint@18.2.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-config-standard-scss@18.0.0(postcss@8.5.35)(stylelint@18.2.0):
+  stylelint-config-standard-scss@18.0.0(postcss@8.5.35)(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-config-recommended-scss: 18.0.0(postcss@8.5.35)(stylelint@18.2.0)
-      stylelint-config-standard: 41.1.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended-scss: 18.0.0(postcss@8.5.35)(stylelint@18.3.0)
+      stylelint-config-standard: 41.1.0(stylelint@18.3.0)
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-standard@41.1.0(stylelint@18.2.0):
+  stylelint-config-standard@41.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
 
-  stylelint-declaration-strict-value@1.13.0(stylelint@18.2.0):
+  stylelint-declaration-strict-value@1.13.0(stylelint@18.3.0):
     dependencies:
       regexp.escape: 2.0.1
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-order@9.0.0(stylelint@18.2.0):
+  stylelint-order@9.0.0(stylelint@18.3.0):
     dependencies:
       postcss: 8.5.35
       postcss-sorting: 11.0.0(postcss@8.5.35)
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-prettier@5.1.0(prettier@3.10.3)(stylelint@18.2.0):
+  stylelint-prettier@5.1.0(prettier@3.10.3)(stylelint@18.3.0):
     dependencies:
       prettier: 3.10.3
       prettier-linter-helpers: 1.0.1
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-scss@7.5.0(stylelint@18.2.0):
+  stylelint-scss@7.5.0(stylelint@18.3.0):
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -2935,13 +2935,13 @@ snapshots:
       postcss-resolve-nested-selector: 0.1.7
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-use-logical@3.0.0(stylelint@18.2.0):
+  stylelint-use-logical@3.0.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint@18.2.0:
+  stylelint@18.3.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
