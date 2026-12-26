@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: smndhm/dev-config/ci/setup@1b6f6c86fb071d271e8fa1faa2724e6fb1ec45e9 # main
+      - uses: smndhm/dev-config/ci/setup@be0ba7250119db2b305f4614f6e079cdcbb41dcf # main
 
       - id: changesets
         uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
