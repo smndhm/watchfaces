@@ -21,6 +21,7 @@ Config format (JSON):
   Global appmessage (color_appmessage only sent to color platforms; platforms overrides per-platform):
     {
       "appmessage": {"KEY": value},
+      "resend": true,   (sends each shot's message again once the phone's JS has answered)
       "color_appmessage": {"BGCOLOR": 0, "FGCOLOR": 16777215},
       "platforms": { "chalk": { "appmessage": {"BGCOLOR": 0, "FGCOLOR": 65535} } },
       "shots": [{"slug": "thin", "time": [0,0,0]}, ...]
@@ -145,6 +146,7 @@ def build_platform_shots(config, msg_keys, platforms):
             shots = [{'slug': s['slug'],
                       'time': tuple(s.get('time', default_time)),
                       'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys),
+                      'resend': config.get('resend', False),
                       **{k: s[k] for k in ('battery', 'quick_view') if k in s}}
                      for s in config.get('shots', [])]
         platform_shots[platform] = shots
@@ -174,11 +176,6 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
             pebble = emu.connect_emulator(platform)
             from pebble_tool.commands.install import ToolAppInstaller
             ToolAppInstaller(pebble, pbw_path, quiet=True).install()
-            if os.environ.get('SCREENSHOT_LOGS'):
-                # The app's logs, to debug a screenshot
-                from libpebble2.protocol.logs import AppLogMessage, AppLogShippingControl
-                pebble.register_endpoint(AppLogMessage, lambda packet: print(f'    log {packet.filename}:{packet.line_number} {packet.message}'))
-                pebble.send_packet(AppLogShippingControl(enable=True))
             time.sleep(3.0)
             emu.set_24h(pebble)
 
@@ -189,6 +186,12 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
 
                 if msg:
                     emu.send_appmessage(pebble, app_uuid, msg)
+                    if shot.get('resend'):
+                        # The emulator's phone JS answers with what it reads
+                        # itself, such as its plugins' complications: the
+                        # shot's message goes again, once it has
+                        time.sleep(4.0)
+                        emu.send_appmessage(pebble, app_uuid, msg)
                 else:
                     time.sleep(0.5)
                 if 'battery' in shot:

@@ -78,8 +78,7 @@ jobs:
           pebble build
           # The Pebble complications, their texts sent as the phone's JS would
           find screenshots/complications -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
-          LSLT_DEBUG_LOGS=1 pebble build
-          SCREENSHOT_LOGS=1 xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/complications/config.json
           echo "complications-screenshots.tar.gz base64:" && tar -cz screenshots/complications | base64 -w0 && echo
 

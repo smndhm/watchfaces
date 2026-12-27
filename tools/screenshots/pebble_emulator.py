@@ -113,7 +113,7 @@ def send_appmessage(pebble, app_uuid, msg):
     svc.register_handler('nack', on_answer('nack'))
     payload = {k: CString(v) if isinstance(v, str) else Int32(v) for k, v in msg.items()}
     try:
-        for attempt in range(5):
+        for attempt in range(10):
             done.clear()
             answers.clear()
             answers['tid'] = svc.send_message(app_uuid, payload)

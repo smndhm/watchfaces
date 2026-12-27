@@ -1,17 +1,40 @@
 {
   "platforms_only": ["aplite", "basalt", "chalk", "emery", "gabbro"],
-  "appmessage": { "BGCOLOR": 170, "FGCOLOR": 16733695, "COMP_TOP_EXPIRES": 0, "COMP_BOTTOM_EXPIRES": 0 },
-  "platforms": { "aplite": { "appmessage": { "BGCOLOR": 0, "FGCOLOR": 16777215 } } },
+  "resend": true,
+  "appmessage": {
+    "BGCOLOR": 170,
+    "FGCOLOR": 16733695,
+    "COMP_TOP_EXPIRES": 0,
+    "COMP_BOTTOM_EXPIRES": 0
+  },
+  "platforms": {
+    "aplite": {
+      "appmessage": {
+        "BGCOLOR": 0,
+        "FGCOLOR": 16777215
+      }
+    }
+  },
   "shots": [
     {
       "slug": "1-one",
       "time": [10, 0, 2],
-      "appmessage": { "TOP_INFO": 4, "BOTTOM_INFO": 0, "COMP_TOP_TEXT": "18°C", "COMP_BOTTOM_TEXT": "" }
+      "appmessage": {
+        "TOP_INFO": 4,
+        "BOTTOM_INFO": 0,
+        "COMP_TOP_TEXT": "18°C",
+        "COMP_BOTTOM_TEXT": ""
+      }
     },
     {
       "slug": "2-two",
       "time": [10, 0, 2],
-      "appmessage": { "TOP_INFO": 4, "BOTTOM_INFO": 4, "COMP_TOP_TEXT": "18°C", "COMP_BOTTOM_TEXT": "Dentiste 14h" }
+      "appmessage": {
+        "TOP_INFO": 4,
+        "BOTTOM_INFO": 4,
+        "COMP_TOP_TEXT": "18°C",
+        "COMP_BOTTOM_TEXT": "Dentiste 14h"
+      }
     },
     {
       "slug": "3-long",
@@ -26,18 +49,33 @@
     {
       "slug": "4-date-and-complication",
       "time": [12, 34, 56],
-      "appmessage": { "TOP_INFO": 1, "BOTTOM_INFO": 4, "COMP_BOTTOM_TEXT": "Dentiste 14h" }
+      "appmessage": {
+        "TOP_INFO": 1,
+        "BOTTOM_INFO": 4,
+        "COMP_BOTTOM_TEXT": "Dentiste 14h"
+      }
     },
     {
       "slug": "5-expired",
       "time": [12, 34, 56],
-      "appmessage": { "TOP_INFO": 4, "BOTTOM_INFO": 4, "COMP_TOP_TEXT": "18°C", "COMP_TOP_EXPIRES": 1, "COMP_BOTTOM_TEXT": "Dentiste 14h" }
+      "appmessage": {
+        "TOP_INFO": 4,
+        "BOTTOM_INFO": 4,
+        "COMP_TOP_TEXT": "18°C",
+        "COMP_TOP_EXPIRES": 1,
+        "COMP_BOTTOM_TEXT": "Dentiste 14h"
+      }
     },
     {
       "slug": "6-quick-view",
       "time": [12, 34, 56],
       "quick_view": true,
-      "appmessage": { "TOP_INFO": 4, "BOTTOM_INFO": 4, "COMP_TOP_TEXT": "18°C", "COMP_BOTTOM_TEXT": "Dentiste 14h" }
+      "appmessage": {
+        "TOP_INFO": 4,
+        "BOTTOM_INFO": 4,
+        "COMP_TOP_TEXT": "18°C",
+        "COMP_BOTTOM_TEXT": "Dentiste 14h"
+      }
     }
   ]
 }

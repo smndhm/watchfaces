@@ -404,9 +404,6 @@ static void set_info(int slot, int value) {
 static void inbox_received_callback(DictionaryIterator *iter, void *context) {
   Tuple *tuple = dict_read_first(iter);
   while (tuple) {
-    #ifdef LSLT_DEBUG_LOGS
-    APP_LOG(APP_LOG_LEVEL_INFO, "in key %d type %d len %d", (int)tuple->key, (int)tuple->type, (int)tuple->length);
-    #endif
     if (tuple->key == MESSAGE_KEY_BGCOLOR) {
       uint32_t v = (uint32_t)tuple->value->int32;
       s_bg_color = GColorFromHEX(v);
@@ -437,9 +434,6 @@ static void inbox_received_callback(DictionaryIterator *iter, void *context) {
     tuple = dict_read_next(iter);
   }
   refresh_infos();
-    #ifdef LSLT_DEBUG_LOGS
-  APP_LOG(APP_LOG_LEVEL_INFO, "infos %d %d texts [%s] [%s] comp [%s] [%s]", s_infos[0], s_infos[1], s_info_texts[0], s_info_texts[1], s_comp_texts[0], s_comp_texts[1]);
-    #endif
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
