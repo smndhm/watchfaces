@@ -24,7 +24,7 @@ const TEXT = {
     battery: 'Battery',
     complication: 'Pebble complication',
     complicationNone: 'no reading for now',
-    complicationWhere: 'To change it: Pebble app, Settings, Plugins, Complications.',
+    complicationWhere: 'Pebble complications are chosen in the Pebble app: Settings, Plugins, Complications.',
     save: 'Save',
   },
   fr: {
@@ -43,7 +43,7 @@ const TEXT = {
     battery: 'Batterie',
     complication: 'Complication Pebble',
     complicationNone: 'aucune donnée pour l’instant',
-    complicationWhere: 'À changer dans l’app Pebble : Réglages, Plugins, Complications.',
+    complicationWhere: 'Les complications Pebble se choisissent dans l’app Pebble : Réglages, Plugins, Complications.',
     save: 'Enregistrer',
   },
 };
@@ -113,6 +113,14 @@ function config(language, platform) {
       type: 'section',
       items: [
         { type: 'heading', defaultValue: text.infos },
+        // Where the Pebble complications are chosen, once, under the heading
+        {
+          type: 'text',
+          id: 'complicationsWhere',
+          // Clay's description style, small and gray, without its padding,
+          // which only makes sense under a field
+          defaultValue: '<span class="description" style="padding: 0">' + text.complicationWhere + '</span>',
+        },
         {
           type: 'select',
           messageKey: 'TOP_INFO',
@@ -151,6 +159,8 @@ function linkPresetAndColors() {
     const bottom = clayConfig.getItemByMessageKey('BOTTOM_INFO');
     const data = clayConfig.meta.userData.complications;
     if (!top || !bottom) return;
+    const where = clayConfig.getItemById('complicationsWhere');
+    if (where && !data) where.hide();
 
     // oxlint-disable-next-line unicorn/consistent-function-scoping -- the page only gets this function's text
     function escape(value) {
@@ -170,7 +180,7 @@ function linkPresetAndColors() {
         }
         const reading = data.readings[next++];
         const shown = reading ? escape(reading.label) + ' (' + escape(reading.text) + ')' : escape(data.none);
-        description.innerHTML = shown + '<br>' + escape(data.where);
+        description.innerHTML = shown;
         description.style.display = '';
       });
     }
@@ -238,7 +248,6 @@ Pebble.addEventListener('showConfiguration', function () {
         ? {
             readings: complications.readable(),
             none: text.complicationNone,
-            where: text.complicationWhere,
           }
         : null,
     },
