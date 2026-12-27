@@ -190,7 +190,7 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
                         # The emulator's phone JS answers with what it reads
                         # itself, such as its plugins' complications: the
                         # shot's message goes again, once it has
-                        time.sleep(4.0)
+                        time.sleep(8.0)
                         emu.send_appmessage(pebble, app_uuid, msg)
                 else:
                     time.sleep(0.5)

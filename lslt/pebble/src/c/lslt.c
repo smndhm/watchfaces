@@ -484,6 +484,19 @@ static bool infos_chosen(void) {
   return s_infos[INFO_TOP] != INFO_NONE || s_infos[INFO_BOTTOM] != INFO_NONE;
 }
 
+#ifdef PBL_ROUND
+// The width of a circle of this radius, at this distance from its center,
+// less 4 pixels on each side
+static int16_t round_chord(int32_t radius, int32_t distance) {
+  int32_t square = radius * radius - distance * distance;
+  if (square <= 0) return 0;
+  int32_t root = 0;
+  while ((root + 1) * (root + 1) <= square) root++;
+  int32_t width = 2 * root - 8;
+  return (int16_t)(width > 0 ? width : 0);
+}
+#endif
+
 static void recalculate_layout(void) {
   // Calculate base layout dimensions
   const int16_t needed = BASE_GLYPH_SIZE * 2 + BASE_GLYPH_SPACING;
@@ -569,6 +582,15 @@ static void recalculate_layout(void) {
   int16_t bottom_y = s_screen_height - free_space + 1 + (free_space - 1 - line) / 2 - s_info_font_offset;
   s_info_rects[INFO_TOP] = GRect(0, top_y, s_screen_width, line + s_info_font_offset * 2);
   s_info_rects[INFO_BOTTOM] = GRect(0, bottom_y, s_screen_width, line + s_info_font_offset * 2);
+  #ifdef PBL_ROUND
+  // On a round screen, a text only as wide as the circle at the middle of its
+  // line, so that a long one ends in an ellipsis rather than past the edge
+  int16_t width = round_chord(s_screen_width / 2, s_screen_height / 2 - (top_y + s_info_font_offset + line / 2));
+  s_info_rects[INFO_TOP].origin.x = (s_screen_width - width) / 2;
+  s_info_rects[INFO_TOP].size.w = width;
+  s_info_rects[INFO_BOTTOM].origin.x = (s_screen_width - width) / 2;
+  s_info_rects[INFO_BOTTOM].size.w = width;
+  #endif
 }
 
 static void window_load(Window *window) {
