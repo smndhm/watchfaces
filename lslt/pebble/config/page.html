@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LSLT</title>
+    <!-- styles -->
+  </head>
+  <body>
+    <div class="ds-l-page">
+      <main class="ds-l-page__main">
+        <form class="config ds-l-form" id="form" hidden>
+          <h1 id="title"></h1>
+
+          <fieldset class="ds-l-form__group" id="colors">
+            <legend class="config__legend" data-text="colors"></legend>
+            <div class="ds-c-field">
+              <label class="ds-c-field__label" for="preset" data-text="preset"></label>
+              <select class="ds-c-field__control" id="preset"></select>
+            </div>
+            <details class="config__picker">
+              <summary class="config__summary">
+                <span data-text="background"></span>
+                <span class="config__current" id="background-current"></span>
+              </summary>
+              <fieldset class="config__palette" id="background">
+                <legend class="ds-u-visually-hidden" data-text="background"></legend>
+              </fieldset>
+            </details>
+            <details class="config__picker">
+              <summary class="config__summary">
+                <span data-text="digits"></span>
+                <span class="config__current" id="digits-current"></span>
+              </summary>
+              <fieldset class="config__palette" id="digits">
+                <legend class="ds-u-visually-hidden" data-text="digits"></legend>
+              </fieldset>
+            </details>
+          </fieldset>
+
+          <p class="ds-u-text-muted" id="blackAndWhite" data-text="blackAndWhite" hidden></p>
+
+          <fieldset class="ds-l-form__group" id="infos" hidden>
+            <legend class="config__legend" data-text="infos"></legend>
+            <p class="config__note ds-u-text-muted"><small data-text="where"></small></p>
+            <div class="ds-c-checkbox">
+              <input class="ds-c-checkbox__control" id="top" type="checkbox" aria-describedby="top-reading" />
+              <label class="ds-c-checkbox__label" for="top" data-text="top"></label>
+              <p class="ds-c-checkbox__description config__note" id="top-reading" hidden><small></small></p>
+            </div>
+            <div class="ds-c-checkbox">
+              <input class="ds-c-checkbox__control" id="bottom" type="checkbox" aria-describedby="bottom-reading" />
+              <label class="ds-c-checkbox__label" for="bottom" data-text="bottom"></label>
+              <p class="ds-c-checkbox__description config__note" id="bottom-reading" hidden><small></small></p>
+            </div>
+          </fieldset>
+
+          <div><button class="ds-c-button" id="save" type="submit" data-text="save"></button></div>
+          <div class="ds-c-alert" id="alert" hidden>
+            <p class="ds-c-alert__text"><span id="status" role="status"></span></p>
+            <button class="ds-c-button ds-c-button--ghost ds-c-alert__close" id="close" type="button">×</button>
+          </div>
+        </form>
+      </main>
+    </div>
+    <!-- script -->
+  </body>
+</html>

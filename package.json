@@ -5,14 +5,14 @@
   "scripts": {
     "lint": "prettier . --check && oxlint && stylelint \"**/*.css\" && dev-config sync --check",
     "lint:fix": "prettier . --write && oxlint --fix && stylelint \"**/*.css\" --fix",
-    "test": "python3 lslt/pebble/generate.py --check && python3 lslt/wear-os/generate.py --check",
+    "test": "python3 lslt/pebble/generate.py --check && node lslt/pebble/config/build.mjs --check && python3 lslt/wear-os/generate.py --check",
     "check-versions": "syncpack lint",
     "prepare": "dev-config hooks"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",
     "@dume/dev-config": "2.0.0",
-    "@dume/ds": "0.10.0",
+    "@dume/ds": "0.11.0",
     "@scaleway/changesets-renovate": "4.0.8",
     "oxlint": "1.99.0",
     "prettier": "3.10.3",

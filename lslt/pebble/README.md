@@ -16,11 +16,19 @@ Each digit transitions from thin to bold as time progresses:
 
 ## Settings
 
-- **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
-- **Background** and **Digits** — any Pebble color. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
-- **Above the time** and **Below the time** — a switch each, off by default: on, it shows a Pebble complication, the next of those chosen in the Pebble app (Settings, Plugins, Complications). Offered with a Pebble app that has plugins; under the Infos heading, a note says where they are chosen, and under each switch that is on, the page says which reading it shows, with its current text. Saving sends `4` for a switch on, `0` for off, as the watch numbers the infos.
+The settings page is the watch face's own, built with [@dume/ds](https://github.com/smndhm/blu/tree/main/packages/ds), which the Pebble app opens from the pbw (`configPage`). An older Pebble app, or Rebble's, doesn't: it gets Clay's page, with the colors only, as it has no plugins.
 
-The watch receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
+- **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
+- **Background** and **Digits** — a palette each of the 64 colors a color Pebble shows, radio buttons as swatches, in a `details` whose summary shows the color chosen. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
+- **Above the time** and **Below the time** — a checkbox each, off by default: on, it shows a Pebble complication, the next of those chosen in the Pebble app (Settings, Plugins, Complications). Offered with a Pebble app that has plugins; under the Infos heading, a note says where they are chosen, and under each checkbox that is on, the page says which reading it shows, with its current text. Saving sends `4` for one on, `0` for off, as the watch numbers the infos, and only for one that changed: a date, steps or battery saved by an earlier version stays until it is turned on.
+
+The watch receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white, and the page sends them no colors. The settings page is in French when the watch is, in English otherwise.
+
+### The settings page
+
+`config/page.html`, `page.css` and `page.js` are the page; `node config/build.mjs` builds them into `src/config.html` with the design system's stylesheet and its heading font inside, as the Pebble app opens the page as a `data:` URL, where it can load nothing. `src/config.html` is committed, as the Pebble workflows don't install the repository's packages, and `pnpm test` checks it is up to date. The wscript adds it to the pbw after `pebble build`, which bundles no other file.
+
+The page talks to the watch face's JavaScript (`src/pkjs/settings.js`) with `Pebble.sendMessage('pkjs', …)`, which answers in its `configmessage` event: `load` gives the settings, the presets, the watch's language and whether it shows colors, and the complications' readings; `save` sends the settings to the watch and answers once it has them. The settings are kept in localStorage's `clay-settings`, where Clay's page finds them too.
 
 ## Infos
 
@@ -51,7 +59,7 @@ They are in the digits' color, without a background, in a system font as large a
 
 ### Permissions
 
-The watch face is built with `"manifestVersion": 2`, which plugins need, and declares the permissions the plugins' data may need, none of them required: `Health` (steps), `Location` (weather) and `Calendar` (events), each with its reason. Neither `Internet` nor `Notifications`: its JavaScript only reads the plugins and builds the settings page, which Clay makes as a `data:` page that loads nothing from the network, as `manifestVersion` 2 allows.
+The watch face is built with `"manifestVersion": 2`, which plugins need, and declares the permissions the plugins' data may need, none of them required: `Health` (steps), `Location` (weather) and `Calendar` (events), each with its reason. Neither `Internet` nor `Notifications`: its JavaScript only reads the plugins and answers the settings page, which loads nothing from the network.
 
 `screenshots/complications/config.json` lists the complications' screenshots. The emulator's phone runs the watch face's JavaScript with demonstration plugins, whose readings it sends to the watch (18°C, 87%); the screenshot tool sends the shots' own texts again once it has (`"resend": true`). A text too long for its slot ends in an ellipsis, within the circle on a round watch.
 
@@ -94,5 +102,5 @@ The privacy policy, shared with the Wear OS version, is a page of the repository
 
 ## Credits
 
-Built with the [Rebble SDK](https://rebble.io) and [Clay](https://github.com/pebble/clay).  
+Built with the [Rebble SDK](https://rebble.io), [@dume/ds](https://github.com/smndhm/blu/tree/main/packages/ds) and, for older Pebble apps, [Clay](https://github.com/pebble/clay).  
 Author: [smndhm](https://github.com/smndhm)

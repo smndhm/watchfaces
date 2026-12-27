@@ -192,8 +192,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(oxlint@1.99.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.3.0)
       '@dume/ds':
-        specifier: 0.10.0
-        version: 0.10.0
+        specifier: 0.11.0
+        version: 0.11.0
       '@scaleway/changesets-renovate':
         specifier: 4.0.8
         version: 4.0.8(@changesets/cli@3.2.0)
@@ -362,8 +362,8 @@ packages:
       stylelint:
         optional: true
 
-  '@dume/ds@0.10.0':
-    resolution: {integrity: sha512-WbwxWYYyCvF/ZJFz7CKqiZ3MFDfGWCsxoaiD0LuLiIUNZN4Epf/DLXS2VOKHDZFCfqJUPqQSYPS2w48BIL8sbg==}
+  '@dume/ds@0.11.0':
+    resolution: {integrity: sha512-lS4nKMe184XefSP5upAJ/yQIVtrG35cwrMNgzDYEut1NC01dIUnTEJIJDy5rxtW9Iv1gj2A8YG8YAhRDRtZyQg==}
 
   '@eslint/core@1.2.1':
     resolution: {integrity: sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ==}
@@ -381,11 +381,11 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource-variable/bricolage-grotesque@5.3.0':
-    resolution: {integrity: sha512-TLi9Q4hJjS2UvoTMRSS2nHu6c4R56lAw60NR9QYtVRCHn0XtsFpiEhNffZ8Glsoxu6wEEwLKBP8lb94J52PNBA==}
+  '@fontsource-variable/bricolage-grotesque@5.3.2':
+    resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
 
-  '@fontsource-variable/instrument-sans@5.3.0':
-    resolution: {integrity: sha512-u4gKbDBTNFGkg997tfQn3eHOhHuquWUFTRT/rwzuKtrxX5P2ekfs2x+LgBPP4P32+cC+vUwF1Cr+IdRoPQbrGw==}
+  '@fontsource-variable/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
 
   '@humanwhocodes/momoa@3.3.16':
     resolution: {integrity: sha512-DCWRt3+bpkqufboz3ITteXTTK/O59SZ9g+j3uuzhgcS7gk5QzWVN38ghNpXfwRJmyG3JIpBwR2sonTlgw7fE+A==}
@@ -1663,10 +1663,10 @@ snapshots:
       - postcss
       - supports-color
 
-  '@dume/ds@0.10.0':
+  '@dume/ds@0.11.0':
     dependencies:
-      '@fontsource-variable/bricolage-grotesque': 5.3.0
-      '@fontsource-variable/instrument-sans': 5.3.0
+      '@fontsource-variable/bricolage-grotesque': 5.3.2
+      '@fontsource-variable/instrument-sans': 5.3.1
       modern-normalize: 3.0.1
       prismjs: 1.30.0
 
@@ -1702,9 +1702,9 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource-variable/bricolage-grotesque@5.3.0': {}
+  '@fontsource-variable/bricolage-grotesque@5.3.2': {}
 
-  '@fontsource-variable/instrument-sans@5.3.0': {}
+  '@fontsource-variable/instrument-sans@5.3.1': {}
 
   '@humanwhocodes/momoa@3.3.16': {}
 
