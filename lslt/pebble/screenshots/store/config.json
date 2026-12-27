@@ -39,7 +39,7 @@
         "COMP_TOP_EXPIRES": 0,
         "COMP_BOTTOM_EXPIRES": 0,
         "COMP_TOP_TEXT": "18°C",
-        "COMP_BOTTOM_TEXT": "Lunch 12:30"
+        "COMP_BOTTOM_TEXT": "Dinner 19:30"
       },
       "resend": true
     }
@@ -66,7 +66,7 @@
         "COMP_TOP_EXPIRES": 0,
         "COMP_BOTTOM_EXPIRES": 0,
         "COMP_TOP_TEXT": "18°C",
-        "COMP_BOTTOM_TEXT": "Lunch 12:30"
+        "COMP_BOTTOM_TEXT": "Dinner 19:30"
       },
       "resend": true
     }
