@@ -2,6 +2,11 @@ const Clay = require('@rebble/clay');
 const presets = require('./presets');
 const complications = require('./complications');
 
+// A select's description, which Clay only shows when it isn't empty: the
+// page fills it in when the select shows a Pebble complication, and hides it
+// otherwise
+const COMPLICATION_DESCRIPTION = '<span class="complication"></span>';
+
 const TEXT = {
   en: {
     colors: 'Colors',
@@ -18,10 +23,8 @@ const TEXT = {
     steps: 'Steps',
     battery: 'Battery',
     complication: 'Pebble complication',
-    complicationAbove: 'Above the time',
-    complicationBelow: 'Below the time',
     complicationNone: 'no reading for now',
-    complicationWhere: 'To choose the Pebble complications and their order: Pebble app, Settings, Plugins, Complications.',
+    complicationWhere: 'To change it: Pebble app, Settings, Plugins, Complications.',
     save: 'Save',
   },
   fr: {
@@ -39,10 +42,8 @@ const TEXT = {
     steps: 'Pas',
     battery: 'Batterie',
     complication: 'Complication Pebble',
-    complicationAbove: "Au-dessus de l'heure",
-    complicationBelow: "Au-dessous de l'heure",
     complicationNone: 'aucune donnée pour l’instant',
-    complicationWhere: 'Pour choisir les complications Pebble et leur ordre : app Pebble, Réglages, Plugins, Complications.',
+    complicationWhere: 'À changer dans l’app Pebble : Réglages, Plugins, Complications.',
     save: 'Enregistrer',
   },
 };
@@ -117,6 +118,8 @@ function config(language, platform) {
           messageKey: 'TOP_INFO',
           label: text.top,
           defaultValue: '0',
+          // Which Pebble complication it shows: filled in by the page
+          description: COMPLICATION_DESCRIPTION,
           options: infoOptions(text, platform),
         },
         {
@@ -124,11 +127,10 @@ function config(language, platform) {
           messageKey: 'BOTTOM_INFO',
           label: text.bottom,
           defaultValue: '0',
+          // Which Pebble complication it shows: filled in by the page
+          description: COMPLICATION_DESCRIPTION,
           options: infoOptions(text, platform),
         },
-        // Which Pebble complication each slot shows, and where to change them:
-        // filled in by the page, shown when a slot shows one
-        { type: 'text', id: 'complications', defaultValue: '' },
       ],
     },
     { type: 'submit', defaultValue: text.save },
@@ -140,16 +142,15 @@ function config(language, platform) {
 // custom. The page opens on the preset of the saved colors, or on custom.
 function linkPresetAndColors() {
   const clayConfig = this;
-  // Under the infos, which Pebble complication each slot set to one shows,
-  // the first readable reading in the first, the next in the other, as the
-  // phone sends them, and where to change them. Everything it uses is in
+  // Under each info set to a Pebble complication, which one it shows, the
+  // first readable reading in the first, the next in the other, as the phone
+  // sends them, and where to change them. Everything it uses is in
   // here: Clay sends this function to the page as its text.
   function showComplications() {
-    const item = clayConfig.getItemById('complications');
     const top = clayConfig.getItemByMessageKey('TOP_INFO');
     const bottom = clayConfig.getItemByMessageKey('BOTTOM_INFO');
     const data = clayConfig.meta.userData.complications;
-    if (!item || !top || !bottom || !data) return;
+    if (!top || !bottom) return;
 
     // oxlint-disable-next-line unicorn/consistent-function-scoping -- the page only gets this function's text
     function escape(value) {
@@ -159,24 +160,19 @@ function linkPresetAndColors() {
     }
 
     function update() {
-      const slots = [
-        { select: top, name: data.above },
-        { select: bottom, name: data.below },
-      ];
-      const lines = [];
       let next = 0;
-      slots.forEach(function (slot) {
-        if (slot.select.get() !== '4') return;
+      [top, bottom].forEach(function (select) {
+        const description = select.$element[0].querySelector('.description');
+        if (!description) return;
+        if (!data || select.get() !== '4') {
+          description.style.display = 'none';
+          return;
+        }
         const reading = data.readings[next++];
         const shown = reading ? escape(reading.label) + ' (' + escape(reading.text) + ')' : escape(data.none);
-        lines.push(escape(slot.name) + escape(data.separator) + shown);
+        description.innerHTML = shown + '<br>' + escape(data.where);
+        description.style.display = '';
       });
-      if (!lines.length) {
-        item.hide();
-        return;
-      }
-      item.set(lines.join('<br>') + '<div class="description">' + escape(data.where) + '</div>');
-      item.show();
     }
 
     top.on('change', update);
@@ -241,11 +237,8 @@ Pebble.addEventListener('showConfiguration', function () {
       complications: complications.available()
         ? {
             readings: complications.readable(),
-            above: text.complicationAbove,
-            below: text.complicationBelow,
             none: text.complicationNone,
             where: text.complicationWhere,
-            separator: language === 'fr' ? ' : ' : ': ',
           }
         : null,
     },
