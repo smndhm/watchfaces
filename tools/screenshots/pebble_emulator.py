@@ -91,10 +91,40 @@ def set_time(pebble, hour, minute, second=0, settle=1.5):
 
 
 def send_appmessage(pebble, app_uuid, msg):
-    """Send AppMessage. msg: {int_key: int_value or text}"""
+    """Send AppMessage. msg: {int_key: int_value or text}
+
+    Waits for the watch's ACK, and sends again on a NACK: the watch refuses a
+    message while it is busy, as when the phone's JS sends it one at the same
+    time.
+    """
+    import threading
     svc = AppMessageService(pebble)
-    svc.send_message(app_uuid, {k: CString(v) if isinstance(v, str) else Int32(v) for k, v in msg.items()})
-    svc.shutdown()
+    answers = {}
+    done = threading.Event()
+
+    def on_answer(kind):
+        def handler(transaction_id, uuid):
+            if transaction_id == answers.get('tid'):
+                answers['kind'] = kind
+                done.set()
+        return handler
+
+    svc.register_handler('ack', on_answer('ack'))
+    svc.register_handler('nack', on_answer('nack'))
+    payload = {k: CString(v) if isinstance(v, str) else Int32(v) for k, v in msg.items()}
+    try:
+        for attempt in range(5):
+            done.clear()
+            answers.clear()
+            answers['tid'] = svc.send_message(app_uuid, payload)
+            if done.wait(5.0) and answers.get('kind') == 'ack':
+                break
+            print(f'    appmessage not acknowledged ({answers.get("kind", "no answer")}), sending again')
+            time.sleep(1.0)
+        else:
+            raise RuntimeError('the watch never acknowledged the appmessage')
+    finally:
+        svc.shutdown()
     time.sleep(1.5)
 
 

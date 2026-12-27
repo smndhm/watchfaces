@@ -172,7 +172,8 @@ function start() {
 
 /** The slots that show a complication, from the watch. */
 function onSlots(mask) {
-  if (mask === slotMask) return;
+  // Without plugins, nothing to send: the slots stay empty on the watch
+  if (!available() || mask === slotMask) return;
   slotMask = mask;
   // A slot that no longer shows one is cleared on the watch by its setting
   sent[0] = sent[1] = null;
