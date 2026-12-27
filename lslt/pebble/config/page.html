@@ -9,10 +9,10 @@
   <body>
     <div class="ds-l-page">
       <main class="ds-l-page__main">
-        <form class="ds-l-stack" id="form" hidden>
+        <form class="config ds-l-form" id="form" hidden>
           <h1 id="title"></h1>
 
-          <fieldset class="ds-l-stack" id="colors">
+          <fieldset class="ds-l-form__group" id="colors">
             <legend class="config__legend" data-text="colors"></legend>
             <div class="ds-c-field">
               <label class="ds-c-field__label" for="preset" data-text="preset"></label>
@@ -40,7 +40,7 @@
 
           <p class="ds-u-text-muted" id="blackAndWhite" data-text="blackAndWhite" hidden></p>
 
-          <fieldset class="ds-l-stack" id="infos" hidden>
+          <fieldset class="ds-l-form__group" id="infos" hidden>
             <legend class="config__legend" data-text="infos"></legend>
             <p class="config__note ds-u-text-muted"><small data-text="where"></small></p>
             <div class="ds-c-checkbox">
@@ -55,12 +55,10 @@
             </div>
           </fieldset>
 
-          <div class="ds-l-stack">
-            <button class="ds-c-button" id="save" type="submit" data-text="save"></button>
-            <div class="ds-c-alert" id="alert" hidden>
-              <p class="ds-c-alert__text"><span id="status" role="status"></span></p>
-              <button class="ds-c-button ds-c-button--ghost ds-c-alert__close" id="close" type="button">×</button>
-            </div>
+          <div><button class="ds-c-button" id="save" type="submit" data-text="save"></button></div>
+          <div class="ds-c-alert" id="alert" hidden>
+            <p class="ds-c-alert__text"><span id="status" role="status"></span></p>
+            <button class="ds-c-button ds-c-button--ghost ds-c-alert__close" id="close" type="button">×</button>
           </div>
         </form>
       </main>
