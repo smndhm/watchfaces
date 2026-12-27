@@ -19,7 +19,7 @@ const TEXT = {
     bottom: 'Below the time',
     none: 'No reading for now',
     save: 'Save',
-    saving: 'Saving…',
+    close: 'Close',
     saved: 'Saved.',
     failed: 'The watch did not get the settings. Try again.',
   },
@@ -37,7 +37,7 @@ const TEXT = {
     bottom: "Au-dessous de l'heure",
     none: 'Aucune donnée pour l’instant',
     save: 'Enregistrer',
-    saving: 'Enregistrement…',
+    close: 'Fermer',
     saved: 'Enregistré.',
     failed: 'La montre n’a pas reçu les réglages. Réessayez.',
   },
@@ -185,10 +185,20 @@ function showReadings() {
   });
 }
 
+// The time between showing the alert and its text, for screen readers to
+// notice its status region first, as the design system's alert does
+const ANNOUNCE_DELAY = 100;
+
+/** The alert under the button: what saving did, an error in the danger color. */
 function showStatus(message, error) {
+  const alert = byId('alert');
   const status = byId('status');
-  status.textContent = message;
-  status.classList.toggle('config__status--error', Boolean(error));
+  status.textContent = '';
+  alert.classList.toggle('ds-c-alert--danger', Boolean(error));
+  alert.hidden = false;
+  setTimeout(function () {
+    status.textContent = message;
+  }, ANNOUNCE_DELAY);
 }
 
 function show(loaded) {
@@ -230,9 +240,14 @@ function listen() {
   ['top', 'bottom'].forEach(function (id) {
     byId(id).addEventListener('change', showReadings);
   });
+  byId('close').setAttribute('aria-label', text.close);
+  byId('close').addEventListener('click', function () {
+    byId('alert').hidden = true;
+  });
   byId('form').addEventListener('submit', function (event) {
     event.preventDefault();
-    showStatus(text.saving);
+    byId('alert').hidden = true;
+    byId('save').disabled = true;
     const settings = {
       background: colorOf('background'),
       digits: colorOf('digits'),
@@ -241,10 +256,12 @@ function listen() {
     };
     Pebble.sendMessage('pkjs', { type: 'save', settings: settings }).then(
       function (result) {
+        byId('save').disabled = false;
         if (result && result.saved) showStatus(text.saved);
         else showStatus(text.failed, true);
       },
       function () {
+        byId('save').disabled = false;
         showStatus(text.failed, true);
       },
     );

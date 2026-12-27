@@ -1282,16 +1282,6 @@
   outline: var(--ds-b-outline-focus);
   outline-offset: var(--ds-b-outline-offset-focus);
 }
-
-/* Its line kept, so that the button doesn't move when it says something */
-.config__status {
-  min-block-size: var(--ds-b-size-24);
-  margin: 0;
-}
-
-.config__status--error {
-  color: var(--ds-b-color-danger);
-}
 </style>
   </head>
   <body>
@@ -1344,8 +1334,11 @@
           </fieldset>
 
           <div class="ds-l-stack">
-            <button class="ds-c-button" type="submit" data-text="save"></button>
-            <p class="config__status" id="status" role="status"></p>
+            <button class="ds-c-button" id="save" type="submit" data-text="save"></button>
+            <div class="ds-c-alert" id="alert" hidden>
+              <p class="ds-c-alert__text"><span id="status" role="status"></span></p>
+              <button class="ds-c-button ds-c-button--ghost ds-c-alert__close" id="close" type="button">×</button>
+            </div>
           </div>
         </form>
       </main>
@@ -1372,7 +1365,7 @@ const TEXT = {
     bottom: 'Below the time',
     none: 'No reading for now',
     save: 'Save',
-    saving: 'Saving…',
+    close: 'Close',
     saved: 'Saved.',
     failed: 'The watch did not get the settings. Try again.',
   },
@@ -1390,7 +1383,7 @@ const TEXT = {
     bottom: "Au-dessous de l'heure",
     none: 'Aucune donnée pour l’instant',
     save: 'Enregistrer',
-    saving: 'Enregistrement…',
+    close: 'Fermer',
     saved: 'Enregistré.',
     failed: 'La montre n’a pas reçu les réglages. Réessayez.',
   },
@@ -1538,10 +1531,20 @@ function showReadings() {
   });
 }
 
+// The time between showing the alert and its text, for screen readers to
+// notice its status region first, as the design system's alert does
+const ANNOUNCE_DELAY = 100;
+
+/** The alert under the button: what saving did, an error in the danger color. */
 function showStatus(message, error) {
+  const alert = byId('alert');
   const status = byId('status');
-  status.textContent = message;
-  status.classList.toggle('config__status--error', Boolean(error));
+  status.textContent = '';
+  alert.classList.toggle('ds-c-alert--danger', Boolean(error));
+  alert.hidden = false;
+  setTimeout(function () {
+    status.textContent = message;
+  }, ANNOUNCE_DELAY);
 }
 
 function show(loaded) {
@@ -1583,9 +1586,14 @@ function listen() {
   ['top', 'bottom'].forEach(function (id) {
     byId(id).addEventListener('change', showReadings);
   });
+  byId('close').setAttribute('aria-label', text.close);
+  byId('close').addEventListener('click', function () {
+    byId('alert').hidden = true;
+  });
   byId('form').addEventListener('submit', function (event) {
     event.preventDefault();
-    showStatus(text.saving);
+    byId('alert').hidden = true;
+    byId('save').disabled = true;
     const settings = {
       background: colorOf('background'),
       digits: colorOf('digits'),
@@ -1594,10 +1602,12 @@ function listen() {
     };
     Pebble.sendMessage('pkjs', { type: 'save', settings: settings }).then(
       function (result) {
+        byId('save').disabled = false;
         if (result && result.saved) showStatus(text.saved);
         else showStatus(text.failed, true);
       },
       function () {
+        byId('save').disabled = false;
         showStatus(text.failed, true);
       },
     );

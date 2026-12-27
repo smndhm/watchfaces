@@ -56,8 +56,11 @@
           </fieldset>
 
           <div class="ds-l-stack">
-            <button class="ds-c-button" type="submit" data-text="save"></button>
-            <p class="config__status" id="status" role="status"></p>
+            <button class="ds-c-button" id="save" type="submit" data-text="save"></button>
+            <div class="ds-c-alert" id="alert" hidden>
+              <p class="ds-c-alert__text"><span id="status" role="status"></span></p>
+              <button class="ds-c-button ds-c-button--ghost ds-c-alert__close" id="close" type="button">×</button>
+            </div>
           </div>
         </form>
       </main>

@@ -59,13 +59,3 @@
   outline: var(--ds-b-outline-focus);
   outline-offset: var(--ds-b-outline-offset-focus);
 }
-
-/* Its line kept, so that the button doesn't move when it says something */
-.config__status {
-  min-block-size: var(--ds-b-size-24);
-  margin: 0;
-}
-
-.config__status--error {
-  color: var(--ds-b-color-danger);
-}
