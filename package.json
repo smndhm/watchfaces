@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "prettier . --check && oxlint && stylelint \"**/*.css\" && dev-config sync --check",
     "lint:fix": "prettier . --write && oxlint --fix && stylelint \"**/*.css\" --fix",
-    "test": "python3 lslt/pebble/generate.py --check && python3 lslt/wear-os/generate.py --check",
+    "test": "python3 lslt/pebble/generate.py --check && node lslt/pebble/config/build.mjs --check && python3 lslt/wear-os/generate.py --check",
     "check-versions": "syncpack lint",
     "prepare": "dev-config hooks"
   },

@@ -38,6 +38,7 @@
       "configurable",
       "health"
     ],
+    "configPage": "src/config.html",
     "resources": {
       "media": []
     },

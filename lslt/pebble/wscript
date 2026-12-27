@@ -3,7 +3,9 @@
 #
 # Feel free to customize this to your needs.
 #
+import json
 import os.path
+import zipfile
 
 top = '.'
 out = 'build'
@@ -58,3 +60,27 @@ def build(ctx):
                                          'src/pkjs/**/*.json',
                                          'src/common/**/*.js']),
                    js_entry_file='src/pkjs/index.js')
+    ctx.add_post_fun(add_config_page)
+
+
+def add_config_page(ctx):
+    """
+    The watch face's settings page (src/config.html, which config/build.mjs
+    builds), in the pbw: the SDK bundles no file but the app's own, and a
+    Pebble app with plugins opens it from there, as the appinfo's configPage
+    names it.
+    """
+    page = 'src/config.html'
+    pbw = os.path.join(ctx.out_dir, os.path.basename(ctx.path.abspath()) + '.pbw')
+    if not os.path.exists(pbw):
+        return
+    with zipfile.ZipFile(pbw) as bundle:
+        appinfo = json.loads(bundle.read('appinfo.json'))
+        entries = [(info, bundle.read(info)) for info in bundle.infolist()
+                   if info.filename not in ('appinfo.json', page)]
+    appinfo['configPage'] = page
+    with zipfile.ZipFile(pbw, 'w', zipfile.ZIP_DEFLATED) as bundle:
+        bundle.writestr('appinfo.json', json.dumps(appinfo, indent=2))
+        for info, data in entries:
+            bundle.writestr(info, data)
+        bundle.write(os.path.join(ctx.path.abspath(), page), page)

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LSLT</title>
+    <!-- styles -->
+  </head>
+  <body>
+    <div class="ds-l-page">
+      <main class="ds-l-page__main">
+        <form class="ds-l-stack" id="form" hidden>
+          <h1 id="title"></h1>
+
+          <fieldset class="ds-l-stack" id="colors">
+            <legend class="config__legend" data-text="colors"></legend>
+            <div class="ds-c-field">
+              <label class="ds-c-field__label" for="preset" data-text="preset"></label>
+              <select class="ds-c-field__control" id="preset"></select>
+            </div>
+            <div class="ds-c-field">
+              <label class="ds-c-field__label" for="background" data-text="background"></label>
+              <input class="ds-c-field__control config__color" id="background" type="color" />
+            </div>
+            <div class="ds-c-field">
+              <label class="ds-c-field__label" for="digits" data-text="digits"></label>
+              <input class="ds-c-field__control config__color" id="digits" type="color" />
+            </div>
+            <p class="config__note ds-u-text-muted"><small data-text="rounded"></small></p>
+          </fieldset>
+
+          <p class="ds-u-text-muted" id="blackAndWhite" data-text="blackAndWhite" hidden></p>
+
+          <fieldset class="ds-l-stack" id="infos" hidden>
+            <legend class="config__legend" data-text="infos"></legend>
+            <p class="config__note ds-u-text-muted"><small data-text="where"></small></p>
+            <div class="ds-c-checkbox">
+              <input class="ds-c-checkbox__control" id="top" type="checkbox" aria-describedby="top-reading" />
+              <label class="ds-c-checkbox__label" for="top" data-text="top"></label>
+              <p class="ds-c-checkbox__description config__note" id="top-reading" hidden><small></small></p>
+            </div>
+            <div class="ds-c-checkbox">
+              <input class="ds-c-checkbox__control" id="bottom" type="checkbox" aria-describedby="bottom-reading" />
+              <label class="ds-c-checkbox__label" for="bottom" data-text="bottom"></label>
+              <p class="ds-c-checkbox__description config__note" id="bottom-reading" hidden><small></small></p>
+            </div>
+          </fieldset>
+
+          <div class="ds-l-stack">
+            <button class="ds-c-button" type="submit" data-text="save"></button>
+            <p class="config__status" id="status" role="status"></p>
+          </div>
+        </form>
+      </main>
+    </div>
+    <!-- script -->
+  </body>
+</html>

@@ -1,0 +1,33 @@
+/* LSLT's settings page: what the design system doesn't give it. */
+
+/* A group's question, as a heading of the page */
+.config__legend {
+  padding: 0;
+  margin-block-end: var(--ds-b-size-8);
+  font-family: var(--ds-b-font-family-heading);
+  font-size: var(--ds-b-size-20);
+  font-weight: 700;
+  line-height: var(--ds-b-size-32);
+}
+
+/* A note in small print, its line as small as its text */
+.config__note {
+  line-height: var(--ds-b-size-16);
+}
+
+/* A color picker as high as a select */
+.config__color {
+  block-size: var(--ds-b-size-48);
+  padding: var(--ds-b-size-4);
+  cursor: pointer;
+}
+
+/* Its line kept, so that the button doesn't move when it says something */
+.config__status {
+  min-block-size: var(--ds-b-size-24);
+  margin: 0;
+}
+
+.config__status--error {
+  color: var(--ds-b-color-danger);
+}

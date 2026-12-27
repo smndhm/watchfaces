@@ -1,6 +1,8 @@
 pnpm-lock.yaml
 # Generated: lslt/wear-os/generate.py writes them, and checks them as it writes them
 lslt/wear-os/src/main/res/
+# Built by lslt/pebble/config/build.mjs, with the design system inside
+lslt/pebble/src/config.html
 # Built or copied by the workflows
 **/build/
 site/ds/
