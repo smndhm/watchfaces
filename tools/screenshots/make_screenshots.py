@@ -174,6 +174,11 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
             pebble = emu.connect_emulator(platform)
             from pebble_tool.commands.install import ToolAppInstaller
             ToolAppInstaller(pebble, pbw_path, quiet=True).install()
+            if os.environ.get('SCREENSHOT_LOGS'):
+                # The app's logs, to debug a screenshot
+                from libpebble2.protocol.logs import AppLogMessage, AppLogShippingControl
+                pebble.register_endpoint(AppLogMessage, lambda packet: print(f'    log {packet.filename}:{packet.line_number} {packet.message}'))
+                pebble.send_packet(AppLogShippingControl(enable=True))
             time.sleep(3.0)
             emu.set_24h(pebble)
 
