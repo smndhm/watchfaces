@@ -201,6 +201,10 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
                     emu.set_quick_view(pebble, shot['quick_view'])
 
                 emu.set_time(pebble, *t)
+                if msg and shot.get('resend'):
+                    # Once more, right before the screenshot: the
+                    # emulator's phone may send its own readings late
+                    emu.send_appmessage(pebble, app_uuid, msg)
 
                 image = emu.take_screenshot(pebble)
                 out_path = os.path.join(out_dir, platform, f'{slug}.png')
