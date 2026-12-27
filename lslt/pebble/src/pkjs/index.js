@@ -20,7 +20,7 @@ const TEXT = {
     top: 'Above the time',
     bottom: 'Below the time',
     complicationNone: 'no reading for now',
-    complicationWhere: 'Pebble complications are chosen in the Pebble app: Settings, Plugins, Complications.',
+    complicationWhere: 'Pebble complications are chosen in Settings, Plugins, Complications.',
     save: 'Save',
   },
   fr: {
@@ -34,7 +34,7 @@ const TEXT = {
     top: "Au-dessus de l'heure",
     bottom: "Au-dessous de l'heure",
     complicationNone: 'aucune donnée pour l’instant',
-    complicationWhere: 'Les complications Pebble se choisissent dans l’app Pebble : Réglages, Plugins, Complications.',
+    complicationWhere: 'Les complications Pebble se choisissent dans Réglages, Plugins, Complications.',
     save: 'Enregistrer',
   },
 };
