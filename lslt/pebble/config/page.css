@@ -15,11 +15,49 @@
   line-height: var(--ds-b-size-16);
 }
 
-/* A color picker as high as a select */
-.config__color {
-  block-size: var(--ds-b-size-48);
-  padding: var(--ds-b-size-4);
+/* A color's summary: its name, then its color */
+.config__summary {
+  font-weight: 600;
+}
+
+.config__current {
+  display: inline-block;
+  inline-size: var(--ds-b-size-24);
+  block-size: var(--ds-b-size-24);
+  margin-inline-start: var(--ds-b-size-8);
+  overflow: hidden;
+  vertical-align: middle;
+  color: transparent;
+  background: var(--config-swatch);
+  border: var(--ds-b-size-border-1) solid var(--ds-b-color-border-control);
+  border-radius: var(--ds-b-size-radius-small);
+}
+
+/* The 64 colors of a Pebble, in rows of swatches */
+.config__palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-b-size-8);
+  padding-block: var(--ds-b-size-12);
+}
+
+.config__swatch {
+  inline-size: var(--ds-b-size-32);
+  block-size: var(--ds-b-size-32);
   cursor: pointer;
+  background: var(--config-swatch);
+  border: var(--ds-b-size-border-1) solid var(--ds-b-color-border-control);
+  border-radius: var(--ds-b-size-radius-small);
+}
+
+.config__swatch-input:checked + .config__swatch {
+  outline: var(--ds-b-size-border-4) solid var(--ds-b-color-primary);
+  outline-offset: var(--ds-b-size-border-2);
+}
+
+.config__swatch-input:focus-visible + .config__swatch {
+  outline: var(--ds-b-outline-focus);
+  outline-offset: var(--ds-b-outline-offset-focus);
 }
 
 /* Its line kept, so that the button doesn't move when it says something */

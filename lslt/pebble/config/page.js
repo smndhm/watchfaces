@@ -12,7 +12,6 @@ const TEXT = {
     custom: 'Custom',
     background: 'Background',
     digits: 'Digits',
-    rounded: 'Colors are rounded to the 64 the watch shows.',
     blackAndWhite: 'This watch shows LSLT in black and white.',
     infos: 'Infos',
     where: 'Pebble complications are chosen in Settings, Plugins, Complications.',
@@ -31,7 +30,6 @@ const TEXT = {
     custom: 'Personnalisé',
     background: 'Fond',
     digits: 'Chiffres',
-    rounded: 'Les couleurs sont arrondies aux 64 que la montre affiche.',
     blackAndWhite: 'Cette montre affiche LSLT en noir et blanc.',
     infos: 'Infos',
     where: 'Les complications Pebble se choisissent dans Réglages, Plugins, Complications.',
@@ -68,11 +66,81 @@ function pebbleColor(value) {
 }
 
 function toHex(value) {
-  return '#' + value.toString(16).padStart(6, '0');
+  return '#' + value.toString(16).padStart(6, '0').toUpperCase();
 }
 
-function fromHex(hex) {
-  return parseInt(hex.slice(1), 16);
+/** A color's place in the palette: grays first, then by hue, then lightness. */
+function colorOrder(color) {
+  const r = (color >> 16) & 0xff;
+  const g = (color >> 8) & 0xff;
+  const b = color & 0xff;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max === min) return [-1, max];
+  let hue;
+  if (max === r) hue = ((g - b) / (max - min) + 6) % 6;
+  else if (max === g) hue = (b - r) / (max - min) + 2;
+  else hue = (r - g) / (max - min) + 4;
+  return [hue, max + min];
+}
+
+/** The 64 colors of a Pebble, grays first, then by hue and lightness. */
+function palette() {
+  const colors = [];
+  LEVELS.forEach(function (red) {
+    LEVELS.forEach(function (green) {
+      LEVELS.forEach(function (blue) {
+        colors.push((red << 16) | (green << 8) | blue);
+      });
+    });
+  });
+  return colors.toSorted(function (a, b) {
+    const oa = colorOrder(a);
+    const ob = colorOrder(b);
+    return oa[0] - ob[0] || oa[1] - ob[1];
+  });
+}
+
+/** A palette's 64 colors, as radio buttons, each a swatch named by its hex code. */
+function showPalette(id) {
+  const fieldset = byId(id);
+  palette().forEach(function (color) {
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = id;
+    input.value = String(color);
+    input.id = id + '-' + color;
+    input.className = 'config__swatch-input ds-u-visually-hidden';
+    const label = document.createElement('label');
+    label.htmlFor = input.id;
+    label.className = 'config__swatch';
+    label.style.setProperty('--config-swatch', toHex(color));
+    const name = document.createElement('span');
+    name.className = 'ds-u-visually-hidden';
+    name.textContent = toHex(color);
+    label.append(name);
+    fieldset.append(input, label);
+  });
+}
+
+/** The color a palette has chosen. */
+function colorOf(id) {
+  const checked = document.querySelector('input[name="' + id + '"]:checked');
+  return checked ? Number(checked.value) : 0;
+}
+
+/** Chooses a color in a palette, and shows it in its summary. */
+function choose(id, color) {
+  const value = pebbleColor(color);
+  const input = byId(id + '-' + value);
+  if (input) input.checked = true;
+  showCurrent(id);
+}
+
+function showCurrent(id) {
+  const current = byId(id + '-current');
+  current.style.setProperty('--config-swatch', toHex(colorOf(id)));
+  current.textContent = toHex(colorOf(id));
 }
 
 function showTexts() {
@@ -94,8 +162,8 @@ function showPresets() {
 
 /** The preset of the colors chosen, or custom. */
 function matchingPreset() {
-  const background = fromHex(byId('background').value);
-  const digits = fromHex(byId('digits').value);
+  const background = colorOf('background');
+  const digits = colorOf('digits');
   const index = state.presets.findIndex(function (preset) {
     return preset.background === background && preset.digits === digits;
   });
@@ -132,8 +200,10 @@ function show(loaded) {
   byId('blackAndWhite').hidden = state.color;
   if (state.color) {
     showPresets();
-    byId('background').value = toHex(state.settings.background);
-    byId('digits').value = toHex(state.settings.digits);
+    showPalette('background');
+    showPalette('digits');
+    choose('background', state.settings.background);
+    choose('digits', state.settings.digits);
     byId('preset').value = matchingPreset();
   }
 
@@ -148,12 +218,12 @@ function listen() {
   byId('preset').addEventListener('change', function (event) {
     const preset = state.presets[event.target.value];
     if (!preset) return;
-    byId('background').value = toHex(preset.background);
-    byId('digits').value = toHex(preset.digits);
+    choose('background', preset.background);
+    choose('digits', preset.digits);
   });
   ['background', 'digits'].forEach(function (id) {
-    byId(id).addEventListener('change', function (event) {
-      event.target.value = toHex(pebbleColor(fromHex(event.target.value)));
+    byId(id).addEventListener('change', function () {
+      showCurrent(id);
       byId('preset').value = matchingPreset();
     });
   });
@@ -164,8 +234,8 @@ function listen() {
     event.preventDefault();
     showStatus(text.saving);
     const settings = {
-      background: pebbleColor(fromHex(byId('background').value)),
-      digits: pebbleColor(fromHex(byId('digits').value)),
+      background: colorOf('background'),
+      digits: colorOf('digits'),
       top: byId('top').checked,
       bottom: byId('bottom').checked,
     };
