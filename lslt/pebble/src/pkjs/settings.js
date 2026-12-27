@@ -16,7 +16,9 @@ const INFO_COMPLICATION = 4;
 function stored() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE)) || {};
-  } catch {
+  } catch (error) {
+    // The SDK's webpack needs the binding
+    console.log('[LSLT settings] ' + error);
     return {};
   }
 }
