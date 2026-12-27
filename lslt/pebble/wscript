@@ -37,6 +37,8 @@ def build(ctx):
         if os.environ.get('LSLT_DEMO_STEPS'):
             ctx.env.append_value('DEFINES', 'LSLT_DEMO_STEPS=' + str(int(os.environ['LSLT_DEMO_STEPS'])))
         # For screenshots only: a language, as the emulator's firmware is in English
+        if os.environ.get('LSLT_DEBUG_LOGS'):
+            ctx.env.append_value('DEFINES', 'LSLT_DEBUG_LOGS=1')
         if os.environ.get('LSLT_DEMO_LOCALE'):
             ctx.env.append_value('DEFINES', 'LSLT_DEMO_LOCALE="{}"'.format(os.environ['LSLT_DEMO_LOCALE'].replace('"', '')))
         app_elf = '{}/pebble-app.elf'.format(ctx.env.BUILD_DIR)
