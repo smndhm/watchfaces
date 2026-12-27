@@ -18,6 +18,10 @@ const TEXT = {
     steps: 'Steps',
     battery: 'Battery',
     complication: 'Pebble complication',
+    complicationAbove: 'Above the time',
+    complicationBelow: 'Below the time',
+    complicationNone: 'no reading for now',
+    complicationWhere: 'To choose the Pebble complications and their order: Pebble app, Settings, Plugins, Complications.',
     save: 'Save',
   },
   fr: {
@@ -35,6 +39,10 @@ const TEXT = {
     steps: 'Pas',
     battery: 'Batterie',
     complication: 'Complication Pebble',
+    complicationAbove: "Au-dessus de l'heure",
+    complicationBelow: "Au-dessous de l'heure",
+    complicationNone: 'aucune donnée pour l’instant',
+    complicationWhere: 'Pour choisir les complications Pebble et leur ordre : app Pebble, Réglages, Plugins, Complications.',
     save: 'Enregistrer',
   },
 };
@@ -118,6 +126,9 @@ function config(language, platform) {
           defaultValue: '0',
           options: infoOptions(text, platform),
         },
+        // Which Pebble complication each slot shows, and where to change them:
+        // filled in by the page, shown when a slot shows one
+        { type: 'text', id: 'complications', defaultValue: '' },
       ],
     },
     { type: 'submit', defaultValue: text.save },
@@ -129,7 +140,52 @@ function config(language, platform) {
 // custom. The page opens on the preset of the saved colors, or on custom.
 function linkPresetAndColors() {
   const clayConfig = this;
+  // Under the infos, which Pebble complication each slot set to one shows,
+  // the first readable reading in the first, the next in the other, as the
+  // phone sends them, and where to change them. Everything it uses is in
+  // here: Clay sends this function to the page as its text.
+  function showComplications() {
+    const item = clayConfig.getItemById('complications');
+    const top = clayConfig.getItemByMessageKey('TOP_INFO');
+    const bottom = clayConfig.getItemByMessageKey('BOTTOM_INFO');
+    const data = clayConfig.meta.userData.complications;
+    if (!item || !top || !bottom || !data) return;
+
+    // oxlint-disable-next-line unicorn/consistent-function-scoping -- the page only gets this function's text
+    function escape(value) {
+      return String(value).replace(/[&<>"]/g, function (character) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character];
+      });
+    }
+
+    function update() {
+      const slots = [
+        { select: top, name: data.above },
+        { select: bottom, name: data.below },
+      ];
+      const lines = [];
+      let next = 0;
+      slots.forEach(function (slot) {
+        if (slot.select.get() !== '4') return;
+        const reading = data.readings[next++];
+        const shown = reading ? escape(reading.label) + ' (' + escape(reading.text) + ')' : escape(data.none);
+        lines.push(escape(slot.name) + escape(data.separator) + shown);
+      });
+      if (!lines.length) {
+        item.hide();
+        return;
+      }
+      item.set(lines.join('<br>') + '<div class="description">' + escape(data.where) + '</div>');
+      item.show();
+    }
+
+    top.on('change', update);
+    bottom.on('change', update);
+    update();
+  }
+
   clayConfig.on(clayConfig.EVENTS.AFTER_BUILD, function () {
+    showComplications();
     const preset = clayConfig.getItemById('preset');
     const background = clayConfig.getItemByMessageKey('BGCOLOR');
     const digits = clayConfig.getItemByMessageKey('FGCOLOR');
@@ -169,7 +225,9 @@ const clay = new Clay(config('en', null), linkPresetAndColors, {
 
 Pebble.addEventListener('showConfiguration', function () {
   const watch = Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : null;
-  clay.config = config(watch && watch.language.startsWith('fr') ? 'fr' : 'en', watch ? watch.platform : null);
+  const language = watch && watch.language.startsWith('fr') ? 'fr' : 'en';
+  const text = TEXT[language];
+  clay.config = config(language, watch ? watch.platform : null);
   // What Clay sets itself when it handles the events, and the presets' colors
   // for the page: the watch tells which items its capabilities show.
   clay.meta = {
@@ -180,6 +238,16 @@ Pebble.addEventListener('showConfiguration', function () {
       colors: presets.map(function (preset) {
         return [preset.background, preset.digits];
       }),
+      complications: complications.available()
+        ? {
+            readings: complications.readable(),
+            above: text.complicationAbove,
+            below: text.complicationBelow,
+            none: text.complicationNone,
+            where: text.complicationWhere,
+            separator: language === 'fr' ? ' : ' : ': ',
+          }
+        : null,
     },
   };
   Pebble.openURL(clay.generateUrl());

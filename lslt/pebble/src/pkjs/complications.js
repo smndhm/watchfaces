@@ -180,4 +180,24 @@ function onSlots(mask) {
   update();
 }
 
-module.exports = { available: available, start: start, onSlots: onSlots };
+/**
+ * The readings that have a text now, in the user's order, for the settings
+ * page to say which one each slot shows: { label, text }, the label being the
+ * reading's property as a title (Temperature, Battery level).
+ */
+function readableReadings() {
+  const now = Date.now();
+  return readings
+    .filter(function (reading) {
+      return fresh(values[reading.key], now);
+    })
+    .map(function (reading) {
+      const words = reading.property
+        .replace(/[_-]+/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .toLowerCase();
+      return { label: words.charAt(0).toUpperCase() + words.slice(1), text: values[reading.key].text };
+    });
+}
+
+module.exports = { available: available, start: start, onSlots: onSlots, readable: readableReadings };
