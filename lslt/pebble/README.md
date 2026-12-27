@@ -29,7 +29,12 @@ The watch receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP
 | ![](screenshots/infos/basalt/4-date-steps-thin.png) | ![](screenshots/infos/basalt/6-steps-battery-mid.png) | ![](screenshots/infos/basalt/7-quick-view.png) |
 | ![](screenshots/infos/chalk/4-date-steps-thin.png)  | ![](screenshots/infos/chalk/6-steps-battery-mid.png)  | ![](screenshots/infos/chalk/7-quick-view.png)  |
 
-The watch face reads and draws them itself, as Pebble has no complications:
+| Two Pebble complications                        | A long text                                      | Date and complication                                             |
+| ----------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
+| ![](screenshots/complications/basalt/2-two.png) | ![](screenshots/complications/basalt/3-long.png) | ![](screenshots/complications/basalt/4-date-and-complication.png) |
+| ![](screenshots/complications/gabbro/2-two.png) | ![](screenshots/complications/gabbro/3-long.png) | ![](screenshots/complications/gabbro/4-date-and-complication.png) |
+
+The watch face reads and draws them itself, or shows the Pebble complications of the plugins installed in the Pebble app:
 
 - **Date** — the day, in the watch's language (`strftime`, `%a`), and its number without a zero.
 - **Steps** — today's total, from HealthService (the `health` capability), its thousands grouped as the watch's language writes them: `12 345 pas`, `12,345 steps`. Aplite has no health data: the settings do not offer it there, and the watch face shows nothing where the data is unavailable.
@@ -46,7 +51,7 @@ They are in the digits' color, without a background, in a system font as large a
 
 The watch face is built with `"manifestVersion": 2`, which plugins need, and declares the permissions the plugins' data may need, none of them required: `Health` (steps), `Location` (weather) and `Calendar` (events), each with its reason. Neither `Internet` nor `Notifications`: its JavaScript only reads the plugins and builds the settings page, which Clay makes as a `data:` page that loads nothing from the network, as `manifestVersion` 2 allows.
 
-`screenshots/complications/config.json` lists the complications' screenshots, their texts sent to the watch as its JavaScript would, as the emulator has no plugins.
+`screenshots/complications/config.json` lists the complications' screenshots. The emulator's phone runs the watch face's JavaScript with demonstration plugins, whose readings it sends to the watch (18°C, 87%); the screenshot tool sends the shots' own texts again once it has (`"resend": true`). A text too long for its slot ends in an ellipsis, within the circle on a round watch.
 
 ## Presets
 
