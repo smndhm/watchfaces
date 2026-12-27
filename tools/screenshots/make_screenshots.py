@@ -21,6 +21,7 @@ Config format (JSON):
   Global appmessage (color_appmessage only sent to color platforms; platforms overrides per-platform):
     {
       "appmessage": {"KEY": value},
+      "resend": true,   (sends each shot's message again once the phone's JS has answered)
       "color_appmessage": {"BGCOLOR": 0, "FGCOLOR": 16777215},
       "platforms": { "chalk": { "appmessage": {"BGCOLOR": 0, "FGCOLOR": 65535} } },
       "shots": [{"slug": "thin", "time": [0,0,0]}, ...]
@@ -78,6 +79,10 @@ def resolve_msg(raw_msg, msg_keys):
     result = {}
     for k, v in raw_msg.items():
         int_key = msg_keys[k] if isinstance(k, str) else int(k)
+        if isinstance(v, str) and not v.startswith('0x'):
+            # A text, such as a complication's
+            result[int_key] = v
+            continue
         int_val = int(v, 16) if isinstance(v, str) and v.startswith('0x') else int(v)
         result[int_key] = int_val
     return result
@@ -141,6 +146,7 @@ def build_platform_shots(config, msg_keys, platforms):
             shots = [{'slug': s['slug'],
                       'time': tuple(s.get('time', default_time)),
                       'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys),
+                      'resend': config.get('resend', False),
                       **{k: s[k] for k in ('battery', 'quick_view') if k in s}}
                      for s in config.get('shots', [])]
         platform_shots[platform] = shots
@@ -180,6 +186,12 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
 
                 if msg:
                     emu.send_appmessage(pebble, app_uuid, msg)
+                    if shot.get('resend'):
+                        # The emulator's phone JS answers with what it reads
+                        # itself, such as its plugins' complications: the
+                        # shot's message goes again, once it has
+                        time.sleep(8.0)
+                        emu.send_appmessage(pebble, app_uuid, msg)
                 else:
                     time.sleep(0.5)
                 if 'battery' in shot:

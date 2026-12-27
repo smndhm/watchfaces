@@ -1,5 +1,12 @@
 const Clay = require('@rebble/clay');
 const presets = require('./presets');
+const complications = require('./complications');
+const messageKeys = require('message_keys');
+
+// A select's description, which Clay only shows when it isn't empty: the
+// page fills it in when the select shows a Pebble complication, and hides it
+// otherwise
+const COMPLICATION_DESCRIPTION = '<span class="complication"></span>';
 
 const TEXT = {
   en: {
@@ -12,10 +19,8 @@ const TEXT = {
     infos: 'Infos',
     top: 'Above the time',
     bottom: 'Below the time',
-    none: 'Nothing',
-    date: 'Date',
-    steps: 'Steps',
-    battery: 'Battery',
+    complicationNone: 'no reading for now',
+    complicationWhere: 'Pebble complications are chosen in Settings, Plugins, Complications.',
     save: 'Save',
   },
   fr: {
@@ -28,31 +33,16 @@ const TEXT = {
     infos: 'Infos',
     top: "Au-dessus de l'heure",
     bottom: "Au-dessous de l'heure",
-    none: 'Rien',
-    date: 'Date',
-    steps: 'Pas',
-    battery: 'Batterie',
+    complicationNone: 'aucune donnée pour l’instant',
+    complicationWhere: 'Les complications Pebble se choisissent dans Réglages, Plugins, Complications.',
     save: 'Enregistrer',
   },
 };
 
-// The infos an emplacement can show, as the watch numbers them: nothing, the
-// date, the steps, the battery. Aplite counts no steps.
-function infoOptions(text, platform) {
-  return [
-    { label: text.none, value: '0' },
-    { label: text.date, value: '1' },
-    { label: text.steps, value: '2' },
-    { label: text.battery, value: '3' },
-  ].filter(function (option) {
-    return !(option.value === '2' && platform === 'aplite');
-  });
-}
-
 // The settings page, in the watch's language. Color watches get the presets
 // and two color pickers, which the watch reads; black and white ones a note.
 // Then the two infos, above and below the time.
-function config(language, platform) {
+function config(language) {
   const text = TEXT[language];
   return [
     { type: 'heading', defaultValue: 'LSLT' },
@@ -93,28 +83,43 @@ function config(language, platform) {
       capabilities: ['BW'],
       items: [{ type: 'text', defaultValue: text.blackAndWhite }],
     },
-    {
-      type: 'section',
-      items: [
-        { type: 'heading', defaultValue: text.infos },
-        {
-          type: 'select',
-          messageKey: 'TOP_INFO',
-          label: text.top,
-          defaultValue: '0',
-          options: infoOptions(text, platform),
-        },
-        {
-          type: 'select',
-          messageKey: 'BOTTOM_INFO',
-          label: text.bottom,
-          defaultValue: '0',
-          options: infoOptions(text, platform),
-        },
-      ],
-    },
-    { type: 'submit', defaultValue: text.save },
-  ];
+  ].concat(complications.available() ? [infosSection(text)] : [], [{ type: 'submit', defaultValue: text.save }]);
+}
+
+// The infos, above and below the time: a switch each, that shows the next of
+// the Pebble complications chosen in the Pebble app. Offered only with a
+// Pebble app that has plugins.
+function infosSection(text) {
+  return {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: text.infos },
+      // Where the Pebble complications are chosen, once, under the heading
+      {
+        type: 'text',
+        id: 'complicationsWhere',
+        // Clay's description style, small and gray, without its padding,
+        // which only makes sense under a field
+        defaultValue: '<span class="description" style="padding: 0">' + text.complicationWhere + '</span>',
+      },
+      {
+        type: 'toggle',
+        messageKey: 'TOP_INFO',
+        label: text.top,
+        defaultValue: false,
+        // Which Pebble complication it shows: filled in by the page
+        description: COMPLICATION_DESCRIPTION,
+      },
+      {
+        type: 'toggle',
+        messageKey: 'BOTTOM_INFO',
+        label: text.bottom,
+        defaultValue: false,
+        // Which Pebble complication it shows: filled in by the page
+        description: COMPLICATION_DESCRIPTION,
+      },
+    ],
+  };
 }
 
 // Runs in the settings page, where it only knows the presets' colors through
@@ -122,7 +127,48 @@ function config(language, platform) {
 // custom. The page opens on the preset of the saved colors, or on custom.
 function linkPresetAndColors() {
   const clayConfig = this;
+  // Under each info set to a Pebble complication, which one it shows, the
+  // first readable reading in the first, the next in the other, as the phone
+  // sends them, and where to change them. Everything it uses is in
+  // here: Clay sends this function to the page as its text.
+  function showComplications() {
+    const top = clayConfig.getItemByMessageKey('TOP_INFO');
+    const bottom = clayConfig.getItemByMessageKey('BOTTOM_INFO');
+    const data = clayConfig.meta.userData.complications;
+    if (!top || !bottom) return;
+    const where = clayConfig.getItemById('complicationsWhere');
+    if (where && !data) where.hide();
+
+    // oxlint-disable-next-line unicorn/consistent-function-scoping -- the page only gets this function's text
+    function escape(value) {
+      return String(value).replace(/[&<>"]/g, function (character) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character];
+      });
+    }
+
+    function update() {
+      let next = 0;
+      [top, bottom].forEach(function (select) {
+        const description = select.$element[0].querySelector('.description');
+        if (!description) return;
+        if (!data || !select.get()) {
+          description.style.display = 'none';
+          return;
+        }
+        const reading = data.readings[next++];
+        const shown = reading ? escape(reading.label) + ' (' + escape(reading.text) + ')' : escape(data.none);
+        description.innerHTML = shown;
+        description.style.display = '';
+      });
+    }
+
+    top.on('change', update);
+    bottom.on('change', update);
+    update();
+  }
+
   clayConfig.on(clayConfig.EVENTS.AFTER_BUILD, function () {
+    showComplications();
     const preset = clayConfig.getItemById('preset');
     const background = clayConfig.getItemByMessageKey('BGCOLOR');
     const digits = clayConfig.getItemByMessageKey('FGCOLOR');
@@ -156,13 +202,15 @@ function linkPresetAndColors() {
   });
 }
 
-const clay = new Clay(config('en', null), linkPresetAndColors, {
+const clay = new Clay(config('en'), linkPresetAndColors, {
   autoHandleEvents: false,
 });
 
 Pebble.addEventListener('showConfiguration', function () {
   const watch = Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : null;
-  clay.config = config(watch && watch.language.startsWith('fr') ? 'fr' : 'en', watch ? watch.platform : null);
+  const language = watch && watch.language.startsWith('fr') ? 'fr' : 'en';
+  const text = TEXT[language];
+  clay.config = config(language);
   // What Clay sets itself when it handles the events, and the presets' colors
   // for the page: the watch tells which items its capabilities show.
   clay.meta = {
@@ -173,6 +221,12 @@ Pebble.addEventListener('showConfiguration', function () {
       colors: presets.map(function (preset) {
         return [preset.background, preset.digits];
       }),
+      complications: complications.available()
+        ? {
+            readings: complications.readable(),
+            none: text.complicationNone,
+          }
+        : null,
     },
   };
   Pebble.openURL(clay.generateUrl());
@@ -181,5 +235,21 @@ Pebble.addEventListener('showConfiguration', function () {
 Pebble.addEventListener('webviewclosed', function (event) {
   // No response when the page is closed without saving.
   if (!event.response) return;
-  Pebble.sendAppMessage(clay.getSettings(event.response));
+  const settings = clay.getSettings(event.response);
+  // A switch on shows a Pebble complication (4, as the watch numbers the
+  // infos), off nothing; Clay sends it as 1 or 0
+  [messageKeys.TOP_INFO, messageKeys.BOTTOM_INFO].forEach(function (key) {
+    if (settings[key] !== undefined) settings[key] = settings[key] ? 4 : 0;
+  });
+  Pebble.sendAppMessage(settings);
+});
+
+// The Pebble complications, which the phone reads and sends to the watch
+Pebble.addEventListener('ready', function () {
+  complications.start();
+});
+
+Pebble.addEventListener('appmessage', function (event) {
+  const payload = event.payload || {};
+  if (payload.COMP_SLOTS !== undefined) complications.onSlots(payload.COMP_SLOTS);
 });

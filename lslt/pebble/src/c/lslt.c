@@ -14,6 +14,24 @@
 #ifndef MESSAGE_KEY_BOTTOM_INFO
 #define MESSAGE_KEY_BOTTOM_INFO 10003
 #endif
+#ifndef MESSAGE_KEY_COMP_TOP_TEXT
+#define MESSAGE_KEY_COMP_TOP_TEXT 10004
+#endif
+#ifndef MESSAGE_KEY_COMP_BOTTOM_TEXT
+#define MESSAGE_KEY_COMP_BOTTOM_TEXT 10005
+#endif
+#ifndef MESSAGE_KEY_COMP_TOP_EXPIRES
+#define MESSAGE_KEY_COMP_TOP_EXPIRES 10006
+#endif
+#ifndef MESSAGE_KEY_COMP_BOTTOM_EXPIRES
+#define MESSAGE_KEY_COMP_BOTTOM_EXPIRES 10007
+#endif
+#ifndef MESSAGE_KEY_COMP_HELLO
+#define MESSAGE_KEY_COMP_HELLO 10008
+#endif
+#ifndef MESSAGE_KEY_COMP_SLOTS
+#define MESSAGE_KEY_COMP_SLOTS 10009
+#endif
 
 #define MIN2(a, b) ((a) < (b) ? (a) : (b))
 
@@ -63,11 +81,22 @@ static bool s_fg_initialized = false;
 
 // The infos above and below the time, chosen in the settings: nothing by
 // default, which draws the watch face as without them.
-typedef enum { INFO_NONE = 0, INFO_DATE = 1, INFO_STEPS = 2, INFO_BATTERY = 3, INFO_COUNT } InfoKind;
+typedef enum {
+  INFO_NONE = 0, INFO_DATE = 1, INFO_STEPS = 2, INFO_BATTERY = 3,
+  // A Pebble complication: the text of a reading the user picked in the Pebble
+  // app (Settings, Plugins, Complications), which the phone's JS sends
+  INFO_COMPLICATION = 4,
+  INFO_COUNT
+} InfoKind;
 enum { INFO_TOP = 0, INFO_BOTTOM = 1 };
 static InfoKind s_infos[2] = {INFO_NONE, INFO_NONE};
 // Their texts, made again only when what they show changes
-static char s_info_texts[2][24];
+static char s_info_texts[2][32];
+// The complications' texts from the phone, until they expire (0: never), and a
+// count that changes with each, to tell their text is new
+static char s_comp_texts[2][32];
+static time_t s_comp_expires[2];
+static int s_comp_versions[2];
 static int s_info_values[2] = {-1, -1};
 // Where they go: the free space above and below the digits, when there is
 // room for them (not in Timeline Quick View); and the font they are in.
@@ -184,6 +213,9 @@ static int info_value(InfoKind kind) {
     }
     case INFO_BATTERY:
       return battery_state_service_peek().charge_percent;
+    case INFO_COMPLICATION:
+      // Its slot is the info's; nothing once it has expired, the phone gone or not
+      return -1;
     default:
       return -1;
   }
@@ -207,9 +239,15 @@ static void format_grouped(char *text, size_t size, int value) {
   text[out] = '\0';
 }
 
+static int complication_value(int slot) {
+  if (s_comp_texts[slot][0] == '\0') return -1;
+  if (s_comp_expires[slot] != 0 && time(NULL) >= s_comp_expires[slot]) return -1;
+  return s_comp_versions[slot];
+}
+
 static void refresh_info(int slot) {
   InfoKind kind = s_infos[slot];
-  int value = info_value(kind);
+  int value = kind == INFO_COMPLICATION ? complication_value(slot) : info_value(kind);
   if (value == s_info_values[slot]) return;
   s_info_values[slot] = value;
   char *text = s_info_texts[slot];
@@ -225,6 +263,8 @@ static void refresh_info(int slot) {
     char number[16];
     format_grouped(number, sizeof(number), value);
     snprintf(text, size, s_french ? "%s pas" : "%s steps", number);
+  } else if (kind == INFO_COMPLICATION) {
+    snprintf(text, size, "%s", s_comp_texts[slot]);
   } else if (kind == INFO_BATTERY) {
     // A space before the percent sign in French
     snprintf(text, size, s_french ? "%d %%" : "%d%%", value);
@@ -319,6 +359,31 @@ static void custom_layer_update_proc(Layer *layer, GContext *ctx)
 
 static void subscribe_info_services(void);
 
+// Tells the phone's JS which slots show a complication: bit 0 above the time,
+// bit 1 below
+static void send_complication_slots(void) {
+  int mask = (s_infos[INFO_TOP] == INFO_COMPLICATION ? 1 : 0) |
+             (s_infos[INFO_BOTTOM] == INFO_COMPLICATION ? 2 : 0);
+  DictionaryIterator *out;
+  if (app_message_outbox_begin(&out) != APP_MSG_OK) return;
+  dict_write_uint8(out, MESSAGE_KEY_COMP_SLOTS, (uint8_t)mask);
+  app_message_outbox_send();
+}
+
+// A complication's text from the phone, kept until it expires
+static void set_complication_text(int slot, const char *text) {
+  // Cut short on a whole UTF-8 character
+  size_t size = sizeof(s_comp_texts[slot]);
+  size_t length = strlen(text);
+  if (length >= size) {
+    length = size - 1;
+    while (length > 0 && ((unsigned char)text[length] & 0xC0) == 0x80) length--;
+  }
+  memcpy(s_comp_texts[slot], text, length);
+  s_comp_texts[slot][length] = '\0';
+  s_comp_versions[slot]++;
+}
+
 // An info chosen in the settings: kept, and the layout made again for it
 static void set_info(int slot, int value) {
   InfoKind kind = (value > INFO_NONE && value < INFO_COUNT) ? (InfoKind)value : INFO_NONE;
@@ -331,6 +396,7 @@ static void set_info(int slot, int value) {
   s_last_min_digits[0] = s_last_min_digits[1] = -1;
   s_last_hour_interp = s_last_min_interp = -1;
   refresh_infos();
+  send_complication_slots();
   if (s_custom_layer) layer_mark_dirty(s_custom_layer);
 }
 
@@ -354,9 +420,20 @@ static void inbox_received_callback(DictionaryIterator *iter, void *context) {
       // A number, or the text of one from the settings page
       int v = tuple->type == TUPLE_CSTRING ? atoi(tuple->value->cstring) : (int)tuple->value->int32;
       set_info(tuple->key == MESSAGE_KEY_TOP_INFO ? INFO_TOP : INFO_BOTTOM, v);
+    } else if (tuple->key == MESSAGE_KEY_COMP_TOP_TEXT || tuple->key == MESSAGE_KEY_COMP_BOTTOM_TEXT) {
+      int slot = tuple->key == MESSAGE_KEY_COMP_TOP_TEXT ? INFO_TOP : INFO_BOTTOM;
+      set_complication_text(slot, tuple->type == TUPLE_CSTRING ? tuple->value->cstring : "");
+    } else if (tuple->key == MESSAGE_KEY_COMP_TOP_EXPIRES || tuple->key == MESSAGE_KEY_COMP_BOTTOM_EXPIRES) {
+      int slot = tuple->key == MESSAGE_KEY_COMP_TOP_EXPIRES ? INFO_TOP : INFO_BOTTOM;
+      s_comp_expires[slot] = (time_t)tuple->value->int32;
+      s_comp_versions[slot]++;
+    } else if (tuple->key == MESSAGE_KEY_COMP_HELLO) {
+      // The phone's JS has started: it learns which slots it fills
+      send_complication_slots();
     }
     tuple = dict_read_next(iter);
   }
+  refresh_infos();
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
@@ -406,6 +483,19 @@ static void subscribe_info_services(void) {
 static bool infos_chosen(void) {
   return s_infos[INFO_TOP] != INFO_NONE || s_infos[INFO_BOTTOM] != INFO_NONE;
 }
+
+#ifdef PBL_ROUND
+// The width of a circle of this radius, at this distance from its center,
+// less 4 pixels on each side
+static int16_t round_chord(int32_t radius, int32_t distance) {
+  int32_t square = radius * radius - distance * distance;
+  if (square <= 0) return 0;
+  int32_t root = 0;
+  while ((root + 1) * (root + 1) <= square) root++;
+  int32_t width = 2 * root - 8;
+  return (int16_t)(width > 0 ? width : 0);
+}
+#endif
 
 static void recalculate_layout(void) {
   // Calculate base layout dimensions
@@ -492,6 +582,15 @@ static void recalculate_layout(void) {
   int16_t bottom_y = s_screen_height - free_space + 1 + (free_space - 1 - line) / 2 - s_info_font_offset;
   s_info_rects[INFO_TOP] = GRect(0, top_y, s_screen_width, line + s_info_font_offset * 2);
   s_info_rects[INFO_BOTTOM] = GRect(0, bottom_y, s_screen_width, line + s_info_font_offset * 2);
+  #ifdef PBL_ROUND
+  // On a round screen, a text only as wide as the circle at the middle of its
+  // line, so that a long one ends in an ellipsis rather than past the edge
+  int16_t width = round_chord(s_screen_width / 2, s_screen_height / 2 - (top_y + s_info_font_offset + line / 2));
+  s_info_rects[INFO_TOP].origin.x = (s_screen_width - width) / 2;
+  s_info_rects[INFO_TOP].size.w = width;
+  s_info_rects[INFO_BOTTOM].origin.x = (s_screen_width - width) / 2;
+  s_info_rects[INFO_BOTTOM].size.w = width;
+  #endif
 }
 
 static void window_load(Window *window) {

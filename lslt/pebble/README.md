@@ -18,9 +18,9 @@ Each digit transitions from thin to bold as time progresses:
 
 - **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
 - **Background** and **Digits** — any Pebble color. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
-- **Above the time** and **Below the time** — an info for each: nothing (by default), the date, the steps or the battery.
+- **Above the time** and **Below the time** — a switch each, off by default: on, it shows a Pebble complication, the next of those chosen in the Pebble app (Settings, Plugins, Complications). Offered with a Pebble app that has plugins; under the Infos heading, a note says where they are chosen, and under each switch that is on, the page says which reading it shows, with its current text. Saving sends `4` for a switch on, `0` for off, as the watch numbers the infos.
 
-The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
+The watch receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white. The settings page is in French when the watch is, in English otherwise.
 
 ## Infos
 
@@ -29,17 +29,31 @@ The watch only receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos 
 | ![](screenshots/infos/basalt/4-date-steps-thin.png) | ![](screenshots/infos/basalt/6-steps-battery-mid.png) | ![](screenshots/infos/basalt/7-quick-view.png) |
 | ![](screenshots/infos/chalk/4-date-steps-thin.png)  | ![](screenshots/infos/chalk/6-steps-battery-mid.png)  | ![](screenshots/infos/chalk/7-quick-view.png)  |
 
-The watch face reads and draws them itself, as Pebble has no complications:
+| Two Pebble complications                        | A long text                                      | Date and complication                                             |
+| ----------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
+| ![](screenshots/complications/basalt/2-two.png) | ![](screenshots/complications/basalt/3-long.png) | ![](screenshots/complications/basalt/4-date-and-complication.png) |
+| ![](screenshots/complications/gabbro/2-two.png) | ![](screenshots/complications/gabbro/3-long.png) | ![](screenshots/complications/gabbro/4-date-and-complication.png) |
+
+The watch face reads and draws them itself, or shows the Pebble complications of the plugins installed in the Pebble app:
+
+The settings no longer offer the date, the steps and the battery, which the plugins can provide as complications; the watch still draws them for a choice saved by an earlier version (`1`, `2`, `3`), until the settings are saved again.
 
 - **Date** — the day, in the watch's language (`strftime`, `%a`), and its number without a zero.
 - **Steps** — today's total, from HealthService (the `health` capability), its thousands grouped as the watch's language writes them: `12 345 pas`, `12,345 steps`. Aplite has no health data: the settings do not offer it there, and the watch face shows nothing where the data is unavailable.
 - **Battery** — its percent, from the battery state service: `42 %` in French, `42%` in English.
+- **Pebble complication** — a reading from the plugins installed in the Pebble app, among those the user picked there (Settings, Plugins, Complications), read by the watch face's JavaScript on the phone (`preferences/complications`, then each source with `Pebble.subscribeToSource`). The first reading with a short text goes to the first slot that shows a complication, the next one to the other; a reading without a short text, in error or whose permission is refused is skipped. The phone sends each slot's text (`COMP_TOP_TEXT`, `COMP_BOTTOM_TEXT`) only when it changes, with the time it expires (`COMP_TOP_EXPIRES`, `COMP_BOTTOM_EXPIRES`, from `validUntilMs`), which the watch checks every minute, so that it clears it even with the phone gone. When its JavaScript starts, it asks the watch which slots show one (`COMP_HELLO`, answered by `COMP_SLOTS`). Without plugins, or without data, the slot stays empty.
 
 Pebble's C library only follows the watch's language for `strftime`: `setlocale` changes `LC_ALL` and `LC_TIME` only, and `localeconv()` groups no digits, so the watch face writes those rules itself.
 
 They are in the digits' color, without a background, in a system font as large as the free space above and below the digits allows: Gothic 14 on 144 × 168 watches, 18 on emery and chalk, 24 on gabbro. On round watches, that space is there already; on rectangular ones, the digits shrink just enough to leave a line above and below them, 17 pixels high (22 on emery), only when an info is shown, the time staying centered. With nothing chosen, the layout is the same as without infos, to the pixel. In Timeline Quick View, the infos are hidden and the time keeps its layout. Their texts are only made again when what they show changes: the date and the steps once a minute, the battery when its state changes; the watch face only subscribes to the services its infos read.
 
 `screenshots/infos/config.json` lists their screenshots, which the Pebble workflow takes with a build counting 12,345 steps (`LSLT_DEMO_STEPS`, for the emulator, which counts none), and shows in its log.
+
+### Permissions
+
+The watch face is built with `"manifestVersion": 2`, which plugins need, and declares the permissions the plugins' data may need, none of them required: `Health` (steps), `Location` (weather) and `Calendar` (events), each with its reason. Neither `Internet` nor `Notifications`: its JavaScript only reads the plugins and builds the settings page, which Clay makes as a `data:` page that loads nothing from the network, as `manifestVersion` 2 allows.
+
+`screenshots/complications/config.json` lists the complications' screenshots. The emulator's phone runs the watch face's JavaScript with demonstration plugins, whose readings it sends to the watch (18°C, 87%); the screenshot tool sends the shots' own texts again once it has (`"resend": true`). A text too long for its slot ends in an ellipsis, within the circle on a round watch.
 
 ## Presets
 
