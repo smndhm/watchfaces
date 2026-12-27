@@ -19,6 +19,7 @@
     "displayName": "LSLT",
     "uuid": "bd0ddcf5-d9e4-4e4c-9906-e5e41acc1e01",
     "appStoreId": "69372f6797c9a200096af59e",
+    "manifestVersion": 2,
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
@@ -44,7 +45,30 @@
       "BGCOLOR",
       "FGCOLOR",
       "TOP_INFO",
-      "BOTTOM_INFO"
+      "BOTTOM_INFO",
+      "COMP_TOP_TEXT",
+      "COMP_BOTTOM_TEXT",
+      "COMP_TOP_EXPIRES",
+      "COMP_BOTTOM_EXPIRES",
+      "COMP_HELLO",
+      "COMP_SLOTS"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Health",
+        "reason": "To show your steps from a Pebble complication, if you pick one",
+        "required": false
+      },
+      {
+        "name": "Location",
+        "reason": "To show the weather where you are from a Pebble complication, if you pick one",
+        "required": false
+      },
+      {
+        "name": "Calendar",
+        "reason": "To show your next event from a Pebble complication, if you pick one",
+        "required": false
+      }
     ]
   },
   "dependencies": {

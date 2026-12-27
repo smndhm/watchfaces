@@ -1,5 +1,6 @@
 const Clay = require('@rebble/clay');
 const presets = require('./presets');
+const complications = require('./complications');
 
 const TEXT = {
   en: {
@@ -16,6 +17,7 @@ const TEXT = {
     date: 'Date',
     steps: 'Steps',
     battery: 'Battery',
+    complication: 'Pebble complication',
     save: 'Save',
   },
   fr: {
@@ -32,20 +34,25 @@ const TEXT = {
     date: 'Date',
     steps: 'Pas',
     battery: 'Batterie',
+    complication: 'Complication Pebble',
     save: 'Enregistrer',
   },
 };
 
 // The infos an emplacement can show, as the watch numbers them: nothing, the
-// date, the steps, the battery. Aplite counts no steps.
+// date, the steps, the battery, a Pebble complication. Aplite counts no steps,
+// and a Pebble app without plugins has no complications.
 function infoOptions(text, platform) {
   return [
     { label: text.none, value: '0' },
     { label: text.date, value: '1' },
     { label: text.steps, value: '2' },
     { label: text.battery, value: '3' },
+    { label: text.complication, value: '4' },
   ].filter(function (option) {
-    return !(option.value === '2' && platform === 'aplite');
+    if (option.value === '2' && platform === 'aplite') return false;
+    if (option.value === '4' && !complications.available()) return false;
+    return true;
   });
 }
 
@@ -182,4 +189,14 @@ Pebble.addEventListener('webviewclosed', function (event) {
   // No response when the page is closed without saving.
   if (!event.response) return;
   Pebble.sendAppMessage(clay.getSettings(event.response));
+});
+
+// The Pebble complications, which the phone reads and sends to the watch
+Pebble.addEventListener('ready', function () {
+  complications.start();
+});
+
+Pebble.addEventListener('appmessage', function (event) {
+  const payload = event.payload || {};
+  if (payload.COMP_SLOTS !== undefined) complications.onSlots(payload.COMP_SLOTS);
 });

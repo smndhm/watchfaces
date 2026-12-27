@@ -78,6 +78,10 @@ def resolve_msg(raw_msg, msg_keys):
     result = {}
     for k, v in raw_msg.items():
         int_key = msg_keys[k] if isinstance(k, str) else int(k)
+        if isinstance(v, str) and not v.startswith('0x'):
+            # A text, such as a complication's
+            result[int_key] = v
+            continue
         int_val = int(v, 16) if isinstance(v, str) and v.startswith('0x') else int(v)
         result[int_key] = int_val
     return result

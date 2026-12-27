@@ -45,7 +45,7 @@ jobs:
       - name: Take the screenshots in the emulator
         run: |
           # The platforms' screenshots, not the store's nor the infos'
-          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store ! -name infos ! -name infos-fr -exec rm -rf {} +
+          find screenshots -mindepth 1 -maxdepth 1 -type d ! -name store ! -name infos ! -name infos-fr ! -name complications -exec rm -rf {} +
           xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
             ../../tools/screenshots/make_screenshots.py screenshots/config.json
           uv run --no-project --with pillow python ../../tools/screenshots/make_grid.py screenshots/
@@ -76,6 +76,11 @@ jobs:
           echo "infos-fr-screenshots.tar.gz base64:" && tar -cz screenshots/infos-fr | base64 -w0 && echo
           # The watch face's own build again, without the demo step count
           pebble build
+          # The Pebble complications, their texts sent as the phone's JS would
+          find screenshots/complications -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          xvfb-run -a "$(uv tool dir)/pebble-tool/bin/python" \
+            ../../tools/screenshots/make_screenshots.py screenshots/complications/config.json
+          echo "complications-screenshots.tar.gz base64:" && tar -cz screenshots/complications | base64 -w0 && echo
 
       - name: Take the banner's screenshots in the emulator
         run: |

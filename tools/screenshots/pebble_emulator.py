@@ -8,7 +8,7 @@ from libpebble2.communication import PebbleConnection
 from libpebble2.communication.transports.websocket import MessageTargetPhone
 from libpebble2.communication.transports.websocket.protocol import WebSocketRelayQemu
 from libpebble2.communication.transports.qemu.protocol import QemuPacket, QemuTimeFormat, QemuTimelinePeek, QemuBattery
-from libpebble2.services.appmessage import AppMessageService, Int32
+from libpebble2.services.appmessage import AppMessageService, Int32, CString
 from libpebble2.protocol.system import TimeMessage, SetUTC
 import pebble_tool.sdk.emulator as emu_mod
 from pebble_tool.sdk.emulator import ManagedEmulatorTransport
@@ -91,9 +91,9 @@ def set_time(pebble, hour, minute, second=0, settle=1.5):
 
 
 def send_appmessage(pebble, app_uuid, msg):
-    """Send AppMessage. msg: {int_key: int_value}"""
+    """Send AppMessage. msg: {int_key: int_value or text}"""
     svc = AppMessageService(pebble)
-    svc.send_message(app_uuid, {k: Int32(v) for k, v in msg.items()})
+    svc.send_message(app_uuid, {k: CString(v) if isinstance(v, str) else Int32(v) for k, v in msg.items()})
     svc.shutdown()
     time.sleep(1.5)
 
