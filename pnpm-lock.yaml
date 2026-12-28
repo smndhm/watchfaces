@@ -1354,8 +1354,8 @@ packages:
       prettier: '>=3.0.0'
       stylelint: '>=16.0.0'
 
-  stylelint-scss@7.5.0:
-    resolution: {integrity: sha512-oRbhTDu8ocyWbgRfp7nWCvIX1DP50qnD9zPrtOxkIasJSiGZaMWKP0gcdl0HzNU1PRe5ZTfpHtvBIurtDjvilw==}
+  stylelint-scss@7.6.0:
+    resolution: {integrity: sha512-vrJPi/Jh3cpaGyOqc0zxdcGx0kzXzQVJI89rgLsTdgSPpN4wUL8lIHLOsvPJIKGNR+Lj2X2uoz98iRzHtjtAsQ==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       stylelint: ^16.8.2 || ^17.0.0 || ^18.0.0
@@ -2884,7 +2884,7 @@ snapshots:
       postcss-scss: 4.0.9(postcss@8.5.35)
       stylelint: 18.3.0
       stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
-      stylelint-scss: 7.5.0(stylelint@18.3.0)
+      stylelint-scss: 7.6.0(stylelint@18.3.0)
     optionalDependencies:
       postcss: 8.5.35
 
@@ -2922,7 +2922,7 @@ snapshots:
       prettier-linter-helpers: 1.0.1
       stylelint: 18.3.0
 
-  stylelint-scss@7.5.0(stylelint@18.3.0):
+  stylelint-scss@7.6.0(stylelint@18.3.0):
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
