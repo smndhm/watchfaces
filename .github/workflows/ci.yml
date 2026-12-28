@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: smndhm/dev-config/ci/setup@be0ba7250119db2b305f4614f6e079cdcbb41dcf # main
+      - uses: smndhm/dev-config/ci/setup@5809fcbc0cc00df5f5da064f73f1aafda2332499 # main
 
       - name: Lint and format check
         run: pnpm lint
