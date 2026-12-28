@@ -21,7 +21,7 @@ Config format (JSON):
   Global appmessage (color_appmessage only sent to color platforms; platforms overrides per-platform):
     {
       "appmessage": {"KEY": value},
-      "resend": true,   (sends each shot's message again once the phone's JS has answered)
+      "resend": true,   (sends each shot's message again once the phone's JS has answered; per shot too)
       "color_appmessage": {"BGCOLOR": 0, "FGCOLOR": 16777215},
       "platforms": { "chalk": { "appmessage": {"BGCOLOR": 0, "FGCOLOR": 65535} } },
       "shots": [{"slug": "thin", "time": [0,0,0]}, ...]
@@ -136,7 +136,8 @@ def build_platform_shots(config, msg_keys, platforms):
         if is_bw and 'bw_shots' in config:
             shots = [{'slug': s['slug'],
                       'time': tuple(s.get('time', default_time)),
-                      'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys)}
+                      'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys),
+                      'resend': s.get('resend', config.get('resend', False))}
                      for s in config['bw_shots']]
         elif not is_bw and 'matrix' in config:
             shots = expand_matrix(config['matrix'], msg_keys, default_time)
@@ -146,7 +147,7 @@ def build_platform_shots(config, msg_keys, platforms):
             shots = [{'slug': s['slug'],
                       'time': tuple(s.get('time', default_time)),
                       'appmessage': resolve_msg({**base_msg, **s.get('appmessage', {})}, msg_keys),
-                      'resend': config.get('resend', False),
+                      'resend': s.get('resend', config.get('resend', False)),
                       **{k: s[k] for k in ('battery', 'quick_view') if k in s}}
                      for s in config.get('shots', [])]
         platform_shots[platform] = shots
@@ -200,6 +201,10 @@ def run(platform_shots, app_uuid, pbw_path, out_dir):
                     emu.set_quick_view(pebble, shot['quick_view'])
 
                 emu.set_time(pebble, *t)
+                if msg and shot.get('resend'):
+                    # Once more, right before the screenshot: the
+                    # emulator's phone may send its own readings late
+                    emu.send_appmessage(pebble, app_uuid, msg)
 
                 image = emu.take_screenshot(pebble)
                 out_path = os.path.join(out_dir, platform, f'{slug}.png')
