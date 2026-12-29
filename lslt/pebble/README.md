@@ -19,7 +19,7 @@ Each digit transitions from thin to bold as time progresses:
 The settings page is the watch face's own, built with [@dume/ds](https://github.com/smndhm/blu/tree/main/packages/ds) in the Pebble app's colors (its orange, darker in the light theme and lighter in the dark one for a contrast of 4.5:1, and its dark gray), which the Pebble app opens from the pbw (`configPage`). An older Pebble app, or Rebble's, doesn't: it gets Clay's page, with the colors only, as it has no plugins.
 
 - **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
-- **Background** and **Digits** — a palette each of the 64 colors a color Pebble shows, radio buttons as swatches, in a `details` whose summary shows the color chosen. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
+- **Background** and **Digits** — a palette each of the 64 colors a color Pebble shows, radio buttons as swatches, in a `details` whose summary shows the color chosen. The swatches show each color as a Pebble's screen does, duller than its code (`on-screen-colors.json`, Clay's sunlight palette); the watch gets the code. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
 - **Above the time** and **Below the time** — a checkbox each, off by default: on, it shows a Pebble complication, the next of those chosen in the Pebble app (Settings, Plugins, Complications). Offered with a Pebble app that has plugins; under the Infos heading, a note says where they are chosen, and under each checkbox that is on, the page says which reading it shows, with its current text. Saving sends `4` for one on, `0` for off, as the watch numbers the infos, and only for one that changed: a date, steps or battery saved by an earlier version stays until it is turned on.
 
 The watch receives the two colors (`BGCOLOR`, `FGCOLOR`) and the two infos (`TOP_INFO`, `BOTTOM_INFO`). Black and white watches (aplite, diorite, flint) always show black and white, and the page sends them no colors. The settings page is in French when the watch is, in English otherwise.
@@ -71,7 +71,7 @@ The watch face is built with `"manifestVersion": 2`, which plugins need, and dec
 lslt/pebble/generate.py
 ```
 
-Pebble shows 64 colors, so each color is rounded to the Pebble color that looks the closest (CIEDE2000). The generator fails if two presets become the same, or if one falls under the WCAG contrast of 4.5:1 without the exception it carries in `presets.json` (Christmas, at 2.9:1 on Pebble).
+Pebble shows 64 colors, so each color is rounded to the Pebble color that looks the closest (CIEDE2000). Its screen shows them duller than their codes (`on-screen-colors.json`), and the contrast is checked as it shows them. The generator fails if two presets become the same, or if one falls under the WCAG contrast of 4.5:1 on screen without the exception it carries in `presets.json` (Christmas, at 3.3:1). Two fall under it once rounded, and `SCREEN_FIXES` changes one of their colors, on Pebble only: Violet and orange gets a blue background (`#0000AA`, 5.2:1), Pebble paler pink digits (`#FFAAFF`, 6.3:1). Wear OS keeps their colors.
 
 ## Platforms
 

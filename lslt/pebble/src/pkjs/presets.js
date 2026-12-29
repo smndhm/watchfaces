@@ -82,7 +82,7 @@ module.exports = [
   {
     en: 'Violet and orange',
     fr: 'Violet et orange',
-    background: 0x5500aa,
+    background: 0x0000aa,
     digits: 0xffaa55,
   },
   {
@@ -107,6 +107,6 @@ module.exports = [
     en: 'Pebble',
     fr: 'Pebble',
     background: 0x0000aa,
-    digits: 0xff55ff,
+    digits: 0xffaaff,
   },
 ];

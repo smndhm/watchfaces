@@ -44,6 +44,10 @@ const TEXT = {
 };
 
 const LEVELS = [0x00, 0x55, 0xaa, 0xff];
+// Each of a Pebble's 64 colors as its screen shows it, duller than its code:
+// ON_SCREEN, which config/build.mjs writes before this script from
+// lslt/pebble/on-screen-colors.json. The swatches show it; the watch gets the
+// color's code.
 let text = TEXT.en;
 let state = null;
 
@@ -63,6 +67,12 @@ function pebbleColor(value) {
     color |= nearest << shift;
   }
   return color;
+}
+
+/** A color as a Pebble's screen shows it. */
+function onScreen(color) {
+  // oxlint-disable-next-line no-undef -- written by config/build.mjs
+  return ON_SCREEN[color] === undefined ? color : ON_SCREEN[color];
 }
 
 function toHex(value) {
@@ -114,7 +124,7 @@ function showPalette(id) {
     const label = document.createElement('label');
     label.htmlFor = input.id;
     label.className = 'config__swatch';
-    label.style.setProperty('--config-swatch', toHex(color));
+    label.style.setProperty('--config-swatch', toHex(onScreen(color)));
     const name = document.createElement('span');
     name.className = 'ds-u-visually-hidden';
     name.textContent = toHex(color);
@@ -139,7 +149,7 @@ function choose(id, color) {
 
 function showCurrent(id) {
   const current = byId(id + '-current');
-  current.style.setProperty('--config-swatch', toHex(colorOf(id)));
+  current.style.setProperty('--config-swatch', toHex(onScreen(colorOf(id))));
   current.textContent = toHex(colorOf(id));
 }
 
