@@ -4,25 +4,21 @@
   <Metadata key="CLOCK_TYPE" value="DIGITAL" />
   <Metadata key="PREVIEW_TIME" value="12:34:56" />
   <UserConfigurations>
-    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="0">
-      <ColorOption id="0" displayName="@string/palette0" colors="#FF000000 #FFFFFFFF" />
-      <ColorOption id="1" displayName="@string/palette1" colors="#FF0B3D22 #FFFF4136" />
-      <ColorOption id="2" displayName="@string/palette2" colors="#FF0B3D2E #FFE4F04E" />
-      <ColorOption id="3" displayName="@string/palette3" colors="#FF3D1A78 #FFFFD500" />
-      <ColorOption id="4" displayName="@string/palette4" colors="#FF4A1942 #FFFFC09F" />
-      <ColorOption id="5" displayName="@string/palette5" colors="#FF6D071A #FFF8C8DC" />
-      <ColorOption id="6" displayName="@string/palette6" colors="#FF1D3557 #FFA8DADC" />
-      <ColorOption id="7" displayName="@string/palette7" colors="#FF023047 #FFFFB703" />
-      <ColorOption id="8" displayName="@string/palette8" colors="#FF0B3D2E #FFB7E4C7" />
-      <ColorOption id="9" displayName="@string/palette9" colors="#FF002FA7 #FFFFD500" />
-      <ColorOption id="10" displayName="@string/palette10" colors="#FF9B2226 #FFFAF3DD" />
-      <ColorOption id="11" displayName="@string/palette11" colors="#FF2B2D6E #FFC8B6FF" />
-      <ColorOption id="12" displayName="@string/palette12" colors="#FF0F4C81 #FFFFD500" />
-      <ColorOption id="13" displayName="@string/palette13" colors="#FF3D1A78 #FFFF8C42" />
-      <ColorOption id="14" displayName="@string/palette14" colors="#FF002FA7 #FFF8C8DC" />
-      <ColorOption id="15" displayName="@string/palette15" colors="#FF00674F #FFFAF3DD" />
-      <ColorOption id="16" displayName="@string/palette16" colors="#FFBB2649 #FFFFE4E8" />
-      <ColorOption id="17" displayName="@string/palette17" colors="#FF0000AA #FFFF55FF" />
+    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="black_and_white">
+      <ColorOption id="black_and_white" displayName="@string/palette_black_and_white" colors="#FF000000 #FFFFFFFF" />
+      <ColorOption id="christmas" displayName="@string/palette_christmas" colors="#FF0B3D22 #FFFF4136" />
+      <ColorOption id="fir_and_lime" displayName="@string/palette_fir_and_lime" colors="#FF0B3D2E #FFE4F04E" />
+      <ColorOption id="violet_and_yellow" displayName="@string/palette_violet_and_yellow" colors="#FF3D1A78 #FFFFD500" />
+      <ColorOption id="plum_and_peach" displayName="@string/palette_plum_and_peach" colors="#FF4A1942 #FFFFC09F" />
+      <ColorOption id="burgundy_and_pink" displayName="@string/palette_burgundy_and_pink" colors="#FF6D071A #FFF8C8DC" />
+      <ColorOption id="navy_and_sky_blue" displayName="@string/palette_navy_and_sky_blue" colors="#FF1D3557 #FFA8DADC" />
+      <ColorOption id="navy_and_orange" displayName="@string/palette_navy_and_orange" colors="#FF023047 #FFFFB703" />
+      <ColorOption id="forest_and_mint" displayName="@string/palette_forest_and_mint" colors="#FF0B3D2E #FFB7E4C7" />
+      <ColorOption id="brick_and_cream" displayName="@string/palette_brick_and_cream" colors="#FF9B2226 #FFFAF3DD" />
+      <ColorOption id="indigo_and_lavender" displayName="@string/palette_indigo_and_lavender" colors="#FF2B2D6E #FFC8B6FF" />
+      <ColorOption id="blue_and_yellow" displayName="@string/palette_blue_and_yellow" colors="#FF0F4C81 #FFFFD500" />
+      <ColorOption id="emerald_and_cream" displayName="@string/palette_emerald_and_cream" colors="#FF00674F #FFFAF3DD" />
+      <ColorOption id="pebble" displayName="@string/palette_pebble" colors="#FF0000AA #FFFF55FF" />
     </ColorConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#FF000000">

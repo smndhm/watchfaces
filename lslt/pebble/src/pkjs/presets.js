@@ -11,7 +11,7 @@ module.exports = [
     en: 'Christmas',
     fr: 'Noël',
     background: 0x005500,
-    digits: 0xff5555,
+    digits: 0xffffaa,
   },
   {
     en: 'Fir and lime',
@@ -56,12 +56,6 @@ module.exports = [
     digits: 0xaaffaa,
   },
   {
-    en: 'Klein and yellow',
-    fr: 'Klein et jaune',
-    background: 0x0000aa,
-    digits: 0xffff00,
-  },
-  {
     en: 'Brick and cream',
     fr: 'Brique et crème',
     background: 0xaa0000,
@@ -80,27 +74,9 @@ module.exports = [
     digits: 0xffff00,
   },
   {
-    en: 'Violet and orange',
-    fr: 'Violet et orange',
-    background: 0x0000aa,
-    digits: 0xffaa55,
-  },
-  {
-    en: 'Klein and pink',
-    fr: 'Klein et rose',
-    background: 0x0000aa,
-    digits: 0xffaaaa,
-  },
-  {
     en: 'Emerald and cream',
     fr: 'Émeraude et crème',
     background: 0x005555,
-    digits: 0xffffff,
-  },
-  {
-    en: 'Magenta and pink',
-    fr: 'Magenta et rose',
-    background: 0xaa0055,
     digits: 0xffffff,
   },
   {
