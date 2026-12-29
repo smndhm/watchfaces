@@ -1,4 +1,11 @@
-/* LSLT's settings page (`.config`, its form): what the design system doesn't give it. */
+/* LSLT's settings page (`.config`, on its root): what the design system doesn't give it. */
+
+/* The Pebble app's colors, rather than the design system's: its orange, darker in the light theme and lighter in the
+   dark one so that it keeps a contrast of 4.5:1 with the text and on the background, and the app's dark gray */
+.config {
+  --ds-b-color-primary: light-dark(#c8402b, #f07a66);
+  --ds-b-color-background: light-dark(#fafafa, #333);
+}
 
 /* A group's question, as a heading of the page */
 .config__legend {

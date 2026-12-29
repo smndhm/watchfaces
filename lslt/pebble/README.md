@@ -16,7 +16,7 @@ Each digit transitions from thin to bold as time progresses:
 
 ## Settings
 
-The settings page is the watch face's own, built with [@dume/ds](https://github.com/smndhm/blu/tree/main/packages/ds), which the Pebble app opens from the pbw (`configPage`). An older Pebble app, or Rebble's, doesn't: it gets Clay's page, with the colors only, as it has no plugins.
+The settings page is the watch face's own, built with [@dume/ds](https://github.com/smndhm/blu/tree/main/packages/ds) in the Pebble app's colors (its orange, darker in the light theme and lighter in the dark one for a contrast of 4.5:1, and its dark gray), which the Pebble app opens from the pbw (`configPage`). An older Pebble app, or Rebble's, doesn't: it gets Clay's page, with the colors only, as it has no plugins.
 
 - **Preset** — the color presets LSLT shares with its Wear OS version, from `lslt/shared/presets.json`: black and white first, then Christmas and 16 more, and **Custom** last.
 - **Background** and **Digits** — a palette each of the 64 colors a color Pebble shows, radio buttons as swatches, in a `details` whose summary shows the color chosen. A preset sets both, and changing one makes them custom; the page opens on the preset of the saved colors, or on custom.
