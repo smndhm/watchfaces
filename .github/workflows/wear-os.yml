@@ -86,9 +86,9 @@ jobs:
       - name: Build an APK with the Pebble preset by default
         run: |
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-default.apk
-          sed -i '/ColorConfiguration id="palette" /s/defaultValue="0"/defaultValue="17"/' \
+          sed -i '/ColorConfiguration id="palette" /s/defaultValue="black_and_white"/defaultValue="pebble"/' \
             src/main/res/raw/watchface.xml
-          grep -q 'ColorConfiguration id="palette" .*defaultValue="17"' src/main/res/raw/watchface.xml
+          grep -q 'ColorConfiguration id="palette" .*defaultValue="pebble"' src/main/res/raw/watchface.xml
           ./gradlew assembleDebug
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-colors.apk
           git checkout -- src/main/res/raw/watchface.xml

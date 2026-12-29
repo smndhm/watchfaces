@@ -9,9 +9,12 @@ preset, in English and French, and its background and digit colors, which the
 settings page sets in its color pickers.
 
 A color Pebble shows 64 colors, each channel in 00, 55, AA or FF: every color is
-rounded to the Pebble color that looks the closest (CIEDE2000). The generator
-fails if two presets become the same, or if a preset falls under the WCAG
-contrast of 4.5:1 without the exception it carries in presets.json.
+rounded to the Pebble color that looks the closest (CIEDE2000). Its screen
+shows them duller than their codes (on-screen-colors.json): the contrast is
+checked as it shows them. The generator fails if two presets look too much alike on screen
+(MIN_DIFFERENCE), or if a preset falls under the WCAG contrast of 4.5:1 on screen without the
+exception it carries in presets.json; SCREEN_FIXES brings the two that do over
+it, for Pebble only.
 
 --check only compares the files with what would be written, for CI.
 """
@@ -24,10 +27,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PRESETS_JSON = ROOT.parent / 'shared' / 'presets.json'
 PRESETS_JS = ROOT / 'src' / 'pkjs' / 'presets.js'
+ON_SCREEN_JSON = ROOT / 'on-screen-colors.json'
 
 LEVELS = (0x00, 0x55, 0xAA, 0xFF)
 PEBBLE_COLORS = [(r, g, b) for r in LEVELS for g in LEVELS for b in LEVELS]
 MIN_CONTRAST = 4.5
+# Two presets as different as this at least, as a Pebble's screen shows them: the CIEDE2000 difference of their
+# backgrounds and of their digits, added
+MIN_DIFFERENCE = 15
 
 
 def rgb(hex_color):
@@ -110,26 +117,47 @@ def ciede2000(color1, color2):
                      + r_t * (delta_c / s_c) * (delta_h / s_h))
 
 
+# Each Pebble color, as its screen shows it: duller than its code
+ON_SCREEN = {rgb(code): rgb(shown) for code, shown in json.loads(ON_SCREEN_JSON.read_text())['colors'].items()}
+
+
+def on_screen(color):
+    return ON_SCREEN[color]
+
+
 def pebble_color(color):
+    """The Pebble color whose code looks the closest. Its screen shows it duller (ON_SCREEN), which the contrast is
+    checked against; rounding against it would change the presets too much, a navy becoming black."""
     return min(PEBBLE_COLORS, key=lambda candidate: ciede2000(color, candidate))
+
+
+# Presets whose rounded colors fall under the contrast on a Pebble's screen, and the Pebble color that brings them
+# over it, the smallest change: Pebble only, as only its screen is in cause
+SCREEN_FIXES = {
+    # #0000AA and #FF55FF: 4.4:1 on screen; the blue kept, a paler pink: 6.3:1
+    'Pebble': {'digits': rgb('#FFAAFF')},
+}
 
 
 def read_presets(path):
     presets = []
     for preset in json.loads(path.read_text())['presets']:
-        background = pebble_color(rgb(preset['background']))
-        digits = pebble_color(rgb(preset['digits']))
-        ratio = contrast(background, digits)
+        fix = SCREEN_FIXES.get(preset['name']['en'], {})
+        background = fix.get('background') or pebble_color(rgb(preset['background']))
+        digits = fix.get('digits') or pebble_color(rgb(preset['digits']))
+        ratio = contrast(on_screen(background), on_screen(digits))
         if ratio < MIN_CONTRAST and 'contrastException' not in preset:
             sys.exit(f"{preset['name']['en']}: {hex_color(background)} and {hex_color(digits)} "
-                     f"only reach {ratio:.1f}:1 on Pebble, under {MIN_CONTRAST}:1")
+                     f"only reach {ratio:.1f}:1 on a Pebble's screen, under {MIN_CONTRAST}:1")
         presets.append({'name': preset['name'], 'background': background, 'digits': digits})
 
-    pairs = [(preset['background'], preset['digits']) for preset in presets]
-    for index, pair in enumerate(pairs):
-        if pair in pairs[:index]:
-            sys.exit(f"{presets[index]['name']['en']} becomes the same as "
-                     f"{presets[pairs.index(pair)]['name']['en']} on Pebble")
+    for index, preset in enumerate(presets):
+        for other in presets[:index]:
+            difference = (ciede2000(on_screen(preset['background']), on_screen(other['background']))
+                          + ciede2000(on_screen(preset['digits']), on_screen(other['digits'])))
+            if difference < MIN_DIFFERENCE:
+                sys.exit(f"{preset['name']['en']} looks too much like {other['name']['en']} on a Pebble's screen: "
+                         f"{difference:.1f}, under {MIN_DIFFERENCE}")
     return presets
 
 
@@ -176,7 +204,7 @@ def main():
     for preset in presets:
         print(f"{preset['name']['en']:22} {hex_color(preset['background'])} "
               f"{hex_color(preset['digits'])} "
-              f"{contrast(preset['background'], preset['digits']):.1f}:1")
+              f"{contrast(on_screen(preset['background']), on_screen(preset['digits'])):.1f}:1 on screen")
 
 
 if __name__ == '__main__':

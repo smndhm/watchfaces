@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds LSLT's Pebble settings page, src/config.html, from config/page.html,
-// page.css and page.js, and @dume/ds's stylesheet.
+// page.css and page.js, lslt/pebble/on-screen-colors.json and @dume/ds's
+// stylesheet.
 //
 // Usage: node lslt/pebble/config/build.mjs [--check]
 //
@@ -36,7 +37,10 @@ function designSystem() {
 function page() {
   const html = readFileSync(join(here, 'page.html'), 'utf8');
   const css = readFileSync(join(here, 'page.css'), 'utf8');
-  const js = readFileSync(join(here, 'page.js'), 'utf8');
+  // The colors as a Pebble's screen shows them, by their codes, for the swatches
+  const colors = JSON.parse(readFileSync(join(here, '..', 'on-screen-colors.json'), 'utf8')).colors;
+  const onScreen = Object.fromEntries(Object.entries(colors).map(([code, shown]) => [parseInt(code.slice(1), 16), parseInt(shown.slice(1), 16)]));
+  const js = `const ON_SCREEN = ${JSON.stringify(onScreen)};\n` + readFileSync(join(here, 'page.js'), 'utf8');
   const notice = '<!-- Built by lslt/pebble/config/build.mjs from config/page.html, page.css and page.js: do not edit. -->';
   return html
     .replace('<!doctype html>', () => '<!doctype html>\n' + notice)

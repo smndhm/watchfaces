@@ -34,7 +34,7 @@ Watch the hour grow bold: a minimalist watch face
 LSLT shows the time in four large square digits that grow bolder as time goes by: the hours
 over the hour, the minutes over the minute. At the top of the hour they start thin again.
 
-- 18 presets: black and white, Christmas, and colors from known palettes, readable at a glance.
+- 14 presets: black and white, Christmas, and colors from known palettes, readable at a glance.
 - Follows your watch's 12 or 24-hour setting.
 - Always-on display: four thin digits on black, to save battery.
 - No data collected, no permission, no network.
@@ -57,7 +57,7 @@ LSLT affiche l'heure en quatre grands chiffres carrés qui s'épaississent au fi
 heures au fil de l'heure, les minutes au fil de la minute. À chaque nouvelle heure, ils
 redeviennent fins.
 
-- 18 préréglages : noir et blanc, Noël, et des couleurs tirées de palettes connues, lisibles
+- 14 préréglages : noir et blanc, Noël, et des couleurs tirées de palettes connues, lisibles
   d'un coup d'œil.
 - Suit le réglage 12 ou 24 heures de votre montre.
 - Écran toujours allumé : quatre chiffres fins sur fond noir, pour économiser la batterie.

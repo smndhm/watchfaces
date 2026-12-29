@@ -1363,6 +1363,7 @@
       </main>
     </div>
     <script>
+const ON_SCREEN = {"0":0,"85":7745,"170":17287,"255":26826,"21760":2837036,"21845":2576719,"21930":1467277,"22015":32206,"43520":6199392,"43605":6069106,"43690":5744034,"43775":5027035,"65280":9364369,"65365":9365150,"65450":9104320,"65535":8713713,"5570560":4855323,"5570645":4728648,"5570730":4212874,"5570815":3107788,"5592320":5656118,"5592405":5526612,"5592490":5203856,"5592575":4292816,"5614080":7707236,"5614165":7708022,"5614250":7448228,"5614335":6927837,"5635840":10413460,"5635925":10348448,"5636010":10218690,"5636095":9828082,"11141120":10040639,"11141205":9977434,"11141290":9787028,"11141375":9401554,"11162880":10312525,"11162965":10313828,"11163050":10121369,"11163135":9799637,"11184640":11509874,"11184725":11445122,"11184810":11250603,"11184895":10992354,"11206400":13232285,"11206485":13232807,"11206570":13103304,"11206655":12843511,"16711680":14898274,"16711765":14833780,"16711850":14772899,"16711935":14582748,"16733440":15101547,"16733525":15102588,"16733610":14909351,"16733695":14783711,"16755200":15837830,"16755285":15838611,"16755370":15709624,"16755455":15516651,"16776960":16772779,"16777045":16773557,"16777130":16774867,"16777215":16777215};
 // LSLT's settings page, which the Pebble app opens from the watch face's pbw.
 // It talks to the watch face's JavaScript ('pkjs') with Pebble.sendMessage:
 // 'load' answers with the settings, the presets, the watch's language and
@@ -1409,6 +1410,10 @@ const TEXT = {
 };
 
 const LEVELS = [0x00, 0x55, 0xaa, 0xff];
+// Each of a Pebble's 64 colors as its screen shows it, duller than its code:
+// ON_SCREEN, which config/build.mjs writes before this script from
+// lslt/pebble/on-screen-colors.json. The swatches show it; the watch gets the
+// color's code.
 let text = TEXT.en;
 let state = null;
 
@@ -1428,6 +1433,12 @@ function pebbleColor(value) {
     color |= nearest << shift;
   }
   return color;
+}
+
+/** A color as a Pebble's screen shows it. */
+function onScreen(color) {
+  // oxlint-disable-next-line no-undef -- written by config/build.mjs
+  return ON_SCREEN[color] === undefined ? color : ON_SCREEN[color];
 }
 
 function toHex(value) {
@@ -1479,7 +1490,7 @@ function showPalette(id) {
     const label = document.createElement('label');
     label.htmlFor = input.id;
     label.className = 'config__swatch';
-    label.style.setProperty('--config-swatch', toHex(color));
+    label.style.setProperty('--config-swatch', toHex(onScreen(color)));
     const name = document.createElement('span');
     name.className = 'ds-u-visually-hidden';
     name.textContent = toHex(color);
@@ -1504,7 +1515,7 @@ function choose(id, color) {
 
 function showCurrent(id) {
   const current = byId(id + '-current');
-  current.style.setProperty('--config-swatch', toHex(colorOf(id)));
+  current.style.setProperty('--config-swatch', toHex(onScreen(colorOf(id))));
   current.textContent = toHex(colorOf(id));
 }
 
