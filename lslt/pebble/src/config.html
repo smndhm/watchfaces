@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Built by lslt/pebble/config/build.mjs from config/page.html, page.css and page.js: do not edit. -->
-<html lang="en">
+<html class="config" lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1235,7 +1235,14 @@
 
 </style>
     <style>
-/* LSLT's settings page (`.config`, its form): what the design system doesn't give it. */
+/* LSLT's settings page (`.config`, on its root): what the design system doesn't give it. */
+
+/* The Pebble app's colors, rather than the design system's: its orange, darker in the light theme and lighter in the
+   dark one so that it keeps a contrast of 4.5:1 with the text and on the background, and the app's dark gray */
+.config {
+  --ds-b-color-primary: light-dark(#c8402b, #f07a66);
+  --ds-b-color-background: light-dark(#fafafa, #333);
+}
 
 /* A group's question, as a heading of the page */
 .config__legend {
@@ -1301,7 +1308,7 @@
   <body>
     <div class="ds-l-page">
       <main class="ds-l-page__main">
-        <form class="config ds-l-form" id="form" hidden>
+        <form class="ds-l-form" id="form" hidden>
           <h1 id="title"></h1>
 
           <fieldset class="ds-l-form__group" id="colors">
