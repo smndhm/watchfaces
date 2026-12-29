@@ -11,7 +11,7 @@ module.exports = [
     en: 'Christmas',
     fr: 'Noël',
     background: 0x005500,
-    digits: 0xffffaa,
+    digits: 0xff5555,
   },
   {
     en: 'Fir and lime',

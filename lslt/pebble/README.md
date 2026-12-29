@@ -71,7 +71,7 @@ The watch face is built with `"manifestVersion": 2`, which plugins need, and dec
 lslt/pebble/generate.py
 ```
 
-Pebble shows 64 colors, so each color is rounded to the Pebble color that looks the closest (CIEDE2000). Its screen shows them duller than their codes (`on-screen-colors.json`), and the contrast is checked as it shows them. The generator fails if two presets look too much alike on screen (the CIEDE2000 differences of their backgrounds and of their digits, added, under 15: the presets too close were removed from the shared list, on both versions), or if one falls under the WCAG contrast of 4.5:1 on screen without the exception it carries in `presets.json`. Two fall under it once rounded, and `SCREEN_FIXES` changes one of their colors, on Pebble only: Christmas gets cream digits on its fir green (`#FFFFAA`, 9.1:1, rather than a red at 3.3:1), Pebble paler pink digits (`#FFAAFF`, 6.3:1). Wear OS keeps their colors.
+Pebble shows 64 colors, so each color is rounded to the Pebble color that looks the closest (CIEDE2000). Its screen shows them duller than their codes (`on-screen-colors.json`), and the contrast is checked as it shows them. The generator fails if two presets look too much alike on screen (the CIEDE2000 differences of their backgrounds and of their digits, added, under 15: the presets too close were removed from the shared list, on both versions), or if one falls under the WCAG contrast of 4.5:1 on screen without the exception it carries in `presets.json`. Christmas keeps its red on fir green and its exception, at 3.3:1 on screen. Pebble falls under it once rounded, and `SCREEN_FIXES` gives it paler pink digits (`#FFAAFF`, 6.3:1), on Pebble only; Wear OS keeps its colors.
 
 ## Platforms
 

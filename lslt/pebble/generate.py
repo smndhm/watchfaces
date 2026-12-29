@@ -134,8 +134,6 @@ def pebble_color(color):
 # Presets whose rounded colors fall under the contrast on a Pebble's screen, and the Pebble color that brings them
 # over it, the smallest change: Pebble only, as only its screen is in cause
 SCREEN_FIXES = {
-    # #005500 and #FF5555: 3.3:1 on screen; the fir green kept, cream digits: 9.1:1
-    'Christmas': {'digits': rgb('#FFFFAA')},
     # #0000AA and #FF55FF: 4.4:1 on screen; the blue kept, a paler pink: 6.3:1
     'Pebble': {'digits': rgb('#FFAAFF')},
 }
